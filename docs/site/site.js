@@ -36,6 +36,17 @@
     no_early_commit: "premature commit attempted",
     no_refund: "unexpected refund",
   };
+  const updateNav = () => {
+    const current = window.location.hash || "#top";
+    document.querySelectorAll(".docs-sidebar nav a[href^='#']").forEach((link) => {
+      const active = link.getAttribute("href") === current;
+      link.classList.toggle("current", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  window.addEventListener("hashchange", updateNav);
+  updateNav();
   const select = byId("scenario");
   select.replaceChildren();
   dataset.cases.forEach((c) => {
@@ -123,6 +134,8 @@
     stopPlayback();
     select.value = "missing-confirmation";
     selected = dataset.cases.find((c) => c.id === select.value);
+    history.replaceState(null, "", "#replay");
+    updateNav();
     byId("replay").scrollIntoView();
     select.focus({preventScroll: true});
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

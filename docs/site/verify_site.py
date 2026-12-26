@@ -44,8 +44,9 @@ def verify():
                     page.on("console", lambda message: errors.append(message.text) if message.type in ("error", "warning") else None)
                     page.goto(url, wait_until="networkidle")
                     assert page.title() == "Agent Release Gate — Test AI agents before release"
-                    assert page.locator("h1").inner_text() == "Test AI agents before release."
-                    assert page.locator("#sample-title").inner_text() == "Recorded release check"
+                    assert page.locator("h1").inner_text() == "Agent Release Gate"
+                    assert page.locator(".first-command-title").inner_text() == "Run a local test"
+                    assert "bash try-agent.sh demo" in page.locator("#install-code").inner_text()
                     assert page.locator("#evidence .evidence-row:not(.evidence-head)").count() == 7
                     assert "bash try-agent.sh suite-demo" in page.locator("#candidate-code").inner_text()
                     assert "bash try-agent.sh connect" in page.locator("#candidate-code").inner_text()
