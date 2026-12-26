@@ -1,0 +1,8 @@
+[project]
+name = "agent-release-gate-agentdojo"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["agentdojo @ git+https://github.com/ethz-spylab/agentdojo.git@089ed468cf3ed0322acc66b0211f26d9d90dbf60"]
+
+[tool.uv]
+package = false
