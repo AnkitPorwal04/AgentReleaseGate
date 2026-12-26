@@ -12,14 +12,14 @@ concurrency:
 jobs:
   deterministic:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
         with:
           enable-cache: true
       - run: uv sync --locked --python 3.12
-      - run: uv run --locked pytest -q
+      - run: uv run --locked pytest -q --durations=20
       - name: Verify recorded paired injection studies without inference
         run: |
           mkdir -p reports
