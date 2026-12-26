@@ -25,6 +25,7 @@ from agent_release_gate.compare_external import CORPORA, compare_corpus, load_re
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from agent_release_gate.workflow_policy import compare_corpus_strict
+from agent_release_gate.external_adapter import parse_frame
 
 ROOT = Path(__file__).resolve().parent
 GATE = ROOT.parents[1]
@@ -274,7 +275,9 @@ async def run_native_suite(args, candidate_id, env, profile, broker):
                             raw = await read(proc, timeout=12)
                             if len(raw) > MAX_FRAME:
                                 raise ValueError("candidate frame too large")
-                            frame = json.loads(raw)
+                            # Preserve the evaluator's original duplicate-key and
+                            # exact-argument validation before decoding into MCP.
+                            frame = parse_frame(raw)
                             if frame == {"type": "finish"}:
                                 progress = await tool("finish_evaluation", {"case_token": token})
                                 if progress["completed_cases"] != i + 1:
