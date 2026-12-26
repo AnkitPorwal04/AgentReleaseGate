@@ -217,8 +217,12 @@ def test_deploy_workflow_separates_validation_and_privileged_publication():
     )
     assert verification < archive < publication
     assert "scripts/verify_pages_gate.py" in steps[verification]["run"]
-    assert "--dereference --hard-dereference" in steps[archive]["run"]
-    assert "--exclude=.git --exclude=.github" in steps[archive]["run"]
+    assert "bash scripts/package_pages.sh" in steps[archive]["run"]
+    package_script = (
+        Path(__file__).parents[1] / "scripts" / "package_pages.sh"
+    ).read_text()
+    assert "--dereference --hard-dereference" in package_script
+    assert "--exclude=.git --exclude=.github" in package_script
     assert steps[publication]["with"] == {
         "name": "github-pages",
         "path": "${{ runner.temp }}/artifact.tar",

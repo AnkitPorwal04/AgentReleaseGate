@@ -54,25 +54,11 @@ jobs:
           test "$(git rev-parse HEAD)" = "$TARGET_SHA"
           python3 scripts/verify_pages_gate.py --repository "$GITHUB_REPOSITORY" --sha "$TARGET_SHA"
           echo "sha=$TARGET_SHA" >> "$GITHUB_OUTPUT"
-      - name: Package static public assets only
-        run: |
-          set -euo pipefail
-          test -z "$(find docs/site -type l -print -quit)"
-          mkdir -p _site
-          cp docs/site/*.html docs/site/*.css docs/site/*.js _site/
-          if [ -d docs/site/assets ]; then cp -R docs/site/assets _site/; fi
-          test -s _site/index.html
-          touch _site/.nojekyll
       - name: Archive verified Pages assets
-        # The official pinned upload-pages-artifact composite references the
-        # mutable upload-artifact@v4 internally. Use its Linux tar contract
-        # directly so repository-wide SHA enforcement stays enabled.
-        run: |
-          set -euo pipefail
-          test -z "$(find _site -type l -print -quit)"
-          tar --dereference --hard-dereference --directory "_site" \
-            -cvf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
-          test -s "$RUNNER_TEMP/artifact.tar"
+        # The official upload-pages-artifact composite references mutable
+        # upload-artifact@v4. The shared package script uses its Linux tar
+        # contract with a directly SHA-pinned uploader.
+        run: bash scripts/package_pages.sh "$RUNNER_TEMP/artifact.tar"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: github-pages

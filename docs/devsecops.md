@@ -37,7 +37,7 @@ The existing integration checks run on every pull request and push to main:
 - `rag-qualification`: pinned offline RAG evidence and multi-domain plan.
 - `staging`: real isolated Gitea application and negative controls.
 
-The new `quality` check adds reproducible Ruff correctness rules
+The new `quality` check rehearses the exact static Pages artifact without deployment privileges and adds reproducible Ruff correctness rules
 (`E9,F63,F7,F82`) across maintained Python sources, full default lint and
 formatter checks for the deployment-verifier files and new Python files, shell
 and browser JavaScript syntax, and checksum-verified Actionlint workflow checks.
