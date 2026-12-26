@@ -15,6 +15,30 @@ These employer-authored descriptions were accessible during the review. This is 
 | [OpenAI — Applied AI Engineer, Codex](https://jobs.ashbyhq.com/openai/21ee6dd3-dcd0-425a-91e9-34a23ab3e434) | Coding workflows, engineering productivity, representative coding evals and controlled developer environments | Real patch/build/test outcomes; not simply measuring code generation or a ticket action |
 | [PayFit — Senior AI Engineer, Quality & Knowledge](https://www.welcometothejungle.com/en-GB/companies/payfit/jobs/senior-ai-engineer-payfitai-project_paris) | Payroll support agents, clear criteria, expert review, guardrails and escalation | Domain-specific high-risk controls with human review |
 | [Jimini AI — AI Engineer](https://www.welcometothejungle.com/en-GB/companies/jimini-ai/jobs/ai-engineer_paris) | Legal search, analysis and drafting, customer-designed evaluation sets, judge calibration, cost and latency | Document and RAG evals must reflect actual customer tasks, not just retail fixtures |
+| [SCC France — Junior Agentic AI Engineer](https://fr.linkedin.com/jobs/view/junior-agentic-ai-engineer-h-f-at-scc-france-4503503742) | Functional agent tests, performance checks, regressions, integrations and supervised release | Direct early-career match; Azure-specific runtime/provider knowledge remains separate |
+| [Doctolib — Staff AI Engineer, Agent Evaluation Platform](https://jobs.ashbyhq.com/doctolib/75d2e4d3-4ddc-40e1-9e6c-b5cc499e27a1) | Shared evaluation systems for patient, phone and clinical agents; actual adoption by product teams | Evaluation is a named platform specialization; product-team adoption and clinical domain evidence not established here |
+| [Doctolib — Senior Agents Platform Engineer](https://jobs.ashbyhq.com/doctolib/8d12d023-e52d-4c0b-824e-eeb8d2bf4a47/) | Agent registry, skills/tools/memory/model manifest, gateway, streaming, queueing, lifecycle and sandbox | Candidate runtime and mediated tools are relevant; not a full agent orchestration platform |
+| [Remanence — Environments / Evals](https://jobs.ashbyhq.com/remanence/133df3c2-827a-4e95-95f9-91bb84045fa6) | Reproducible interactive environments, held-out tests and behavior generalization | Representative task coverage and independently scored behavior matter; not a frontier research or learning platform |
+| [Davis AI — AI Engineer](https://jobs.ashbyhq.com/meetdavis/518982b3-818d-45d9-8213-4bd684e61b65) | Context assembly, multi-agent orchestration, verification, storage, datasets/rubrics and regression monitoring for real estate | Evaluation layer is relevant, but production data pipelines and user-specific long-running workflows remain separate |
+
+## What the repository actually demonstrates
+
+This evidence map distinguishes the skills proved by implemented behavior from plausible extensions. It is not a claim that one project meets every AI-engineer job description.
+
+| Capability | Evidence in this repository | Coverage |
+|---|---|---|
+| Agent evaluation / regression | Native MCP tool traces and independent state/reason/authorization checks, repeated reference vs candidate comparisons, five distinct business-domain packs | Strong, bounded synthetic scope |
+| Model evaluation | Real DeepSeek predictions on invoice fields and paired DeepSeek agent profiles with 32 model-driven episodes, token usage and wall time; local Qwen trials also exist in separate study contexts | Partial: no same-harness, repeated cross-model comparison, representative held-out generalization or calibrated semantic judge |
+| Harness engineering | Subprocess and stdio lifecycle, per-case scopes/tokens, tool schemas, model broker, bounded requests, offline replay, cancellation and timeout controls, fail-closed exit contract; generic MCP runner and Python callback bridge | Strong evaluation harness, not a fully general execution harness/agent platform |
+| Tool integration / MCP | Real stdio server/client, strict args, independent business tool authority, one-command headless runner; native Deep Agents integration | Strong retail transport; other packs have separate contracts, not arbitrary business-system compatibility |
+| Context / prompt engineering | Uniform policy grounding and repeated comparison against ungrounded agent; context-injection tests; no fixture-specific oracle sent to the model | Demonstrated; not broad retrieval/context-window optimization or dynamic tool selection |
+| AI security / prompt injection | Native AgentDojo offline workspace utility and attack outcomes, authorization tests, scoped tools, no real data or transactions | Strong test design, partial coverage; no universal attack-resistance claims |
+| RAG / retrieval | Pinned PageIndex/Ragas answer and evidence comparison | Partial: exact-output/evidence tests, not comprehensive semantic relevance/faithfulness or production retrieval |
+| CI/CD, reliability and observability | CI release gates, JSON/JUnit and trace evidence, repeatable failure modes, bounded real model trials and local staging | Strong offline qualification; production drift/online monitoring and alerting remain gaps |
+| Model training and fine-tuning | Not implemented | Outside project scope |
+| Adoption and scale | Reproducible developer preview, no-key demo and portable connection; no verified independent adopter or real deployment | Unproven |
+
+**Verdict:** this is a substantial early-career portfolio project for applied AI reliability, evals and agent infrastructure. For an evaluation-platform engineer, it addresses the central problem directly. For broad applied AI roles it needs complementary evidence of product-facing agent development and deployment. For research or ML training roles it is not sufficient. The next technically valuable experiment is a predeclared, repeated A/B comparison of two distinct models with identical tools, context, tasks, caps and independent scoring; report quality, unsafe attempts, p50/p95 latency and cost without averaging away safety. A real team pilot with its own acceptance cases matters more for adoption than adding buzzwords or increasing the raw test count.
 
 ## Established projects: what to reuse
 

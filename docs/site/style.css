@@ -209,3 +209,21 @@ code { font-family: inherit; }
   .pipeline-caption { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .pipeline-step { transition: none; } }
+
+/* A compact, user-controlled terminal walkthrough; no autoplay. */
+.walkthrough { margin: 0 0 1.8rem; }
+.walkthrough-head h3, .connection-options h3 { margin: 0 0 .4rem; }
+.walkthrough-head p { margin: 0 0 .85rem; }
+.walkthrough video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #fafafa; border: 1px solid var(--border, #dce1e5); border-radius: 6px; }
+.walkthrough-transcript { margin-top: .65rem; font-size: .9rem; }
+.walkthrough-transcript summary { cursor: pointer; }
+.walkthrough-transcript p { margin: .6rem 0; }
+.connection-options { margin: 0 0 2rem; }
+.connection-options dl { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr); gap: 0; margin: .8rem 0; border-top: 1px solid var(--border, #dce1e5); }
+.connection-options dt, .connection-options dd { margin: 0; padding: .65rem .5rem; border-bottom: 1px solid var(--border, #dce1e5); }
+.connection-options dt { font-weight: 600; }
+@media (max-width: 520px) {
+  .connection-options dl { display: block; }
+  .connection-options dt { padding: .65rem 0 .2rem; border-bottom: 0; }
+  .connection-options dd { padding: 0 0 .65rem; }
+}

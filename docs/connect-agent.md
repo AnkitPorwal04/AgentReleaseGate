@@ -4,6 +4,9 @@ Use one command to qualify an existing agent. Start with a synthetic environment
 
 ## 1. Try it without a model key
 
+[Watch the recorded walkthrough](https://syedtashfin.github.io/AgentReleaseGate/#connect) or inspect the [actual pass and regression artifacts](../examples/reports/walkthrough). The video uses the real terminal transcript with edited timing and no inference.
+
+
 From a disposable checkout with Git and uv installed:
 
 ```bash

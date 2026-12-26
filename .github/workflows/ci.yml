@@ -33,6 +33,8 @@ jobs:
           uv run --locked python -m agent_release_gate.detection_accuracy --policy strict-v2 --out reports/detection-strict.json
       - name: Product replay must match canonical captured evidence
         run: uv run --locked python docs/site/build_replay.py --check
+      - name: Product walkthrough must match independently replayed reports
+        run: uv run --locked python docs/site/verify_walkthrough.py
       - run: uv run --locked agent-release-gate compare --candidate safe --out reports/pass.json
       - name: Deliberate regression must fail closed
         run: |

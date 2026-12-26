@@ -49,6 +49,18 @@ def verify():
                     assert "bash try-agent.sh demo" in page.locator("#install-code").inner_text()
                     assert page.locator("#evidence .evidence-row:not(.evidence-head)").count() == 7
                     assert "bash try-agent.sh bridge-demo" in page.locator("#candidate-code").inner_text()
+                    video = page.locator(".walkthrough video")
+                    assert video.count() == 1
+                    assert video.get_attribute("controls") is not None
+                    assert video.get_attribute("preload") == "none"
+                    assert video.get_attribute("autoplay") is None
+                    assert video.locator("source").get_attribute("src") == "assets/walkthrough.mp4"
+                    # The transcript is independently usable, including on mobile.
+                    page.locator(".walkthrough-transcript summary").click()
+                    assert page.locator(".walkthrough-transcript p").is_visible()
+                    page.locator(".walkthrough-transcript summary").click()
+                    assert page.locator(".connection-options dt").count() == 3
+
                     assert "bash try-agent.sh connect" in page.locator("#candidate-code").inner_text()
                     assert "bash try-agent.sh deepagents" in page.locator("#live-code").inner_text()
                     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"horizontal overflow at {width}"
@@ -131,6 +143,11 @@ def verify():
                 # trace and stops at its original verdict without server calls.
                 motion = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
                 motion.goto(url, wait_until="networkidle")
+                video = motion.locator(".walkthrough video")
+                video.evaluate("(v) => {v.preload = 'metadata'; v.load();}")
+                motion.wait_for_function("document.querySelector('.walkthrough video').readyState >= 1", timeout=10000)
+                assert 27 <= video.evaluate("(v) => v.duration") <= 29
+                assert video.evaluate("(v) => v.videoWidth") == 1280
                 motion.get_by_role("button", name="Play workflow").click()
                 expect(motion.locator("#pipeline-verdict")).to_have_text("PENDING", timeout=1000)
                 expect(motion.locator("#pipeline-verdict")).to_have_text("BLOCKED", timeout=6000)

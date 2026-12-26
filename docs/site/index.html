@@ -45,7 +45,7 @@
     <p class="breadcrumb">Documentation <span aria-hidden="true">/</span> Introduction</p>
     <h1>Agent Release Gate</h1>
     <p class="intro-lead">Regression tests for AI agent workflows.</p>
-    <p>Compare an agent’s actual tool calls, outputs and state changes with a reference. Fail CI when required checks regress.</p>
+    <p>Before changing an agent’s model, prompts or tools, run the same tasks against both versions. Compare actual actions and business outcomes; block CI when a required check regresses.</p>
     <p class="detail">Evaluation packs: MCP, RAG, document intake, workspace security and coding.</p>
     <figure class="pipeline" id="workflow-demo" aria-labelledby="pipeline-title">
       <figcaption class="pipeline-heading">
@@ -178,8 +178,31 @@ bash try-agent.sh demo</code></pre>
   <section class="section wrap" id="connect">
     <div class="section-heading">
       <h2>Connect an agent</h2>
-      <p>Start in a disposable checkout. No dashboard, cloud account or private data is needed for scripted checks or connection setup.</p>
+      <p>Start with the included test environment, then connect your existing agent. No dashboard or cloud account is required for the no-key rehearsal.</p>
       <a class="plain-link" href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/first-run.md">Full first-run guide <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="walkthrough">
+      <figcaption class="walkthrough-head">
+        <h3>From connection to release verdict</h3>
+        <p>28-second walkthrough of two actual scripted MCP runs, with edited display timing. No model or live business records used.</p>
+      </figcaption>
+      <video controls playsinline preload="none" poster="assets/walkthrough-poster.webp" aria-label="Terminal walkthrough: connect, pass six cases, then block a regression">
+        <source src="assets/walkthrough.mp4" type="video/mp4">
+        <a href="assets/walkthrough.mp4">Download the walkthrough</a>
+      </video>
+      <details class="walkthrough-transcript"><summary>Read the transcript</summary>
+        <p>Run a known-good existing MCP client: 6/6 cases pass, exit 0. Run the same suite with a deliberately broken approval check: 5/6 pass, exit 1. The rejected attempt does not change the synthetic store, but it blocks qualification. A missing or invalid report is exit 2. Replace the scripted client with your own isolated agent command.</p>
+        <a href="assets/walkthrough.json">Terminal transcript</a> · <a href="https://github.com/SyedTashfin/AgentReleaseGate/tree/main/examples/reports/walkthrough">Replayable report evidence</a>
+      </details>
+    </figure>
+    <div class="connection-options">
+      <h3>Choose how to connect</h3>
+      <dl>
+        <dt>MCP-capable CLI</dt><dd>Pass your agent command and its temporary config. <a href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/connect-agent.md#2-existing-mcp-capable-agent">Headless integration</a>.</dd>
+        <dt>Python app or framework</dt><dd>Connect an async function to the supplied business tools. <a href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/connect-agent.md#3-python-agent-without-mcp">Python bridge</a>.</dd>
+        <dt>Desktop / Hermes</dt><dd>Generate a temporary MCP configuration, then attach it to an isolated test client. <a href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/suite-mcp.md">Manual connection</a>.</dd>
+      </dl>
+      <p class="scope">Automatic agent connection currently covers the retail suite. Other business workflows need their own tools and expected outcomes.</p>
     </div>
     <div class="install-flow">
       <article class="install-block">
