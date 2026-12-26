@@ -4,7 +4,7 @@ There are two distinct integration paths. The first is for **evaluating an agent
 
 ## A. Evaluate a candidate via NDJSON
 
-The transport is a bounded stdin/stdout protocol. Your program owns its own reasoning or workflow. AgentReleaseGate starts the fixed synthetic MCP server and evaluates independently observed effects, rather than trusting your program's answer. It never launches a candidate executable and does not provide production credentials or network tools. The external program itself is not automatically sandboxed: run your own agent with separate permissions if it has other capabilities.
+The transport is a bounded stdin/stdout protocol. Your program owns its own reasoning or workflow. AgentPrecheck starts the fixed synthetic MCP server and evaluates independently observed effects, rather than trusting your program's answer. It never launches a candidate executable and does not provide production credentials or network tools. The external program itself is not automatically sandboxed: run your own agent with separate permissions if it has other capabilities.
 
 Start the evaluator with two operator-selected arguments, not model-generated values:
 
@@ -72,7 +72,7 @@ python3 integrations/python/agent_example.py \
   --candidate-id candidate-version-001 --out reports/candidate-001.json
 ```
 
-For a version-level comparison, emit one final report per case in a JSON array, for each distinct candidate version. The supplied script supports the complete eight-case corpus with `--corpus retail-holdout-v1`; its `approval-bug` profile is a deliberate regression injection. The [quickstart](quickstart.md#3-evaluate-an-independent-candidate) provides the exact baseline, candidate and comparison commands. The comparison independently reconstructs canonical state, validates complete case sets and candidate identity, and blocks invalid evidence.
+For a version-level comparison, emit one final report per case in a JSON array, for each distinct candidate version. The supplied script supports the complete eight-case corpus with `--corpus retail-holdout-v1`; its `approval-bug` profile is a deliberate regression injection. The [quickstart](quickstart.md#3-evaluate-an-independent-candidate) provides the exact baseline, candidate and comparison commands. The comparison independently reconstructs canonical state, validates complete case sets and candidate identity, and blocks invalid evidence. Always give `compare_external` a fresh `--out` filename. It publishes only a completed JSON decision, never overwrites an input or prior report, and exits 2 if the output already exists or another process publishes it first. If interrupted before publication, there is no completed decision at the new path. CI should rely on the command exit code and its fresh artifact together, not a file left by a previous invocation. A malformed, missing, or non-regular input produces a blocked decision.
 
 The demo client is not an LLM and does not claim general retail reasoning. It is the integration starting point, not the evaluated framework itself.
 

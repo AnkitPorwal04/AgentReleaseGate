@@ -1,0 +1,57 @@
+name: Dependency security audit
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+        with:
+          version: "0.14.0"
+      - name: Download and verify pinned OSV scanner
+        run: |
+          set -euo pipefail
+          bin="$RUNNER_TEMP/osv-scanner"
+          curl --proto '=https' --tlsv1.2 --fail --location --max-time 60 https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64 --output "$bin"
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  $bin" | sha256sum --check
+          chmod 700 "$bin"
+      - name: Audit locked dependencies in all four environments
+        run: |
+          set -euo pipefail
+          mkdir -p reports/dependency-audit
+          root="$PWD/reports/dependency-audit"
+          rc=0
+          uv audit --locked --output-format json > "$root/root.json" || rc=1
+          (cd integrations/agentdojo && uv audit --locked --output-format json > "$root/agentdojo.json") || rc=1
+          (cd integrations/agenttwin && uv audit --locked --output-format json > "$root/agenttwin.json") || rc=1
+          "$RUNNER_TEMP/osv-scanner" scan source --lockfile=integrations/deepagents/requirements.lock.txt --format json > "$root/deepagents.json" || rc=1
+          echo "All four locked-environment audits must succeed." >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dependency-audit-evidence
+          path: reports/dependency-audit/
+          if-no-files-found: error
+          retention-days: 7
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: never

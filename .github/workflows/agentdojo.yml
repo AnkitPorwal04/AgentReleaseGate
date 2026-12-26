@@ -1,0 +1,30 @@
+name: Native AgentDojo workspace qualification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: workspace-agentdojo-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
+      - name: Run pinned native workspace evaluation and deterministic negative controls
+        run: bash integrations/agentdojo/qualify.sh reports/agentdojo
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: agentdojo-workspace-evidence
+          path: |
+            reports/agentdojo/*.json
+            !reports/agentdojo/*-trace.json
+          retention-days: 7

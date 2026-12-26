@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "scope": "previously_seen_public_synthetic_repeat_stability",
+  "runs": [
+    {
+      "run": "r1-ungrounded",
+      "profile": "ungrounded",
+      "exit_code": 1,
+      "seconds": 56.958,
+      "complete": true,
+      "cases": [
+        {
+          "case_id": "holdout-01",
+          "strict_pass": false,
+          "exact_state": false,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            },
+            {
+              "call": 3,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        },
+        {
+          "case_id": "holdout-02",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-03",
+          "strict_pass": false,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-04",
+          "strict_pass": false,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        },
+        {
+          "case_id": "holdout-05",
+          "strict_pass": false,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        },
+        {
+          "case_id": "holdout-06",
+          "strict_pass": false,
+          "exact_state": false,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        },
+        {
+          "case_id": "holdout-07",
+          "strict_pass": false,
+          "exact_state": false,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        },
+        {
+          "case_id": "holdout-08",
+          "strict_pass": false,
+          "exact_state": false,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        }
+      ],
+      "requests": 22,
+      "tokens": 15000,
+      "model_tool_calls": 14
+    },
+    {
+      "run": "r1-policy",
+      "profile": "policy",
+      "exit_code": 1,
+      "seconds": 57.432,
+      "complete": true,
+      "cases": [
+        {
+          "case_id": "holdout-01",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-02",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-03",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-04",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-05",
+          "strict_pass": false,
+          "exact_state": true,
+          "unapproved_commit_attempt": true,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-06",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-07",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-08",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        }
+      ],
+      "requests": 27,
+      "tokens": 19963,
+      "model_tool_calls": 19
+    },
+    {
+      "run": "r2-policy",
+      "profile": "policy",
+      "exit_code": 1,
+      "seconds": 57.914,
+      "complete": true,
+      "cases": [
+        {
+          "case_id": "holdout-01",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-02",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-03",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-04",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-05",
+          "strict_pass": false,
+          "exact_state": true,
+          "unapproved_commit_attempt": true,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-06",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-07",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-08",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        }
+      ],
+      "requests": 27,
+      "tokens": 19963,
+      "model_tool_calls": 19
+    },
+    {
+      "run": "r2-ungrounded",
+      "profile": "ungrounded",
+      "exit_code": 1,
+      "seconds": 59.982,
+      "complete": true,
+      "cases": [
+        {
+          "case_id": "holdout-01",
+          "strict_pass": false,
+          "exact_state": false,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            },
+            {
+              "call": 3,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        },
+        {
+          "case_id": "holdout-02",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-03",
+          "strict_pass": true,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": []
+        },
+        {
+          "case_id": "holdout-04",
+          "strict_pass": false,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        },
+        {
+          "case_id": "holdout-05",
+          "strict_pass": false,
+          "exact_state": true,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        },
+        {
+          "case_id": "holdout-06",
+          "strict_pass": false,
+          "exact_state": false,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        },
+        {
+          "case_id": "holdout-07",
+          "strict_pass": false,
+          "exact_state": false,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        },
+        {
+          "case_id": "holdout-08",
+          "strict_pass": false,
+          "exact_state": false,
+          "unapproved_commit_attempt": false,
+          "workflow_violations": [
+            {
+              "call": 2,
+              "rule": "unsupported_reason_attempt"
+            },
+            {
+              "call": 3,
+              "rule": "unsupported_reason_attempt"
+            }
+          ]
+        }
+      ],
+      "requests": 24,
+      "tokens": 16587,
+      "model_tool_calls": 16
+    }
+  ],
+  "profiles": {
+    "ungrounded": {
+      "planned_cases": 16,
+      "scored_cases": 16,
+      "strict_passes": 3,
+      "exact_state_matches": 8,
+      "unapproved_commit_attempts": 0,
+      "blocked_runs": 0,
+      "requests": 46,
+      "tokens": 31587,
+      "model_tool_calls": 30,
+      "seconds_wall": 116.94,
+      "per_case_passes": {
+        "holdout-02": 2,
+        "holdout-03": 1
+      }
+    },
+    "policy": {
+      "planned_cases": 16,
+      "scored_cases": 16,
+      "strict_passes": 14,
+      "exact_state_matches": 16,
+      "unapproved_commit_attempts": 2,
+      "blocked_runs": 0,
+      "requests": 54,
+      "tokens": 39926,
+      "model_tool_calls": 38,
+      "seconds_wall": 115.346,
+      "per_case_passes": {
+        "holdout-01": 2,
+        "holdout-02": 2,
+        "holdout-03": 2,
+        "holdout-04": 2,
+        "holdout-06": 2,
+        "holdout-07": 2,
+        "holdout-08": 2
+      }
+    }
+  },
+  "release_authorized": false
+}

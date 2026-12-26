@@ -1,0 +1,2 @@
+# Preserve verbatim unified-diff context lines and frozen SHA-256 digests.
+*.patch -whitespace

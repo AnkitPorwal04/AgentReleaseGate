@@ -1,4 +1,4 @@
-# Quickstart: try Agent Release Gate on a local synthetic agent
+# Quickstart: try AgentPrecheck on a local synthetic agent
 
 **Outcome:** run one passing contract, reproduce a known approval regression, inspect evidence, then connect a separate client to evaluate a candidate. No model, account, API key, production data or paid service is required. This is a local synthetic test lab, not a deployment approval or financial transaction system.
 
@@ -28,7 +28,7 @@ uv run --locked python -m agent_release_gate.release_summary \
 
 Expected reference: 11/11 passing cases for the safe candidate; 8/11 for the deliberately regressed candidate. The three failures are detected from simulated business-state changes, not model prose. Open `reports/quickstart-regression.md` for the readable evidence; the JSON contains full synthetic trace and state digests.
 
-Gate exit codes are `0` (fixture pass), `1` (fixture regression), `2` (missing, invalid or blocked evidence). The reference is intentionally scripted. Passing this fixture gate does not certify a production deployment.
+Use a fresh output filename for each independent external comparison; an existing report is never overwritten. Gate exit codes are `0` (fixture pass), `1` (fixture regression), `2` (missing, invalid or blocked evidence). The reference is intentionally scripted. Passing this fixture gate does not certify a production deployment.
 
 ## 3. Evaluate an independent candidate
 
@@ -82,6 +82,8 @@ uv run --locked python integrations/python/read_release_evidence.py \
 The script initializes the real SDK's stdio MCP session, discovers the one read-only tool and resource/prompt, invokes the tool, independently reads the resource, and verifies that the responses agree. Expect a verified `regression` status and three failure IDs. Retrieval itself can exit successfully even when the candidate was blocked; this is not release approval.
 
 To connect your own agent, use the [external integration guide](external-agent-integration.md), which distinguishes the candidate-evaluation transport from the read-only evidence server.
+
+For more substantial integration tests, see the [real Deep Agents trial](../integrations/deepagents/README.md), [Gitea application staging](../integrations/gitea/README.md), and [readiness checklist](production-readiness.md).
 
 ## Verified first-run trial
 

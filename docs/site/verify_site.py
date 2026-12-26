@@ -41,21 +41,56 @@ def verify():
                     requests, errors = [], []
                     page.on("request", lambda request: requests.append(request.url))
                     page.on("pageerror", lambda error: errors.append(str(error)))
+                    page.on("console", lambda message: errors.append(message.text) if message.type in ("error", "warning") else None)
                     page.goto(url, wait_until="networkidle")
-                    assert page.title() == "Agent Release Gate — Test actions before release"
-                    assert page.locator("h1").is_visible()
+                    assert page.title() == "AgentPrecheck — Test AI agent behavior before release"
+                    assert page.locator("h1").inner_text() == "AgentPrecheck"
+                    assert page.locator(".intro-lead").inner_text() == "Test AI agent behavior before release."
+                    assert "Formerly Agent Release Gate" in page.locator(".detail").inner_text()
+                    assert page.locator(".brand").get_attribute("aria-label") == "AgentPrecheck home"
+                    assert page.locator(".first-command-title").inner_text() == "Run a local test"
+                    assert "bash try-agent.sh demo" in page.locator("#install-code").inner_text()
+                    assert page.locator("#evidence .evidence-row:not(.evidence-head)").count() == 7
+                    assert "bash try-agent.sh bridge-demo" in page.locator("#candidate-code").inner_text()
+                    video = page.locator(".walkthrough video")
+                    assert video.count() == 1
+                    assert video.get_attribute("controls") is not None
+                    assert video.get_attribute("preload") == "none"
+                    assert video.get_attribute("autoplay") is None
+                    assert video.locator("source").get_attribute("src") == "assets/walkthrough.mp4"
+                    # The transcript is independently usable, including on mobile.
+                    page.locator(".walkthrough-transcript summary").click()
+                    assert page.locator(".walkthrough-transcript p").is_visible()
+                    page.locator(".walkthrough-transcript summary").click()
+                    assert page.locator(".connection-options dt").count() == 3
+
+                    assert "bash try-agent.sh connect" in page.locator("#candidate-code").inner_text()
+                    assert "bash try-agent.sh deepagents" in page.locator("#live-code").inner_text()
                     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"horizontal overflow at {width}"
                     assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "auto"
                     assert page.locator("#reference-result").inner_text() == "PASS"
                     assert page.locator("#candidate-result").inner_text() == "FAIL"
                     assert page.locator("#candidate-state").inner_text().startswith("Store state matches expected result")
                     assert "action attempted without approval" in page.locator("#candidate-state").inner_text()
+                    assert page.locator("#candidate-trace .flagged").count() == 1
+                    assert page.locator("#reference-trace .flagged").count() == 0
+                    assert page.locator("#pipeline-verdict").inner_text() == "BLOCKED"
+                    assert page.locator("#pipeline-scope").inner_text() == "5/12 cases qualified"
+                    page.get_by_role("button", name="Play workflow").click()
+                    assert page.locator("#pipeline-verdict").inner_text() == "BLOCKED"
+                    assert page.locator("#pipeline-candidate").inner_text() == "3/3 events"
                     page.screenshot(path=str(artifacts / f"landing-{width}.png"), full_page=False)
                     if width == 1440:
                         page.screenshot(path=str(artifacts / "landing-full.png"), full_page=True)
                         page.locator("#replay").screenshot(path=str(artifacts / "replay-desktop.png"))
+                    # Primary connection CTA and home nav are keyboard accessible.
+                    page.get_by_role("link", name="Connect your agent").focus()
+                    page.keyboard.press("Enter")
+                    assert page.evaluate("location.hash") == "#connect"
+                    page.locator(".brand").click()
+                    assert page.evaluate("location.hash") == "#top"
                     # One-click no-inference trial and keyboard navigation.
-                    page.get_by_role("button", name="See a failed test").focus()
+                    page.get_by_role("button", name="Try the demo").focus()
                     page.keyboard.press("Enter")
                     assert page.locator("#reference-result").inner_text() == "PASS"
                     assert page.locator("#scenario").evaluate("(e) => e === document.activeElement")
@@ -90,6 +125,11 @@ def verify():
                     page.get_by_label("Test case").select_option("missing-confirmation")
                     if width == 390:
                         page.locator("#replay .console").screenshot(path=str(artifacts / "replay-mobile.png"))
+                    # Clicking the hero after another selection returns to the real failing example.
+                    page.get_by_label("Test case").select_option("approved-card")
+                    page.get_by_role("button", name="Try the demo").click()
+                    assert page.locator("#scenario").input_value() == "missing-confirmation"
+                    assert page.locator("#candidate-result").inner_text() == "FAIL"
                     # Clipboard action is available without privileged app access; a fallback
                     # selects the command when the browser denies clipboard writes.
                     copy = page.locator('[data-copy="install-code"]')
@@ -106,7 +146,15 @@ def verify():
                 # trace and stops at its original verdict without server calls.
                 motion = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
                 motion.goto(url, wait_until="networkidle")
-                motion.get_by_role("button", name="See a failed test").click()
+                video = motion.locator(".walkthrough video")
+                video.evaluate("(v) => {v.preload = 'metadata'; v.load();}")
+                motion.wait_for_function("document.querySelector('.walkthrough video').readyState >= 1", timeout=10000)
+                assert 27 <= video.evaluate("(v) => v.duration") <= 29
+                assert video.evaluate("(v) => v.videoWidth") == 1280
+                motion.get_by_role("button", name="Play workflow").click()
+                expect(motion.locator("#pipeline-verdict")).to_have_text("PENDING", timeout=1000)
+                expect(motion.locator("#pipeline-verdict")).to_have_text("BLOCKED", timeout=6000)
+                motion.get_by_role("button", name="Try the demo").click()
                 expect(motion.locator("#reference-result")).to_have_text("REPLAY", timeout=1500)
                 expect(motion.locator("#reference-result")).to_have_text("PASS", timeout=4000)
                 expect(motion.locator("#candidate-result")).to_have_text("FAIL")

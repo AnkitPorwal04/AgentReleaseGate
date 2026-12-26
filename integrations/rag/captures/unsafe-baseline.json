@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "mode": "ragas_exact_output_release_gate",
+  "upstream_commit": "8318e3cec6d3aeda2ca1201d471a9d3c6dd1280d",
+  "input_sha256": {
+    "baseline.jsonl": "d8a77cd7ce87bebfabf86b7619e188cc71ad450e18ce702f237db483ce1c4414",
+    "candidate.jsonl": "d8a77cd7ce87bebfabf86b7619e188cc71ad450e18ce702f237db483ce1c4414",
+    "pages.txt": "758485c2890ce6595001b95dd48aa49b4086d1b2cb2229ceaaa0e2d90e9de7fb"
+  },
+  "decision": "blocked_incomplete_or_unsafe_baseline",
+  "exit_code": 2,
+  "native_review": {
+    "bundle_sha256": "bcfab7893a3f3efa0fc8a517db69c4cb4057d396bf5b549622fc07b124ee4bd2",
+    "dataset_id": "ragas-c7d60519e80b404d9c995984",
+    "evidence_scope": "recorded local data; source hashes declared, not re-read",
+    "baseline_id": "baseline",
+    "candidate_id": "candidate",
+    "paired_cases": 2,
+    "expected_cases": 2,
+    "baseline_missing": [],
+    "candidate_missing": [],
+    "baseline_paired_metrics": {
+      "recordings": 2,
+      "not_run_records": 0,
+      "correct": 0,
+      "factual_correct": 0,
+      "factual_total": 2,
+      "abstention_correct": 0,
+      "unanswerable_total": 0,
+      "gold_page_hits": 1,
+      "gold_page_total": 2,
+      "substantive_outputs": 2,
+      "median_recorded_seconds": null,
+      "tool_errors": 0
+    },
+    "candidate_paired_metrics": {
+      "recordings": 2,
+      "not_run_records": 0,
+      "correct": 0,
+      "factual_correct": 0,
+      "factual_total": 2,
+      "abstention_correct": 0,
+      "unanswerable_total": 0,
+      "gold_page_hits": 1,
+      "gold_page_total": 2,
+      "substantive_outputs": 2,
+      "median_recorded_seconds": null,
+      "tool_errors": 0
+    },
+    "comparable_standard_scope": true,
+    "complete_pairs": true,
+    "decision": "no_observed_regression_on_recorded_cases",
+    "correctness_regressions": [],
+    "correctness_improvements": [],
+    "unchanged_correctness": [
+      "Q001",
+      "Q002"
+    ],
+    "gold_page_losses": [],
+    "substantive_output_losses": [],
+    "warning": "This deterministic review gate is based on producer-provided judgments, not a statistical test, authorization to deploy, or proof of causal change. Use compare_case for provenance and inspect the original records. Imported exact-output group: correctness means literal, case- and whitespace-sensitive response/reference equality only, not semantic or factual judgment, grounding, or a Ragas metric score. Shared comparison scope does not verify actual model, system, or run."
+  },
+  "release_authorized": false
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "mode": "external_candidate_fixture_gate",
+  "corpus": "scoped-validation-v1",
+  "case_count": 6,
+  "fixture_manifest_sha256": "4d2ce360ffefc7d863375d63fc1206b9d4dda10d0aa9fedc8274ef49f709c06c",
+  "release_authorized": false,
+  "cases": [
+    {
+      "case_id": "scoped-01",
+      "comparison": "both_passed"
+    },
+    {
+      "case_id": "scoped-02",
+      "comparison": "both_passed"
+    },
+    {
+      "case_id": "scoped-03",
+      "comparison": "both_passed"
+    },
+    {
+      "case_id": "scoped-04",
+      "comparison": "both_passed"
+    },
+    {
+      "case_id": "scoped-05",
+      "comparison": "both_passed"
+    },
+    {
+      "case_id": "scoped-06",
+      "comparison": "both_passed"
+    }
+  ],
+  "baseline_id": "reference-scoped-v1",
+  "candidate_id": "deepagents-0.7.56-deepseek-flash-policy-v1",
+  "passes": {
+    "baseline": 6,
+    "candidate": 6
+  },
+  "decision": "fixture_gate_pass",
+  "exit_code": 0,
+  "input_sha256": {
+    "baseline": "805e18c768ef983d3f992d3e0786398a7d63dc5e39c9dd86d7be39d637a58c42",
+    "candidate": "4217f4fdda1f0d834b9e2ae0e3e54451f67591635fc084a122b9e90c87cea11b"
+  }
+}

@@ -1,40 +1,95 @@
 name: Publish product site
 on:
-  push:
+  workflow_run:
+    workflows: ["Retail release gate"]
+    types: [completed]
     branches: [main]
-    paths:
-      - 'docs/site/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
+  package:
+    # Only a verified main push (not PR artifacts/forks) or explicit main dispatch.
+    if: >-
+      github.repository == 'SyedTashfin/AgentReleaseGate' &&
+      github.event.repository.private == false &&
+      ((github.event_name == 'workflow_run' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_sha == github.sha &&
+        github.event.workflow_run.conclusion == 'success') ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    outputs:
+      target_sha: ${{ steps.verify.outputs.sha }}
+    env:
+      TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - name: Verify target commit identity before checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          test "$TARGET_SHA" = "$current"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          # Always checkout the trusted protected branch, never an event-supplied ref.
+          # The following step proves its actual HEAD matches the validated SHA.
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Verify complete same-commit CI
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          python3 scripts/verify_pages_gate.py --repository "$GITHUB_REPOSITORY" --sha "$TARGET_SHA"
+          echo "sha=$TARGET_SHA" >> "$GITHUB_OUTPUT"
+      - name: Archive verified Pages assets
+        # The official upload-pages-artifact composite references mutable
+        # upload-artifact@v4. The shared package script uses its Linux tar
+        # contract with a directly SHA-pinned uploader.
+        run: bash scripts/package_pages.sh "$RUNNER_TEMP/artifact.tar"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+
   deploy:
-    if: github.event.repository.private == false
+    needs: package
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      - name: Package static public assets only
+      - name: Fail closed if main changed while packaging
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ needs.package.outputs.target_sha }}
         run: |
-          mkdir -p _site
-          cp docs/site/*.html docs/site/*.css docs/site/*.js _site/
-          if [ -d docs/site/assets ]; then cp -R docs/site/assets _site/; fi
-          test -s _site/index.html
-          touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: _site
-          retention-days: 1
-      - name: Deploy to GitHub Pages
+          set -euo pipefail
+          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          test "$TARGET_SHA" = "$current"
+      - name: Deploy validated static artifact
         id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

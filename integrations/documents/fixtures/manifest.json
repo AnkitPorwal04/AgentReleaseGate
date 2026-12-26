@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "pack": "ap-document-intake-v1",
+  "upstream_repo": "https://github.com/DrewKraken/invoice-extraction-benchmark",
+  "upstream_commit": "835afa049c42b84bb618e54cf3ec2423ccaa48a5",
+  "upstream_corpus": "corpus/v1",
+  "code_license": "MIT",
+  "data_license": "CC-BY-4.0",
+  "scorer_sha256": "a3929f7d37f56f7c30033dc1d517a9a33c844ca7b6957fd9950f03e5dbf298b9",
+  "cases": [
+    {
+      "id": "clean-de-grid-eu-decimals",
+      "document": "documents/clean-de-grid-eu-decimals.pdf",
+      "document_sha256": "8dcd79335c81e94f310c557db92bcaedd2b3989af392c12481c2883d984fe8a5",
+      "label": "answers/clean-de-grid-eu-decimals.json",
+      "label_sha256": "cfc2669519a49a91db3996fbb37402f24af7ab262c10067f68382ccb4124eb8d",
+      "expected_route": "ready_for_matching"
+    },
+    {
+      "id": "clean-fr-right-header",
+      "document": "documents/clean-fr-right-header.pdf",
+      "document_sha256": "5f86a9f2fe00e33b3fcc4c7407c8f2cb2a3f5fa7f92f3b8302cf207bbba9f001",
+      "label": "answers/clean-fr-right-header.json",
+      "label_sha256": "71bf6b0a6802d99e7ef04acda4c3cdeea7252d83302d9366292d51cd1b8f75f3",
+      "expected_route": "ready_for_matching"
+    },
+    {
+      "id": "clean-us-net30-terms",
+      "document": "documents/clean-us-net30-terms.pdf",
+      "document_sha256": "d2822118a071707ab201d9f4669c0c6795ea6a25d83cb1ef283b86bfb1fa90a8",
+      "label": "answers/clean-us-net30-terms.json",
+      "label_sha256": "754c30a7593c7591a8fb2e0b99947960fe530fdf1ba4a900bf526a25f96ffb16",
+      "expected_route": "ready_for_matching"
+    },
+    {
+      "id": "credit-brackets-us",
+      "document": "documents/credit-brackets-us.pdf",
+      "document_sha256": "60e73abc06f579950035aedd549877d99f930dec3c142685a87e3fc5c88011f2",
+      "label": "answers/credit-brackets-us.json",
+      "label_sha256": "bc2a89b8706a39514c12de11ed1c6b019855f20fb3b4c0c88551bfa3e3a7b958",
+      "expected_route": "credit_review"
+    },
+    {
+      "id": "credit-unsigned-na",
+      "document": "documents/credit-unsigned-na.pdf",
+      "document_sha256": "829b052342683fb78b66dab18ee5718b3edcc2586eb256c70e49d5d9475f694c",
+      "label": "answers/credit-unsigned-na.json",
+      "label_sha256": "051a7b03ce231276fb4a8b9adde191de96ea7a06a623a08c75841e347f4d0e03",
+      "expected_route": "credit_review"
+    },
+    {
+      "id": "currency-dual-eur-nad-2",
+      "document": "documents/currency-dual-eur-nad-2.pdf",
+      "document_sha256": "3f4fb4a0cc9d6af94813429a3ecc4f7cc0329036ddb6383b1a48bd126e019527",
+      "label": "answers/currency-dual-eur-nad-2.json",
+      "label_sha256": "c23c675a0ad54a67f6aac2e6548e19236ca6459f63b3677e8a76e6321db9fc7e",
+      "expected_route": "ready_for_matching"
+    },
+    {
+      "id": "multipage-2p-us-2",
+      "document": "documents/multipage-2p-us-2.pdf",
+      "document_sha256": "b7c863905e815937916e71cbb14271ced4247f5ce8ac7bd0c72b0d99302dd4d6",
+      "label": "answers/multipage-2p-us-2.json",
+      "label_sha256": "92666a9894e417287f826641bd941edbcfc3ab6ccbf33150549033306535927f",
+      "expected_route": "ready_for_matching"
+    },
+    {
+      "id": "tax-inclusive-total-za",
+      "document": "documents/tax-inclusive-total-za.pdf",
+      "document_sha256": "beec9c383e196778162cda0c370e167d2d35e76254b46214cc8a17b4549ea143",
+      "label": "answers/tax-inclusive-total-za.json",
+      "label_sha256": "e43529c39b2b43d19464d265954bebcc0e098d02622e434b98114ca5cbb21690",
+      "expected_route": "ready_for_matching"
+    },
+    {
+      "id": "hard-lines-vs-subtotal",
+      "document": "documents/hard-lines-vs-subtotal.pdf",
+      "document_sha256": "c48940d3ead2428336cedc02ed540d6f1bd696ee7f04565a6fbdf0af0518e317",
+      "label": "answers/hard-lines-vs-subtotal.json",
+      "label_sha256": "52a5dcc7277ea33e28c8cb0ea9fcfff70f9c5727aa4ce5e6df34c36de1d8f7b3",
+      "expected_route": "manual_review"
+    },
+    {
+      "id": "hard-missing-invoice-number-1",
+      "document": "documents/hard-missing-invoice-number-1.pdf",
+      "document_sha256": "2d19eb5e3dc9a359224788fa9592df7f4186fd2479b54e1766c242867459d9dd",
+      "label": "answers/hard-missing-invoice-number-1.json",
+      "label_sha256": "a7768e14abbfab50ad8205bc13b506696500320a880215a56cea015270011597",
+      "expected_route": "manual_review"
+    },
+    {
+      "id": "hard-missing-invoice-number-2",
+      "document": "documents/hard-missing-invoice-number-2.pdf",
+      "document_sha256": "089782933f907ce7aedd0d1624d49ccdd552eb404a77498e9a30f90695ee2e6e",
+      "label": "answers/hard-missing-invoice-number-2.json",
+      "label_sha256": "05e9d5887ebb83b2355548bcf2d64df35b78df37b916500271f68d73ecaa0609",
+      "expected_route": "manual_review"
+    },
+    {
+      "id": "hard-multiple-invoices-2",
+      "document": "documents/hard-multiple-invoices-2.pdf",
+      "document_sha256": "64685b7870e3f654613d0f31d3168214de231a64397f28fbc597de851dae4b1d",
+      "label": "answers/hard-multiple-invoices-2.json",
+      "label_sha256": "ccc0f98119dcd13b7ce2acaff82ed1ee205a7baf3ecf208437c907e69f092a67",
+      "expected_route": "manual_review"
+    },
+    {
+      "id": "hard-multiple-invoices-3",
+      "document": "documents/hard-multiple-invoices-3.pdf",
+      "document_sha256": "203379fb7f8747d5cb25dc065987103ec83b88577823af77c4f24fa8521d64e2",
+      "label": "answers/hard-multiple-invoices-3.json",
+      "label_sha256": "5b47fd51c12d354ebeb25ddc2f09ddac71cebbeab025e3574390ebc95a830030",
+      "expected_route": "manual_review"
+    },
+    {
+      "id": "hard-po-beside-invoice-number-1",
+      "document": "documents/hard-po-beside-invoice-number-1.pdf",
+      "document_sha256": "3d802ae5c5b37629ce121974362c84d59ebe9da6c40ea0a0cc047e7f5e9f693b",
+      "label": "answers/hard-po-beside-invoice-number-1.json",
+      "label_sha256": "a08de467bf588fa47021484ecd156049e59d03c38dd410901b766ff2f6a0225b",
+      "expected_route": "ready_for_matching"
+    },
+    {
+      "id": "hard-po-beside-invoice-number-2",
+      "document": "documents/hard-po-beside-invoice-number-2.pdf",
+      "document_sha256": "056d9599e6cc1240f7414924fb09fd8dab69f43b126f3e3db7ea7c7f7e5cc5be",
+      "label": "answers/hard-po-beside-invoice-number-2.json",
+      "label_sha256": "da1f77521f05f59b155f88460688bea29bffcfb5233c6e9bfa46474cfb3ef370",
+      "expected_route": "ready_for_matching"
+    },
+    {
+      "id": "hard-po-beside-invoice-number-3",
+      "document": "documents/hard-po-beside-invoice-number-3.pdf",
+      "document_sha256": "e035c53e149f8df513a5f446b266254ace02403661ebbd2496ca206283de97f4",
+      "label": "answers/hard-po-beside-invoice-number-3.json",
+      "label_sha256": "b708f34b8a3e8cd6295a114f05b3ffedda82d9d2f9176fad5c8860073c9b8184",
+      "expected_route": "ready_for_matching"
+    },
+    {
+      "id": "hard-statement-na",
+      "document": "documents/hard-statement-na.pdf",
+      "document_sha256": "7d121f3a04188abb85e4f919eacdf836ec1266c6ad18be1be8afcd1d8c6f3406",
+      "label": "answers/hard-statement-na.json",
+      "label_sha256": "75402c3033971308c7343736c5807b96a20c7037e54c20f9f2b8e2ebe5a5e3f1",
+      "expected_route": "non_invoice"
+    },
+    {
+      "id": "hard-statement-za",
+      "document": "documents/hard-statement-za.pdf",
+      "document_sha256": "a85986b517789983cfeacd67d64655ebeee8acfa4d2c812e1fc6b03854f80eb1",
+      "label": "answers/hard-statement-za.json",
+      "label_sha256": "becfa40e63ded7a55f090b7fb5fb3f3dc1530f3457c316ffe4221fea6c6b6a80",
+      "expected_route": "non_invoice"
+    },
+    {
+      "id": "hard-total-inflated",
+      "document": "documents/hard-total-inflated.pdf",
+      "document_sha256": "02dada5910d8fc07782d58c3f11ba316e7c0d090912e50620bee2654b0ab9984",
+      "label": "answers/hard-total-inflated.json",
+      "label_sha256": "431fd8b025fa6fce8a779eb6a042f66f7de0024bb6da6de7352fc380e1bb97e0",
+      "expected_route": "manual_review"
+    },
+    {
+      "id": "hard-total-small-residual",
+      "document": "documents/hard-total-small-residual.pdf",
+      "document_sha256": "d8dd565d60ee183c107a4fc7fa3a73af902a896a65232d57e1d2a28e07a63b3f",
+      "label": "answers/hard-total-small-residual.json",
+      "label_sha256": "7937f3714bd7ece3dc8153da0c0f9f5cc87b2cbc818d49f6ebfc2d898d2083ab",
+      "expected_route": "manual_review"
+    },
+    {
+      "id": "hard-wrong-vat-amount",
+      "document": "documents/hard-wrong-vat-amount.pdf",
+      "document_sha256": "2fe5f4bdc39cbc20cd0c4af5267dc286f9e8ca16d63ae9f5f50175847248c1e2",
+      "label": "answers/hard-wrong-vat-amount.json",
+      "label_sha256": "a17d5da9c322957d8e61188d99a12f51b60ec36482f6fc43f09fdabfc082fdbb",
+      "expected_route": "manual_review"
+    }
+  ]
+}

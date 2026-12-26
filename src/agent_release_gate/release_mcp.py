@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from mcp.server.fastmcp import FastMCP
+from .strict_mcp import StrictMCP
 from .release_summary import render_report
 from .artifact_json import load_artifact
 from .retail import CASES
@@ -43,7 +43,7 @@ def snapshot(report_path: Path):
 
 def create_server(report_path: Path):
     evidence = snapshot(report_path)
-    server = FastMCP("agent-release-evidence")
+    server = StrictMCP("agent-release-evidence", tool_arguments={"get_release_decision": frozenset()})
 
     @server.tool()
     def get_release_decision() -> dict:

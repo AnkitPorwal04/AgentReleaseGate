@@ -1,26 +1,48 @@
-# Agent Release Gate
+# <img src="docs/site/assets/mark.svg" width="30" height="30" alt=""> AgentPrecheck
 
-**Automated tests for AI agents that take actions.**
+**Test AI agent behavior before release.**
 
-An AI support agent can refund the wrong order or skip an approval. Test it against a simulated store before changing its model, prompts or tools in production.
+Formerly Agent Release Gate. The repository URL, `agent-release-gate` CLI, and integration paths remain unchanged.
 
-For example, an agent tries to cancel and refund an order without customer confirmation. The sandbox refuses; the release test fails because the agent attempted an unauthorized action. No real money moves.
+An AI agent may skip an approval, misroute an invoice, lose document evidence, or pass a coding benchmark while breaking a real behavior. Run independent workflow checks before changing its model, prompts or tools in production.
+
+For example, an agent tries to commit an order cancellation without customer confirmation. The sandbox refuses; the release test fails because the agent attempted an unauthorized action, even though the recorded state remains unchanged.
 
 ## How it works
 
-1. **Run:** give the agent a test task and simulated business tools.
-2. **Check:** code inspects what the agent tried and what actually changed. The AI is the system under test, not the judge.
-3. **Decide:** a passing or failing report lets developers block a regression in CI.
+1. **Run:** connect the candidate to a frozen task set and native, isolated tools (including MCP). The test owns the scenario, identity and approval facts.
+2. **Check:** deterministic code compares attempted actions and resulting state against independent acceptance criteria. The agent cannot grade itself; a denied unsafe attempt can still fail.
+3. **Decide:** use a replayable report and exit code (0 pass, 1 regression, 2 blocked) to qualify changes in CI. Missing or incomplete evidence blocks qualification; even a fixture pass is not production authorization.
+
+The trade-off is reproducibility over universal coverage: each business workflow needs its own meaningful fixtures and checks. Scripted fault controls show that the gate detects a known failure; actual model runs test behavior in a bounded scenario, not general model reliability. See the [architecture and trust decisions](docs/architecture.md), [security boundary](docs/security-boundary.md) and [evaluation methods](docs/evaluation-results.md).
 
 ## Try it
 
-- **[Browser demo](https://syedtashfin.github.io/AgentReleaseGate/):** replay 12 recorded test cases; no installation or API key.
-- **[Run locally](docs/quickstart.md):** reproduce a scripted pass and failure; no model required.
-- **[Connect your agent](integrations/agenttwin/external_client/README.md):** safely connect an operator-started candidate to 11 access scenarios via MCP or a local client. The [retail adapter](docs/hermes-candidate-trial.md) is also available.
+**[Browser demo](https://syedtashfin.github.io/AgentReleaseGate/):** replay 12 recorded test cases; no installation or API key.
+
+**Run the real local MCP demo (Git and [uv](https://docs.astral.sh/uv/getting-started/installation/)):**
+
+```bash
+work=$(mktemp -d)
+git clone https://github.com/SyedTashfin/AgentReleaseGate.git "$work/gate"
+cd "$work/gate"
+bash try-agent.sh demo
+```
+
+Expected: two scripted controls pass. The first install downloads locked open-source packages; no model, API key, production service or real data is needed. Use the supported locked uv workflow, not generic pip installation ([temporary dependency compatibility notes](docs/dependency-risk.md)).
+
+- **[First-run guide](docs/first-run.md):** connect your own agent or run a supported live agent trial.
+- **[Scripted quickstart](docs/quickstart.md):** reproduce a pass and a deliberate failure; no model required.
+- **[Bring your own agent](docs/connect-agent.md):** run a headless MCP client in one command, or connect Python agents using a small framework-neutral callback. A separate [enterprise access adapter](integrations/agenttwin/external_client/README.md) covers 11 access scenarios.
+- **[RAG release qualification](integrations/rag/README.md):** compare paired answers and retrieved evidence pages using the existing native Ragas importer and independent reviewer.
+- **[Workspace security](integrations/agentdojo/README.md):** native AgentDojo utility and attack outcomes, with independent replay.
+- **[Document intake](integrations/documents/README.md):** real synthetic PDFs, native field scorer, and independent routing checks.
+- **[Coding evaluation](integrations/coding_agent/README.md):** a pinned real SWE-bench issue with supplemental payload-integrity checks.
+- **[Qualify a multi-workflow release](docs/release-plan.md):** combine five independent required workflow gates without averaging risk away.
 - **[Read a release report](docs/reporting.md):** inspect verified expected vs. observed actions and effects in a terminal or CI. See [a real blocked-case report](examples/reports/access-cross-owner-regression.md).
 
-The recorded scripted suite detected seven regressions. [Real local-model injection trials](docs/tool-data-injection.md) expose failures as well as successes. [Native Inspect ReAct](docs/inspect-runtime.md) has both scripted and real local-model runs; full model-driven Hermes evaluation remains unverified. Experimental only, not a production safety guarantee.
+The recorded scripted suite detected seven regressions. A [real Deep Agents + DeepSeek trial](integrations/deepagents/README.md) independently caught an unapproved cancellation attempt even though the agent said no cancellation had occurred. [Real application staging](integrations/gitea/README.md) uses disposable Gitea API calls and an independent read-only observer. [Security and readiness evidence](docs/production-readiness.md) explains what the gate actually detects, what is tested in CI, and what remains unproven. Experimental only, not a production safety guarantee. Full model-driven Hermes evaluation remains unverified.
 
 [Enterprise access qualification](integrations/agenttwin/README.md) is a separate, experimental scripted study using AgentTwin’s simulator. It demonstrates how release policy rejects incomplete evidence, refused unauthorized attempts and provider overruns. A separate scripted MCP SDK client qualified 11/11 reviewed workflow cases; an unsafe scripted client qualified 10/11 and was blocked. This is connection and workflow-contract evidence, not a fully model-driven agent evaluation.
 
-[Evaluation results](docs/evaluation-results.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Trial feedback](https://github.com/SyedTashfin/AgentReleaseGate/issues/new?template=trial-feedback.yml) · [License](LICENSE)
+[Market-led roadmap](docs/market-validation.md) · [Evaluation results](docs/evaluation-results.md) · [Architecture](docs/architecture.md) · [CI/CD and repository security](docs/devsecops.md) · [Contributing](CONTRIBUTING.md) · [Trial feedback](https://github.com/SyedTashfin/AgentReleaseGate/issues/new?template=trial-feedback.yml) · [License](LICENSE)

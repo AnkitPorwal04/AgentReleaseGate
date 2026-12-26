@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <title>AgentPrecheck comparison mark</title>
+  <g stroke="#245c93" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 7h7l9 9h10M3 25h7l9-9"/>
+    <path d="M22 4v7m0 10v7M25 12l4 4-4 4"/>
+  </g>
+</svg>

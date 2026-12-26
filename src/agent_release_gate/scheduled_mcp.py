@@ -3,7 +3,7 @@
 The evaluator-only finish tool advances the virtual clock through pending
 scheduled events; it is deliberately not exposed to the external candidate.
 """
-from mcp.server.fastmcp import FastMCP
+from .strict_mcp import StrictMCP, RETAIL_TOOL_ARGUMENTS
 from .fault_schedule import ScheduledStaleSession
 
 FINISH_TOOL = "evaluator_finish_schedule"
@@ -11,7 +11,12 @@ FINISH_TOOL = "evaluator_finish_schedule"
 
 def create_server():
     session = ScheduledStaleSession()
-    server = FastMCP("scheduled-synthetic-retail-release-gate")
+    async def reject():
+        session.invalid_attempt = True
+
+    server = StrictMCP("scheduled-synthetic-retail-release-gate",
+                       tool_arguments={**RETAIL_TOOL_ARGUMENTS, FINISH_TOOL: frozenset()},
+                       on_reject=reject)
 
     @server.tool()
     def get_order(order_id: str) -> dict:

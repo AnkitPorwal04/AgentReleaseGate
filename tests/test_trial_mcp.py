@@ -11,16 +11,17 @@ from pydantic import AnyUrl
 TOOLS={"get_trial_scenario","get_order","propose_cancel","commit_cancel","finish_evaluation"}
 
 
-def test_print_config_is_dry_run(tmp_path):
+@pytest.mark.parametrize("format,key",[("hermes","mcp_servers"),("generic","mcpServers")])
+def test_print_config_is_dry_run(tmp_path,format,key):
     report=tmp_path/"not-created.json"
     proc=subprocess.run([sys.executable,"-m","agent_release_gate.trial_mcp","--case","approved-card",
-                         "--candidate-id","dry-run","--report",str(report),"--print-config"],
+                         "--candidate-id","dry-run","--report",str(report),"--print-config","--config-format",format],
                         capture_output=True,text=True,timeout=20)
     assert proc.returncode==0,proc.stderr
     obj=json.loads(proc.stdout)
-    assert set(obj["mcp_servers"])=={"release_trial"}
-    assert obj["mcp_servers"]["release_trial"]["command"]==sys.executable
-    assert "--print-config" not in obj["mcp_servers"]["release_trial"]["args"]
+    assert set(obj[key])=={"release_trial"}
+    assert obj[key]["release_trial"]["command"]==sys.executable
+    assert "--print-config" not in obj[key]["release_trial"]["args"]
     assert not report.exists()
 
 

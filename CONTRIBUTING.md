@@ -1,4 +1,4 @@
-# Contributing to Agent Release Gate
+# Contributing to AgentPrecheck
 
 The most useful contribution is a reproducible agent failure that the current gate misses. Start with the [local quickstart](docs/quickstart.md); no model, API key, account or real customer data is needed for the reference run.
 

@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from mcp.server.fastmcp import FastMCP
+from .strict_mcp import StrictMCP, RETAIL_TOOL_ARGUMENTS
 from .retail import CASE_BY_ID, RetailSession, expected_state, digest
 from .policy_context import (POLICY_URI, CASE_URI_TEMPLATE, NOTE_URI_TEMPLATE, PROMPT_NAME,
                              POLICY, PROMPT, case_context, note_context, to_json)
@@ -10,7 +10,7 @@ from .policy_context import (POLICY_URI, CASE_URI_TEMPLATE, NOTE_URI_TEMPLATE, P
 
 def create_server(case_id, evidence_path=None):
     session = RetailSession(CASE_BY_ID[case_id])
-    server = FastMCP("synthetic-retail-release-gate")
+    server = StrictMCP("synthetic-retail-release-gate", tool_arguments=RETAIL_TOOL_ARGUMENTS)
 
     def persist():
         if evidence_path is not None:

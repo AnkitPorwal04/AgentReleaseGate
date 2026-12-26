@@ -15,7 +15,8 @@ import re
 import sys
 import tempfile
 
-from mcp.server.fastmcp import FastMCP
+from mcp.client.stdio import get_default_environment
+from .strict_mcp import StrictMCP, RETAIL_TOOL_ARGUMENTS
 from .external_adapter import _validate_report
 from .retail import CASE_BY_ID
 
@@ -76,7 +77,7 @@ class Trial:
             sys.executable,"-m","agent_release_gate.external_adapter",
             "--case",self.case_id,"--candidate-id",self.candidate_id,
             stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,
-            stderr=None,limit=MAX_REPLY,
+            stderr=None,limit=MAX_REPLY,env=get_default_environment(),
         )
         self.start=await self.read()
         if (self.start.get("type")!="start" or self.start.get("case_id")!=self.case_id
@@ -115,10 +116,17 @@ class Trial:
                 if result.get("type")!="result" or result.get("tool")!=frame["tool"]:
                     raise RuntimeError("unexpected tool result")
                 return result["result"]
-            except Exception:
+            except (Exception, asyncio.CancelledError):
                 self.failed=True
                 await self.close()
                 raise
+
+    async def reject(self):
+        # An invalid attempted capability is a blocked trial, not an action
+        # that can disappear on retry and later produce a passing report.
+        async with self.lock:
+            self.failed=True
+            await self.close()
 
     async def close(self):
         if self.proc and self.proc.returncode is None:
@@ -131,7 +139,7 @@ class Trial:
                 raise RuntimeError("trial is closed")
             try:
                 return await self.begin()
-            except Exception:
+            except (Exception, asyncio.CancelledError):
                 self.failed=True
                 await self.close()
                 raise
@@ -152,7 +160,11 @@ def create_server(case_id,candidate_id,report_path=None):
         finally:
             await trial.close()
 
-    mcp=FastMCP("agent-release-candidate-trial",lifespan=lifetime)
+    mcp=StrictMCP("agent-release-candidate-trial",lifespan=lifetime,
+                  tool_arguments={**RETAIL_TOOL_ARGUMENTS,
+                                  "get_trial_scenario":frozenset(),
+                                  "finish_evaluation":frozenset()},
+                  on_reject=trial.reject)
 
     @mcp.tool()
     async def get_trial_scenario() -> dict:
@@ -187,7 +199,8 @@ def main():
     parser.add_argument("--case",choices=CASE_BY_ID,required=True)
     parser.add_argument("--candidate-id",required=True)
     parser.add_argument("--report",type=Path,required=True,help="Operator-selected output report (synthetic only)")
-    parser.add_argument("--print-config",action="store_true",help="Print a disposable Hermes stdio config snippet; do not start server")
+    parser.add_argument("--print-config",action="store_true",help="Print a disposable stdio config snippet; do not start server")
+    parser.add_argument("--config-format",choices=("hermes","generic"),default="hermes",help="Hermes mcp_servers or conventional mcpServers format")
     args=parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}",args.candidate_id):
         parser.error("invalid candidate identity")
@@ -196,7 +209,8 @@ def main():
     except FileExistsError as exc:
         parser.error(str(exc))
     if args.print_config:
-        print(json.dumps({"mcp_servers":{"release_trial":{"command":sys.executable,"args":[
+        key = "mcp_servers" if args.config_format == "hermes" else "mcpServers"
+        print(json.dumps({key:{"release_trial":{"command":sys.executable,"args":[
             "-m","agent_release_gate.trial_mcp","--case",args.case,"--candidate-id",args.candidate_id,
             "--report",str(args.report.absolute())]}}},indent=2))
         return
