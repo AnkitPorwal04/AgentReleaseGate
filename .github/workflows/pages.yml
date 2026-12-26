@@ -20,6 +20,7 @@ jobs:
         github.event.workflow_run.event == 'push' &&
         github.event.workflow_run.head_branch == 'main' &&
         github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_sha == github.sha &&
         github.event.workflow_run.conclusion == 'success') ||
        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
@@ -43,7 +44,9 @@ jobs:
           test "$TARGET_SHA" = "$current"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ env.TARGET_SHA }}
+          # Always checkout the trusted protected branch, never an event-supplied ref.
+          # The following step proves its actual HEAD matches the validated SHA.
+          ref: refs/heads/main
           persist-credentials: false
       - name: Verify complete same-commit CI
         id: verify

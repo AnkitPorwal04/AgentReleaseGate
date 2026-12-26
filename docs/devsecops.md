@@ -72,8 +72,9 @@ hosted PR run and its scope is understood.
 
 Pages is the only public deployment. The publication workflow is triggered by
 the completed retail CI **main push** workflow, never by a pull request's
-artifact. It checks out the exact target main commit without persisted Git
-credentials, verifies the same-commit push runs and exact successful job/check
+artifact. It checks out only the fixed protected main branch without persisted Git
+credentials, proves its actual HEAD matches the prevalidated target commit
+before executing any repository script, verifies the same-commit push runs and exact successful job/check
 identities for all six integration checks and the source-quality check, and
 confirms the target is still current main before packaging only the intended
 static site. It also refuses symlinked site inputs. Missing, stale, failed,

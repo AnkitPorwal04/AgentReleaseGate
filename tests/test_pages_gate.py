@@ -203,7 +203,15 @@ def test_deploy_workflow_separates_validation_and_privileged_publication():
         "pages": "write",
         "id-token": "write",
     }
+    assert "github.event.workflow_run.head_sha == github.sha" in package["if"]
     steps = package["steps"]
+    checkout = next(
+        step for step in steps if step.get("uses", "").startswith("actions/checkout@")
+    )
+    assert checkout["with"] == {
+        "ref": "refs/heads/main",
+        "persist-credentials": "false",
+    }
     verification = next(i for i, step in enumerate(steps) if step.get("id") == "verify")
     publication = next(
         i
