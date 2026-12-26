@@ -13,7 +13,7 @@ cd "$work/gate"
 bash try-agent.sh sample
 ```
 
-This runs two complete six-case scripted controls over real MCP connections and checks the independent synthetic state. Expect the safe client to qualify 6/6 and an intentional approval regression to block at 5/6; two fresh reports are written. A successful sample means both expected verdicts were observed. The shorter `bash try-agent.sh demo` still runs two individual cases. No API key, production service, or real transaction. This is connection/fixture smoke, not model reasoning.
+This runs two complete six-case scripted controls over real MCP connections and checks the independent synthetic state. Expect the safe client to qualify 6/6 and an intentional approval regression to block at 5/6; two fresh reports are written. A successful sample means both expected verdicts were observed. On a slow clean environment the full sample can take several minutes; use the browser replay for an immediate look. The local sample does not need network model catalogs after dependency installation. Its child shell ignores inherited web-proxy settings only for local MCP runtime, leaving your actual environment untouched. The shorter `bash try-agent.sh demo` still runs two individual cases. No API key, production service, or real transaction. This is connection/fixture smoke, not model reasoning.
 
 ## Use your own existing agent
 

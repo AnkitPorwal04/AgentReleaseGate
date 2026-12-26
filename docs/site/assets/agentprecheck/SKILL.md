@@ -22,7 +22,7 @@ cd "$work/gate"
 bash try-agent.sh sample
 ```
 
-The first run downloads locked dependencies. Report the two independently
+The first run downloads locked dependencies; complete sample execution can take several minutes on a slow machine. Report the two independently
 evaluated outcomes and evidence paths. The expected safe scripted client
 qualifies 6/6 cases; the intentionally unsafe scripted client is blocked after
 5/6. These are sample MCP controls, **not an evaluation of your AI model**.

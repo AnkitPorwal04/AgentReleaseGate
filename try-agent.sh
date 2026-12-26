@@ -45,7 +45,16 @@ if [[ "$mode" == claude-code ]]; then
     echo "Claude Code test needs the installed CLI and a dedicated ANTHROPIC_API_KEY in an independently isolated test environment. No key is required for sample." >&2; exit 2
   fi
 fi
+echo "Preparing locked local environment (first run may download dependencies)..."
 uv sync --locked --python 3.12 --quiet
+# Dependency installation may need the operator's proxy. The no-key runtime
+# uses only local MCP pipes and synthetic state, not HTTP. tau2 eagerly
+# initializes httpx; inherited SOCKS settings otherwise break this demo
+# when the optional SOCKS transport is absent. This child shell only.
+case "$mode" in
+  sample|demo|connect|suite-demo|bridge-demo)
+    unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy ;;
+esac
 mkdir -p reports
 work="$(mktemp -d "$root/reports/first-run.XXXXXXXX")"
 echo "Evidence directory: $work"
@@ -60,11 +69,11 @@ case "$mode" in
         --candidate-id "sample-$profile" --baseline "$baseline" \
         --report "$work/$profile.json" -- \
         "$root/.venv/bin/python" "$root/integrations/python/suite_client.py" \
-        --config '{mcp_config}' --profile "$profile"
+        --config '{mcp_config}' --profile "$profile" 2> "$work/$profile.log"
       code=$?
       set -e
       if [[ "$code" != "$expected" || ! -s "$work/$profile.json" ]]; then
-        echo "Sample did not produce the expected independent verdict. BLOCKED." >&2
+        echo "Sample did not produce the expected independent verdict. BLOCKED. See $work/$profile.log." >&2
         exit 2
       fi
     done
