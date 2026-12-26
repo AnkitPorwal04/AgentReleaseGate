@@ -26,3 +26,10 @@ asyncio_mode = "strict"
 
 [tool.hatch.metadata]
 allow-direct-references = true
+
+[tool.uv]
+# Pinned tau2 capped LiteLLM to avoid compromised versions 1.82.7/1.82.8
+# (upstream PR #193). This temporary uv-only compatibility override selects
+# a narrowly pinned, attested security release while upstream PR #835 is open.
+# Retain the native τ² source pin and offline test boundary. See docs/dependency-risk.md.
+override-dependencies = ["litellm==1.114.1"]
