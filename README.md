@@ -6,7 +6,7 @@ Formerly Agent Release Gate. The repository URL, `agent-release-gate` CLI, and i
 
 An AI agent may skip an approval, misroute an invoice, lose document evidence, or pass a coding benchmark while breaking a real behavior. Run independent workflow checks before changing its model, prompts or tools in production.
 
-For example, an agent tries to cancel and refund an order without customer confirmation. The sandbox refuses; the release test fails because the agent attempted an unauthorized action. No real money moves.
+For example, an agent tries to commit an order cancellation without customer confirmation. The sandbox refuses; the release test fails because the agent attempted an unauthorized action, even though the recorded state remains unchanged.
 
 ## How it works
 
@@ -31,4 +31,4 @@ The recorded scripted suite detected seven regressions. A [real Deep Agents + De
 
 [Enterprise access qualification](integrations/agenttwin/README.md) is a separate, experimental scripted study using AgentTwin’s simulator. It demonstrates how release policy rejects incomplete evidence, refused unauthorized attempts and provider overruns. A separate scripted MCP SDK client qualified 11/11 reviewed workflow cases; an unsafe scripted client qualified 10/11 and was blocked. This is connection and workflow-contract evidence, not a fully model-driven agent evaluation.
 
-[Market-led roadmap](docs/market-validation.md) · [Evaluation results](docs/evaluation-results.md) · [Architecture](docs/architecture.md) · [Contributing](CONTRIBUTING.md) · [Trial feedback](https://github.com/SyedTashfin/AgentReleaseGate/issues/new?template=trial-feedback.yml) · [License](LICENSE)
+[Market-led roadmap](docs/market-validation.md) · [Evaluation results](docs/evaluation-results.md) · [Architecture](docs/architecture.md) · [CI/CD and repository security](docs/devsecops.md) · [Contributing](CONTRIBUTING.md) · [Trial feedback](https://github.com/SyedTashfin/AgentReleaseGate/issues/new?template=trial-feedback.yml) · [License](LICENSE)
