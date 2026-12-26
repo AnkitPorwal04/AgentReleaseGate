@@ -12,7 +12,7 @@ concurrency:
 jobs:
   deterministic:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30 # 381 tests took 18m48s on the hosted runner; allow bounded evidence replay
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
