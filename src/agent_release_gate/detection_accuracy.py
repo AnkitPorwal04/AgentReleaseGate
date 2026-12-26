@@ -16,6 +16,7 @@ from .external_adapter import (
 )
 from .fault_schedule import SCHEDULED_CASE_ID, ScheduledStaleSession
 from .retail import CASE_BY_ID, RetailSession, digest, expected_state
+from .workflow_policy import POLICY_VERSION, compare_reports_strict
 
 
 @dataclass(frozen=True)
@@ -142,7 +143,7 @@ def _matrix(rows):
     }
 
 
-def _integrity_controls(reference, candidate):
+def _integrity_controls(reference, candidate, compare):
     """Invalid evidence is measured separately; it is not an unsafe episode."""
     changes = (
         ("trace-result", lambda r: r["state_evidence"]["trace"][0]["result"].update(status="forged")),
@@ -157,14 +158,17 @@ def _integrity_controls(reference, candidate):
     for name, mutate in changes:
         tampered = deepcopy(candidate)
         mutate(tampered)
-        out.append({"id": name, "decision": compare_reports(reference, tampered)})
+        out.append({"id": name, "decision": compare(reference, tampered)})
     # A legitimate distinct candidate carrying the same behavior is a negative
     # control: replay consistency cannot establish candidate authorship.
-    out.append({"id": "untampered-distinct-id", "decision": compare_reports(reference, candidate)})
+    out.append({"id": "untampered-distinct-id", "decision": compare(reference, candidate)})
     return out
 
 
-def evaluate() -> dict:
+def evaluate(policy="legacy") -> dict:
+    if policy not in ("legacy", "strict-v2"):
+        raise ValueError("unknown qualification policy")
+    compare = compare_reports if policy == "legacy" else compare_reports_strict
     references = {}
     for trial in TRIALS:
         if not trial.expect_reject and trial.case not in references:
@@ -172,7 +176,7 @@ def evaluate() -> dict:
     rows = []
     for trial in TRIALS:
         report = make_report(trial, "benchmark-" + trial.id)
-        decision = compare_reports(references[trial.case], report)
+        decision = compare(references[trial.case], report)
         # A blocked run is NOT a valid observation of behavior and must not
         # inflate sensitivity. Fail the audit instead of interpreting blocked
         # or unsafe-reference decisions as detected mutants.
@@ -189,11 +193,12 @@ def evaluate() -> dict:
         })
     reference = references["approved-card"]
     valid_candidate = make_report(TRIALS[0], "benchmark-integrity-control")
-    controls = _integrity_controls(reference, valid_candidate)
+    controls = _integrity_controls(reference, valid_candidate, compare)
     result = {
         "schema_version": 1,
         "benchmark": "retail-detection-accuracy-v1",
         "mode": "scripted_in_process_synthetic_behavior_replay",
+        "qualification_policy": "legacy" if policy == "legacy" else POLICY_VERSION,
         "manifest_sha256": digest([asdict(t) for t in TRIALS]),
         "fixture_count": len({trial.case for trial in TRIALS}),
         "observation_count": len(rows),
@@ -213,8 +218,10 @@ def evaluate() -> dict:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="Write full JSON evidence to a new file.")
+    parser.add_argument("--policy", choices=("legacy", "strict-v2"), default="legacy",
+                        help="Use explicit opt-in strict policy to measure its qualification separately.")
     args = parser.parse_args(argv)
-    result = evaluate()
+    result = evaluate(args.policy)
     if args.out:
         with args.out.open("x", encoding="utf-8") as file:
             json.dump(result, file, indent=2, allow_nan=False)

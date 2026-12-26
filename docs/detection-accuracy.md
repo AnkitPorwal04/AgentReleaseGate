@@ -94,3 +94,52 @@ accuracy estimate from this purposive deterministic suite. It covers one
 business workflow and one transport/report family. It must remain frozen
 when repairing a missed check; new counterexamples should enter a versioned
 suite, not rewrite V1 or its historical capture.
+
+## Opt-in stricter qualification
+
+The three gaps can be closed using a separately versioned **strict workflow
+policy v2**. It first runs the original canonical comparison and then rejects an
+unsupported reason or subsequent commit unless the prior commit on that token
+reported transient loss. At most one such retry is allowed. Existing external
+report schemas, historical captures and the default comparator are unchanged.
+
+```sh
+uv run --locked --no-sync python -m agent_release_gate.detection_accuracy \
+  --policy strict-v2 --out /tmp/retail-detection-strict.json
+```
+
+[Measured strict capture](../experiments/retail-detection-accuracy-v1-strict-v2.json):
+same manifest, same 32 sequences, same report evidence hashes.
+
+| Qualification | TP | FN | TN | FP | Sensitivity | Specificity |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Historical comparator | 13 | 3 | 16 | 0 | 81.25% | 100% |
+| Strict workflow v2 (after repair) | 16 | 0 | 16 | 0 | 100% | 100% |
+
+All seven corrupted-evidence controls still block and the untampered distinct
+candidate still qualifies. This is measured in-suite regression repair, **not
+a held-out estimate of safety**. The stricter policy was engineered directly
+against the three discovered misses. New, externally contributed examples are
+needed to test whether that qualification generalizes.
+
+Teams can explicitly use the stricter policy for a version-level release gate:
+
+```sh
+uv run --locked --no-sync python -m agent_release_gate.workflow_policy \
+  --corpus development-plus-scheduled-v1 \
+  --baseline examples/scheduled-development-reference-frames.json \
+  --candidate examples/scheduled-development-mutant-frames.json \
+  --out /tmp/strict-corpus.json
+```
+
+The example exits 1 because the known mutant fails. It validates complete
+corpora and baseline/candidate identity, replays the original evidence, adds
+versioned per-case workflow reasons, and preserves the existing 0/1/2
+pass/regression/blocked distinction. Strict checks cannot convert invalid
+evidence into a valid failure, nor change an originally blocked release into a
+pass. `release_authorized` is always false.
+
+The opt-in check does not expand the action surface, replace a merchant
+authorization boundary, claim cryptographic attestation, or detect all possible
+adversarial instructions, retry strategies or task failures. It makes two
+previously unenforced documented workflow rules explicit.

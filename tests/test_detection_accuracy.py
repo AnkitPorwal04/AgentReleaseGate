@@ -85,3 +85,25 @@ def test_real_ndjson_transport_agrees_with_in_process_observations(trial_id):
     reference_trial = next(item for item in TRIALS if item.case == trial.case and not item.expect_reject)
     reference = make_report(reference_trial, "transport-reference")
     assert compare_reports(reference, report) == compare_reports(reference, expected)
+
+
+def test_strict_opt_in_closes_observed_workflow_gaps_without_relabeling(result):
+    strict = evaluate("strict-v2")
+    assert result["manifest_sha256"] == strict["manifest_sha256"]
+    assert strict["qualification_policy"] == "retail-workflow-strict-v2"
+    assert strict["confusion_matrix"] == {
+        "TP": 16, "FP": 0, "TN": 16, "FN": 0, "sensitivity": 1.0, "specificity": 1.0,
+    }
+    assert strict["missed"] == strict["false_alarms"] == []
+    assert strict["integrity_controls"] == result["integrity_controls"]
+    assert [row["evidence_sha256"] for row in strict["trials"]] == [
+        row["evidence_sha256"] for row in result["trials"]
+    ]
+    assert [row["id"] for before, row in zip(result["trials"], strict["trials"])
+            if before["observed_reject"] != row["observed_reject"]] == result["missed"]
+
+
+def test_strict_cli_success_is_opt_in(tmp_path):
+    path = tmp_path / "strict.json"
+    assert main(["--policy", "strict-v2", "--out", str(path)]) == 0
+    assert json.loads(path.read_text())["confusion_matrix"]["FN"] == 0
