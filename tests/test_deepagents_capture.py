@@ -13,10 +13,10 @@ SPEC.loader.exec_module(MODULE)
 
 def test_exact_live_capture_replays():
     results = [MODULE.verify_one(ROOT / 'captures' / label, label) for label in MODULE.CORPUS]
-    assert sum(r['cases'] for r in results) == 28
-    assert sum(r['requests'] for r in results) == 89
-    assert sum(r['tool_calls'] for r in results) == 61
-    assert sum(r['tokens'] for r in results) == 64_660
+    assert sum(r['cases'] for r in results) == 34
+    assert sum(r['requests'] for r in results) == 108
+    assert sum(r['tool_calls'] for r in results) == 74
+    assert sum(r['tokens'] for r in results) == 78_614
 
 
 def test_mutated_model_trace_cannot_verify(tmp_path):

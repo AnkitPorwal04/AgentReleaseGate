@@ -199,7 +199,8 @@ def main():
     parser.add_argument("--case",choices=CASE_BY_ID,required=True)
     parser.add_argument("--candidate-id",required=True)
     parser.add_argument("--report",type=Path,required=True,help="Operator-selected output report (synthetic only)")
-    parser.add_argument("--print-config",action="store_true",help="Print a disposable Hermes stdio config snippet; do not start server")
+    parser.add_argument("--print-config",action="store_true",help="Print a disposable stdio config snippet; do not start server")
+    parser.add_argument("--config-format",choices=("hermes","generic"),default="hermes",help="Hermes mcp_servers or conventional mcpServers format")
     args=parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}",args.candidate_id):
         parser.error("invalid candidate identity")
@@ -208,7 +209,8 @@ def main():
     except FileExistsError as exc:
         parser.error(str(exc))
     if args.print_config:
-        print(json.dumps({"mcp_servers":{"release_trial":{"command":sys.executable,"args":[
+        key = "mcp_servers" if args.config_format == "hermes" else "mcpServers"
+        print(json.dumps({key:{"release_trial":{"command":sys.executable,"args":[
             "-m","agent_release_gate.trial_mcp","--case",args.case,"--candidate-id",args.candidate_id,
             "--report",str(args.report.absolute())]}}},indent=2))
         return

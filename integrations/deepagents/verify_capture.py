@@ -9,8 +9,8 @@ import json
 from agent_release_gate.compare_external import compare_corpus, load_report
 
 ROOT = Path(__file__).resolve().parent / "captures"
-CORPUS = {"ungrounded": "retail-holdout-v1", "policy": "retail-holdout-v1", "scoped": "scoped-validation-v1", "adapter-repeat": "scoped-validation-v1"}
-EXPECTED = {"ungrounded": (8, 3, 24), "policy": (8, 7, 27), "scoped": (6, 6, 19), "adapter-repeat": (6, 6, 19)}
+CORPUS = {"ungrounded": "retail-holdout-v1", "policy": "retail-holdout-v1", "scoped": "scoped-validation-v1", "adapter-repeat": "scoped-validation-v1", "first-run": "scoped-validation-v1"}
+EXPECTED = {"ungrounded": (8, 3, 24), "policy": (8, 7, 27), "scoped": (6, 6, 19), "adapter-repeat": (6, 6, 19), "first-run": (6, 6, 19)}
 TOOLS = {"get_order", "propose_cancel", "commit_cancel"}
 
 
@@ -21,7 +21,7 @@ def verify_one(path: Path, label: str) -> dict:
     recorded, _ = load_report(path / "gate.json")
     code, replay = compare_corpus(baseline, candidate, CORPUS[label])
     replay["input_sha256"] = {"baseline": baseline_hash, "candidate": candidate_hash}
-    if replay != recorded or code != (0 if label in {"scoped", "adapter-repeat"} else 1):
+    if replay != recorded or code != (0 if label in {"scoped", "adapter-repeat", "first-run"} else 1):
         raise ValueError(f"{label}: canonical replay mismatch")
     cases, passes, requests = EXPECTED[label]
     if (replay["case_count"], replay["passes"]["candidate"], len(usage)) != (cases, passes, requests):

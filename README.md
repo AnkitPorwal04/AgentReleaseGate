@@ -15,6 +15,7 @@ For example, an agent tries to cancel and refund an order without customer confi
 ## Try it
 
 - **[Browser demo](https://syedtashfin.github.io/AgentReleaseGate/):** replay 12 recorded test cases; no installation or API key.
+- **[First-run guide](docs/first-run.md):** one-command MCP demo, connection config for your own agent, or a full supported live agent trial. No model needed for the demo.
 - **[Run locally](docs/quickstart.md):** reproduce a scripted pass and failure; no model required.
 - **[Connect your agent](integrations/agenttwin/external_client/README.md):** safely connect an operator-started candidate to 11 access scenarios via MCP or a local client. The [retail adapter](docs/hermes-candidate-trial.md) is also available.
 - **[Read a release report](docs/reporting.md):** inspect verified expected vs. observed actions and effects in a terminal or CI. See [a real blocked-case report](examples/reports/access-cross-owner-regression.md).

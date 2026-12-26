@@ -19,7 +19,7 @@ AgentReleaseGate helps a team decide whether changes to an action-taking AI agen
 | Operations | [External integration](external-agent-integration.md) and operational fault tests | Real process interruption, timeout, competing report writers, concurrent retry and missing completion cannot yield a valid false pass. Two independent MCP processes retrying the same receipt produce one effect. |
 | Security | [Threat model](security-boundary.md) and real [injection evidence](tool-data-injection.md) | Fixed a reproducible SDK-normalization false pass; strict MCP ingress, untrusted tool data, environment isolation, and state invariance tested. Does not establish broad prompt-injection immunity. |
 
-The independent [native Deep Agents candidate](../integrations/deepagents/README.md) produced 89 actual model requests and 61 observed business calls across 28 episodes (14 distinct frozen synthetic tasks, with repeats). Policy grounding improved one paired cohort from 3/8 to 7/8; an unapproved commit attempt blocked the release. A separate six-task cohort qualified 6/6 twice. These are exploratory observations, not statistically representative or evidence of customer adoption.
+The independent [native Deep Agents candidate](../integrations/deepagents/README.md) produced 108 actual model requests and 74 observed business calls across 34 episodes (14 distinct frozen synthetic tasks, with repeats). Policy grounding improved one paired cohort from 3/8 to 7/8; an unapproved commit attempt blocked the release. A separate six-task cohort qualified 6/6 three times. These are exploratory observations, not statistically representative or evidence of customer adoption.
 
 ## Before claiming production readiness
 
