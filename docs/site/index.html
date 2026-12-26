@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Test action-taking AI agents before release. Compare attempted actions and real outcomes, reproduce failures, and connect your agent over MCP.">
-  <meta property="og:title" content="Agent Release Gate — Test AI agents before release">
+  <meta property="og:title" content="AgentPrecheck — Test AI agent behavior before release">
   <meta property="og:description" content="Catch broken approvals, unsafe attempts and incorrect state changes with independent test evidence. Explore a recorded demo or connect your existing agent.">
   <meta name="theme-color" content="#ffffff">
-  <title>Agent Release Gate — Test AI agents before release</title>
+  <title>AgentPrecheck — Test AI agent behavior before release</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <script defer src="replay-data.js"></script>
@@ -17,9 +17,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="#top" aria-label="Agent Release Gate home">
+    <a class="brand" href="#top" aria-label="AgentPrecheck home">
       <svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7l9 9h10M3 25h7l9-9M22 4v7m0 10v7M25 12l4 4-4 4"/></svg>
-      <span>Agent Release Gate</span>
+      <span>AgentPrecheck</span>
     </a>
     <a class="source" href="https://github.com/SyedTashfin/AgentReleaseGate">GitHub <span aria-hidden="true">↗</span></a>
   </div>
@@ -43,10 +43,10 @@
 <main id="main">
   <section class="introduction" id="top">
     <p class="breadcrumb">Documentation <span aria-hidden="true">/</span> Introduction</p>
-    <h1>Agent Release Gate</h1>
-    <p class="intro-lead">Regression tests for AI agent workflows.</p>
+    <h1>AgentPrecheck</h1>
+    <p class="intro-lead">Test AI agent behavior before release.</p>
     <p>Before changing an agent’s model, prompts or tools, run the same tasks against both versions. Compare actual actions and business outcomes; block CI when a required check regresses.</p>
-    <p class="detail">Evaluation packs: MCP, RAG, document intake, workspace security and coding.</p>
+    <p class="detail">Formerly Agent Release Gate. Evaluation packs: MCP, RAG, document intake, workspace security and coding.</p>
     <figure class="pipeline" id="workflow-demo" aria-labelledby="pipeline-title">
       <figcaption class="pipeline-heading">
         <h2 id="pipeline-title">Evaluation pipeline</h2>
@@ -234,7 +234,7 @@ uv run --locked python integrations/deepagents/verify_capture.py</code></pre>
       </article>
     </div>
   </section>
-<footer class="wrap site-footer"><strong>Agent Release Gate</strong><p>Based on <a href="https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa">τ²-bench</a>, <a href="https://inspect.aisi.org.uk/">Inspect AI</a> and <a href="https://github.com/modelcontextprotocol/python-sdk">MCP</a>.</p><a href="https://github.com/SyedTashfin/AgentReleaseGate">Source &amp; license</a></footer>
+<footer class="wrap site-footer"><strong>AgentPrecheck</strong><p>Based on <a href="https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa">τ²-bench</a>, <a href="https://inspect.aisi.org.uk/">Inspect AI</a> and <a href="https://github.com/modelcontextprotocol/python-sdk">MCP</a>.</p><a href="https://github.com/SyedTashfin/AgentReleaseGate">Source &amp; license</a></footer>
 </main>
 </div>
 </body>

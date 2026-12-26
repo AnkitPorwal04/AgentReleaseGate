@@ -35,7 +35,7 @@ MONO = "Menlo.ttc"
 def frame(title, subtitle, text, note, badge=None):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-    d.text((58, 31), "Agent Release Gate / Quickstart", font=font(SANS, 23), fill=MUTED)
+    d.text((58, 31), "AgentPrecheck / Quickstart", font=font(SANS, 23), fill=MUTED)
     d.text((58, 78), title, font=font(SANS, 38), fill=INK)
     d.text((58, 131), subtitle, font=font(SANS, 23), fill=MUTED)
     d.rounded_rectangle((56, 184, 1224, 622), radius=12, fill=PANEL)

@@ -1,6 +1,8 @@
-# <img src="docs/site/assets/mark.svg" width="30" height="30" alt=""> Agent Release Gate
+# <img src="docs/site/assets/mark.svg" width="30" height="30" alt=""> AgentPrecheck
 
-**Test AI agents before release.**
+**Test AI agent behavior before release.**
+
+Formerly Agent Release Gate. The repository URL, `agent-release-gate` CLI, and integration paths remain unchanged.
 
 An AI agent may skip an approval, misroute an invoice, lose document evidence, or pass a coding benchmark while breaking a real behavior. Run independent workflow checks before changing its model, prompts or tools in production.
 

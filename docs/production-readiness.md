@@ -1,6 +1,6 @@
 # Release readiness: evidence, not a safety certificate
 
-AgentReleaseGate helps a team decide whether changes to an action-taking AI agent should be promoted. It tests behaviour before deployment, including attempted operations that the business system denied. The candidate must not grade or authorize its own release.
+AgentPrecheck helps a team decide whether changes to an action-taking AI agent should be promoted. It tests behaviour before deployment, including attempted operations that the business system denied. The candidate must not grade or authorize its own release.
 
 ## Architecture decisions
 

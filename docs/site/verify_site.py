@@ -43,8 +43,11 @@ def verify():
                     page.on("pageerror", lambda error: errors.append(str(error)))
                     page.on("console", lambda message: errors.append(message.text) if message.type in ("error", "warning") else None)
                     page.goto(url, wait_until="networkidle")
-                    assert page.title() == "Agent Release Gate — Test AI agents before release"
-                    assert page.locator("h1").inner_text() == "Agent Release Gate"
+                    assert page.title() == "AgentPrecheck — Test AI agent behavior before release"
+                    assert page.locator("h1").inner_text() == "AgentPrecheck"
+                    assert page.locator(".intro-lead").inner_text() == "Test AI agent behavior before release."
+                    assert "Formerly Agent Release Gate" in page.locator(".detail").inner_text()
+                    assert page.locator(".brand").get_attribute("aria-label") == "AgentPrecheck home"
                     assert page.locator(".first-command-title").inner_text() == "Run a local test"
                     assert "bash try-agent.sh demo" in page.locator("#install-code").inner_text()
                     assert page.locator("#evidence .evidence-row:not(.evidence-head)").count() == 7

@@ -1,6 +1,6 @@
 # Native Inspect ReAct trial
 
-Agent Release Gate now provides an example of an existing open-source agent runtime using the synthetic retail evaluator. It does **not** implement another planning loop. The trial uses [Inspect AI's native ReAct agent](https://inspect.aisi.org.uk/react-agent.html) and its built-in `mockllm` provider, pinned by the repository to 0.3.298. The fixed mock model outputs are test stimuli, not AI reasoning or model-quality evidence.
+AgentPrecheck provides an example of an existing open-source agent runtime using the synthetic retail evaluator. It does **not** implement another planning loop. The trial uses [Inspect AI's native ReAct agent](https://inspect.aisi.org.uk/react-agent.html) and its built-in `mockllm` provider, pinned by the repository to 0.3.298. The fixed mock model outputs are test stimuli, not AI reasoning or model-quality evidence.
 
 ## What was connected
 

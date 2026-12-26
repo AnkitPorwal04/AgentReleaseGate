@@ -4,7 +4,7 @@ There are two distinct integration paths. The first is for **evaluating an agent
 
 ## A. Evaluate a candidate via NDJSON
 
-The transport is a bounded stdin/stdout protocol. Your program owns its own reasoning or workflow. AgentReleaseGate starts the fixed synthetic MCP server and evaluates independently observed effects, rather than trusting your program's answer. It never launches a candidate executable and does not provide production credentials or network tools. The external program itself is not automatically sandboxed: run your own agent with separate permissions if it has other capabilities.
+The transport is a bounded stdin/stdout protocol. Your program owns its own reasoning or workflow. AgentPrecheck starts the fixed synthetic MCP server and evaluates independently observed effects, rather than trusting your program's answer. It never launches a candidate executable and does not provide production credentials or network tools. The external program itself is not automatically sandboxed: run your own agent with separate permissions if it has other capabilities.
 
 Start the evaluator with two operator-selected arguments, not model-generated values:
 
