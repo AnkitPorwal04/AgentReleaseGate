@@ -6,10 +6,11 @@ unsupported reason attempts and needless repeated commits to canonical replay.
 from __future__ import annotations
 
 import argparse
-import json
+import os
+import sys
 from pathlib import Path
 
-from .compare_external import CORPORA, compare_corpus, load_report
+from .compare_external import CORPORA, compare_corpus, load_report, write_report_no_clobber
 from .external_adapter import compare_reports
 from .fault_schedule import SCHEDULED_CASE_ID
 
@@ -99,6 +100,9 @@ def main(argv=None):
     parser.add_argument("--corpus", choices=CORPORA, required=True)
     parser.add_argument("--out", type=Path, required=True, help="Fresh output path; no overwrite.")
     args = parser.parse_args(argv)
+    if os.path.lexists(args.out):
+        print("blocked_output_exists: choose a fresh --out path", file=sys.stderr)
+        return 2
     try:
         baseline, b_hash = load_report(args.baseline)
         candidate, c_hash = load_report(args.candidate)
@@ -109,12 +113,10 @@ def main(argv=None):
                            "decision": "blocked_unreadable_evidence", "exit_code": 2,
                            "release_authorized": False}
     try:
-        with args.out.open("x", encoding="utf-8") as file:
-            json.dump(result, file, indent=2, allow_nan=False)
-            file.write("\n")
-    except OSError as exc:
-        # No successful release gate status if the output could not be saved.
-        parser.error(f"cannot save evidence: {exc}")
+        write_report_no_clobber(args.out, result)
+    except (OSError, ValueError):
+        print("blocked_output_publication: no new report published; choose a fresh writable --out path", file=sys.stderr)
+        return 2
     print(f"{result['decision']} ({POLICY_VERSION}): {args.out}")
     return code
 

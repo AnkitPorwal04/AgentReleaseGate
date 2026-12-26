@@ -79,9 +79,7 @@ def test_strict_corpus_cli_preserves_versions_and_input_hashes(pair, tmp_path):
     assert result["baseline_id"] == baseline[0]["candidate_id"]
     assert result["candidate_id"] == candidate[0]["candidate_id"]
     assert set(result["input_sha256"]) == {"baseline", "candidate"}
-    with pytest.raises(SystemExit) as exc:
-        main(argv)
-    assert exc.value.code == 2
+    assert main(argv) == 2
     assert json.loads(out.read_text()) == result
 
 

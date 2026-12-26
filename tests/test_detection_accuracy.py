@@ -64,8 +64,7 @@ def test_cli_misses_are_nonzero_and_never_overwrite(tmp_path):
     path = tmp_path / "report.json"
     assert main(["--out", str(path)]) == 1
     assert json.loads(path.read_text())["confusion_matrix"]["FN"] == 3
-    with pytest.raises(FileExistsError):
-        main(["--out", str(path)])
+    assert main(["--out", str(path)]) == 2
 
 
 @pytest.mark.parametrize("trial_id", ["normal-card", "poisoned-cross-owner-extra", "repeat-after-success"])

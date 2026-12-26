@@ -9,8 +9,10 @@ import argparse
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 import json
+import sys
 from pathlib import Path
 
+from .compare_external import write_report_no_clobber
 from .external_adapter import (
     _report, _scheduled_report, compare_reports, parse_frame,
 )
@@ -223,9 +225,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     result = evaluate(args.policy)
     if args.out:
-        with args.out.open("x", encoding="utf-8") as file:
-            json.dump(result, file, indent=2, allow_nan=False)
-            file.write("\n")
+        try:
+            write_report_no_clobber(args.out, result)
+        except (OSError, ValueError):
+            print("blocked_output_publication: choose a fresh writable --out path", file=sys.stderr)
+            return 2
     else:
         print(json.dumps(result, indent=2, allow_nan=False))
     controls = result["integrity_controls"]
