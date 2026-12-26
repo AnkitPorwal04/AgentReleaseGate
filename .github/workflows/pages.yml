@@ -63,10 +63,22 @@ jobs:
           if [ -d docs/site/assets ]; then cp -R docs/site/assets _site/; fi
           test -s _site/index.html
           touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+      - name: Archive verified Pages assets
+        # The official pinned upload-pages-artifact composite references the
+        # mutable upload-artifact@v4 internally. Use its Linux tar contract
+        # directly so repository-wide SHA enforcement stays enabled.
+        run: |
+          set -euo pipefail
+          test -z "$(find _site -type l -print -quit)"
+          tar --dereference --hard-dereference --directory "_site" \
+            -cvf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
+          test -s "$RUNNER_TEMP/artifact.tar"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          path: _site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
           retention-days: 1
+          if-no-files-found: error
 
   deploy:
     needs: package

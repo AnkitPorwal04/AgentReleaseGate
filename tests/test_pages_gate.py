@@ -208,10 +208,23 @@ def test_deploy_workflow_separates_validation_and_privileged_publication():
     publication = next(
         i
         for i, step in enumerate(steps)
-        if step.get("uses", "").startswith("actions/upload-pages-artifact@")
+        if step.get("uses", "").startswith("actions/upload-artifact@")
     )
-    assert verification < publication
+    archive = next(
+        i
+        for i, step in enumerate(steps)
+        if step.get("name") == "Archive verified Pages assets"
+    )
+    assert verification < archive < publication
     assert "scripts/verify_pages_gate.py" in steps[verification]["run"]
+    assert "--dereference --hard-dereference" in steps[archive]["run"]
+    assert "--exclude=.git --exclude=.github" in steps[archive]["run"]
+    assert steps[publication]["with"] == {
+        "name": "github-pages",
+        "path": "${{ runner.temp }}/artifact.tar",
+        "retention-days": "1",
+        "if-no-files-found": "error",
+    }
     assert not any(
         step.get("uses", "").startswith("actions/checkout@") for step in deploy["steps"]
     )

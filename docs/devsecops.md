@@ -82,7 +82,7 @@ skipped, fake-app, PR, fork or mismatched evidence cannot qualify.
 The packaging job has only read permissions. The separate deployment job has
 the minimum Pages/OIDC privileges plus read-only access to recheck current
 main. It performs another current-head check before publishing the static
-artifact. The existing Pages environment permits only main. The job does not
+artifact. Packaging implements the official Linux Pages tar contract directly and invokes a fully SHA-pinned artifact uploader, avoiding a mutable action inside the pinned composite. The existing Pages environment permits only main. The job does not
 execute or deploy candidate-agent code. A manual main-only retry can republish
 an already validated commit without replaying untrusted PR artifacts.
 
