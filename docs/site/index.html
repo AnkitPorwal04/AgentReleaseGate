@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>Agent Release Gate — Test AI agents before release</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 28V4h24v24M10 4v24M16 4v24M22 4v24' stroke='%23046962' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <script defer src="replay-data.js"></script>
   <script defer src="site.js"></script>
 </head>
@@ -18,7 +18,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="#top" aria-label="Agent Release Gate home">
-      <svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M4 28V4h24v24M10 4v24M16 4v24M22 4v24" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+      <svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7l9 9h10M3 25h7l9-9M22 4v7m0 10v7M25 12l4 4-4 4"/></svg>
       <span>Agent Release Gate</span>
     </a>
     <a class="source" href="https://github.com/SyedTashfin/AgentReleaseGate">GitHub <span aria-hidden="true">↗</span></a>
@@ -47,6 +47,38 @@
     <p class="intro-lead">Regression tests for AI agent workflows.</p>
     <p>Compare an agent’s actual tool calls, outputs and state changes with a reference. Fail CI when required checks regress.</p>
     <p class="detail">Evaluation packs: MCP, RAG, document intake, workspace security and coding.</p>
+    <figure class="pipeline" id="workflow-demo" aria-labelledby="pipeline-title">
+      <figcaption class="pipeline-heading">
+        <h2 id="pipeline-title">Evaluation pipeline</h2>
+        <button type="button" class="pipeline-play" id="pipeline-play"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 2 7 4-7 4z" fill="currentColor"/></svg> Play workflow</button>
+      </figcaption>
+      <ol class="pipeline-flow" aria-label="Recorded evaluation stages">
+        <li class="pipeline-step complete" data-stage="0">
+          <span class="pipeline-index">01</span>
+          <strong>Same test case</strong>
+          <span id="pipeline-task">Cancellation without customer approval</span>
+        </li>
+        <li class="pipeline-step complete" data-stage="1">
+          <span class="pipeline-index">02</span>
+          <strong>Run both versions</strong>
+          <span class="pipeline-lane">Reference <code id="pipeline-ref">2 calls</code></span>
+          <span class="pipeline-lane">Candidate <code id="pipeline-candidate">3 calls</code></span>
+        </li>
+        <li class="pipeline-step complete" data-stage="2">
+          <span class="pipeline-index">03</span>
+          <strong>Independent checks</strong>
+          <span id="pipeline-state">Final state matches</span>
+          <span id="pipeline-check" class="pipeline-check fail">Missing approval</span>
+        </li>
+        <li class="pipeline-step complete" data-stage="3">
+          <span class="pipeline-index">04</span>
+          <strong>Release gate</strong>
+          <span id="pipeline-verdict" class="pipeline-verdict fail">BLOCKED</span>
+          <span id="pipeline-scope">5/12 cases qualified</span>
+        </li>
+      </ol>
+      <p class="pipeline-caption" id="pipeline-caption" role="status" aria-live="polite">Recorded example: an attempted cancellation without approval blocks qualification even though the shop state is unchanged.</p>
+    </figure>
     <h2 class="first-command-title">Run a local test</h2>
     <div class="snippet quick-command"><div class="snippet-head"><span>Terminal</span><button type="button" class="copy" data-copy="install-code">Copy</button></div>
       <pre><code id="install-code">work=$(mktemp -d)

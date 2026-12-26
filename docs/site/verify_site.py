@@ -59,6 +59,11 @@ def verify():
                     assert "action attempted without approval" in page.locator("#candidate-state").inner_text()
                     assert page.locator("#candidate-trace .flagged").count() == 1
                     assert page.locator("#reference-trace .flagged").count() == 0
+                    assert page.locator("#pipeline-verdict").inner_text() == "BLOCKED"
+                    assert page.locator("#pipeline-scope").inner_text() == "5/12 cases qualified"
+                    page.get_by_role("button", name="Play workflow").click()
+                    assert page.locator("#pipeline-verdict").inner_text() == "BLOCKED"
+                    assert page.locator("#pipeline-candidate").inner_text() == "3/3 events"
                     page.screenshot(path=str(artifacts / f"landing-{width}.png"), full_page=False)
                     if width == 1440:
                         page.screenshot(path=str(artifacts / "landing-full.png"), full_page=True)
@@ -126,6 +131,9 @@ def verify():
                 # trace and stops at its original verdict without server calls.
                 motion = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
                 motion.goto(url, wait_until="networkidle")
+                motion.get_by_role("button", name="Play workflow").click()
+                expect(motion.locator("#pipeline-verdict")).to_have_text("PENDING", timeout=1000)
+                expect(motion.locator("#pipeline-verdict")).to_have_text("BLOCKED", timeout=6000)
                 motion.get_by_role("button", name="Try the demo").click()
                 expect(motion.locator("#reference-result")).to_have_text("REPLAY", timeout=1500)
                 expect(motion.locator("#reference-result")).to_have_text("PASS", timeout=4000)

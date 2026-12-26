@@ -1,4 +1,4 @@
-# Agent Release Gate
+# <img src="docs/site/assets/mark.svg" width="30" height="30" alt=""> Agent Release Gate
 
 **Test AI agents before release.**
 
