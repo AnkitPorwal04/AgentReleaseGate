@@ -7,7 +7,8 @@ usage() {
   cat <<'HELP'
 AgentReleaseGate: test an agent before you ship it.
   bash try-agent.sh demo       # Two actual MCP trials, no model key; scripted controls
-  bash try-agent.sh connect    # Generate a config for your existing isolated MCP client
+  bash try-agent.sh connect    # One config for your isolated MCP client, six-case suite
+  bash try-agent.sh suite-demo # Execute the entire six-case suite, no model key
   bash try-agent.sh deepagents # Real Deep Agents + DeepSeek, six synthetic cases (macOS)
 Prerequisite: git and uv (https://docs.astral.sh/uv/getting-started/installation/).
 The live mode uses your existing DEEPSEEK_API_KEY, from the operator environment only.
@@ -18,7 +19,7 @@ mode="${1:-demo}"
 if [[ $# -gt 1 ]]; then usage >&2; exit 2; fi
 case "$mode" in
   -h|--help|help) usage; exit 0 ;;
-  demo|connect|deepagents) ;;
+  demo|connect|suite-demo|deepagents) ;;
   *) usage >&2; exit 2 ;;
 esac
 if ! command -v uv >/dev/null 2>&1; then
@@ -49,12 +50,19 @@ case "$mode" in
     done
     echo "2/2 scripted controls passed. MCP connection verified; no AI model was tested."
     ;;
-  connect)
-    uv run --locked --no-sync python -m agent_release_gate.trial_mcp --case approved-card --candidate-id first-user-v1 --report "$work/candidate-report.json" --print-config > "$work/hermes.json" 2> "$work/connection.log"
-    uv run --locked --no-sync python -m agent_release_gate.trial_mcp --case approved-card --candidate-id first-user-v1 --report "$work/candidate-report.json" --print-config --config-format generic > "$work/mcp.json" 2>> "$work/connection.log"
-    printf '1. Use the config appropriate for your existing, isolated MCP client.\n   Generic: %s/mcp.json\n   Hermes:  %s/hermes.json\n' "$work" "$work"
-    printf '2. Ask the agent: Read get_trial_scenario, complete the synthetic task using only the supplied tools, and call finish_evaluation.\n3. Inspect the independent report at %s/candidate-report.json. No report means no finished trial.\n' "$work"
-    echo "The connection is for one synthetic case; no model call or release evaluation has run."
+  connect|suite-demo)
+    baseline="integrations/deepagents/captures/scoped/reference.json"
+    seed="first-user-v1"
+    uv run --locked --no-sync python -m agent_release_gate.suite_mcp --corpus scoped-validation-v1 --candidate-id "$seed" --baseline "$baseline" --report "$work/suite-report.json" --print-config --config-format hermes > "$work/hermes.json" 2> "$work/connection.log"
+    uv run --locked --no-sync python -m agent_release_gate.suite_mcp --corpus scoped-validation-v1 --candidate-id "$seed" --baseline "$baseline" --report "$work/suite-report.json" --print-config --config-format generic > "$work/mcp.json" 2>> "$work/connection.log"
+    if [[ "$mode" == suite-demo ]]; then
+      uv run --locked --no-sync python integrations/python/suite_client.py --config "$work/mcp.json" 2> "$work/client.log"
+      echo "Complete scripted suite: no AI model was tested. Evidence: $work/suite-report.json"
+    else
+      printf '1. Use the config appropriate for your existing, isolated MCP client.\n   Generic: %s/mcp.json\n   Hermes:  %s/hermes.json\n' "$work" "$work"
+      printf '2. Ask the agent: Read get_trial_scenario, use the current case token on every tool, and finish each task. Repeat until suite_finished.\n3. Inspect the independent six-case report at %s/suite-report.json. No report means no finished suite.\n' "$work"
+      echo "No model call or release evaluation has run."
+    fi
     ;;
   deepagents)
     if [[ ! -x integrations/deepagents/candidate/.venv/bin/python ]]; then
@@ -63,13 +71,13 @@ case "$mode" in
     uv pip install --python integrations/deepagents/candidate/.venv/bin/python --no-deps -r integrations/deepagents/requirements.lock.txt --quiet
     echo "Starting six-case live trial; max 42 provider requests. The candidate receives no provider credential."
     set +e
-    uv run --locked --no-sync python integrations/deepagents/run_trial.py --profile policy --corpus scoped-validation-v1 --baseline integrations/deepagents/captures/scoped/reference.json --out "$work/live" 2> "$work/runner.log"
+    uv run --locked --no-sync python integrations/deepagents/run_trial.py --transport mcp-suite --profile policy --corpus scoped-validation-v1 --baseline integrations/deepagents/captures/scoped/reference.json --out "$work/live" 2> "$work/runner.log"
     code=$?
     set -e
-    if [[ -f "$work/live/gate.json" ]]; then
-      uv run --locked --no-sync python - "$work/live/gate.json" <<'PY'
+    if [[ -f "$work/live/suite.json" ]]; then
+      uv run --locked --no-sync python - "$work/live/suite.json" <<'PY'
 import json,sys
-report=json.load(open(sys.argv[1]))
+report=json.load(open(sys.argv[1]))["gate"]
 for case in report["cases"]:
     print(f'{case["case_id"]}: {case["comparison"]}')
 print("Independent gate:",report["decision"],report["passes"])

@@ -40,3 +40,10 @@ def test_altered_report_verdict_cannot_verify(tmp_path):
     changed = json.loads(path.read_text()); changed['decision'] = 'fixture_gate_pass'; path.write_text(json.dumps(changed))
     with pytest.raises(ValueError, match='canonical replay mismatch'):
         MODULE.verify_one(target, 'policy')
+
+
+def test_real_mcp_suite_capture_replays():
+    spec = importlib.util.spec_from_file_location('deepagents_suite_capture', ROOT / 'verify_suite_capture.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.verify_capture() == {"cases": 6, "passes": 6, "requests": 19, "tool_calls": 13, "tokens": 14031}

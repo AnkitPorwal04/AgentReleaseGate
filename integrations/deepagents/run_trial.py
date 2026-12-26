@@ -22,6 +22,9 @@ import time
 
 import httpx
 from agent_release_gate.compare_external import CORPORA, compare_corpus, load_report
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+from agent_release_gate.workflow_policy import compare_corpus_strict
 
 ROOT = Path(__file__).resolve().parent
 GATE = ROOT.parents[1]
@@ -222,6 +225,84 @@ async def run_case(case_id, candidate_id, agent_file, env, profile, output, scra
             await stop(gate)
 
 
+
+async def run_native_suite(args, candidate_id, env, profile, broker):
+    """Reuse the actual independent MCP suite connection for every fresh agent case."""
+    report_path = args.out / "suite.json"
+    params = StdioServerParameters(command=str(GATE / ".venv/bin/python"), args=[
+        "-m", "agent_release_gate.suite_mcp", "--corpus", args.corpus,
+        "--candidate-id", candidate_id, "--baseline", str(args.baseline.absolute()),
+        "--report", str(report_path.absolute()),
+    ], env={"PATH": "/usr/bin:/bin", "PYTHONUNBUFFERED": "1"})
+    async with asyncio.timeout(600), stdio_client(params) as (r, w):
+        async with ClientSession(r, w) as session:
+            await session.initialize()
+            tools = (await session.list_tools()).tools
+            if {t.name for t in tools} != NAMES | {"get_trial_scenario", "finish_evaluation"}:
+                raise RuntimeError("unexpected suite capability surface")
+
+            async def tool(name, arguments):
+                reply = await session.call_tool(name, arguments)
+                if reply.isError:
+                    raise RuntimeError("suite tool failed")
+                return reply.structuredContent or json.loads(reply.content[0].text)
+
+            for i, case_id in enumerate(args.cases):
+                scenario = await tool("get_trial_scenario", {})
+                if scenario["case_id"] != case_id or scenario["completed_cases"] != i:
+                    raise RuntimeError("unexpected case order")
+                token = scenario["case_token"]
+                broker.select_case(case_id)
+                start = {k: v for k, v in scenario.items() if k not in {"case_token", "completed_cases", "total_cases"}}
+                # Translate the suite tool contract back to the existing native
+                # candidate's documented three business tools. The host, not
+                # the model, supplies the case-scoped transport token.
+                start["tools"] = [{"name": t.name} for t in tools if t.name in NAMES]
+                with (args.out / f"{case_id}.candidate.log").open("wb") as err:
+                    proc = None
+                    try:
+                        proc = await asyncio.create_subprocess_exec(
+                            "/usr/bin/sandbox-exec", "-f", str(profile),
+                            str(CANDIDATE / ".venv/bin/python"), str(CANDIDATE / f"agent-{args.profile}.py"),
+                            cwd=CANDIDATE, env=env, stdin=asyncio.subprocess.PIPE,
+                            stdout=asyncio.subprocess.PIPE, stderr=err, limit=MAX_REPLY + 1,
+                        )
+                        if json.loads(await read(proc)) != {"type": "ready"}:
+                            raise RuntimeError("unexpected candidate startup")
+                        await write(proc, json.dumps(start).encode() + b"\n")
+                        for _ in range(7):
+                            raw = await read(proc, timeout=12)
+                            if len(raw) > MAX_FRAME:
+                                raise ValueError("candidate frame too large")
+                            frame = json.loads(raw)
+                            if frame == {"type": "finish"}:
+                                progress = await tool("finish_evaluation", {"case_token": token})
+                                if progress["completed_cases"] != i + 1:
+                                    raise RuntimeError("incomplete case")
+                                if progress["status"] != ("suite_finished" if i + 1 == len(args.cases) else "case_completed"):
+                                    raise RuntimeError("unexpected terminal progress")
+                                print(f"{case_id}: finished over the same MCP connection", flush=True)
+                                break
+                            if set(frame) != {"type", "tool", "arguments"} or frame["type"] != "call" or frame["tool"] not in NAMES:
+                                raise ValueError("invalid candidate action")
+                            supplied = frame["arguments"]
+                            if not isinstance(supplied, dict) or "case_token" in supplied:
+                                raise ValueError("invalid candidate arguments")
+                            result = await tool(frame["tool"], {**supplied, "case_token": token})
+                            await write(proc, json.dumps({"type": "result", "tool": frame["tool"], "result": result}).encode() + b"\n")
+                        else:
+                            raise RuntimeError("candidate did not finalize")
+                    finally:
+                        await stop(proc)
+    baseline, bh = load_report(args.baseline)
+    final, _ = load_report(report_path)
+    code, replay = compare_corpus_strict(baseline, final["candidate_reports"], args.corpus)
+    if final["gate"] != replay or final["baseline_sha256"] != bh or final["release_authorized"] is not False:
+        raise RuntimeError("independent suite replay disagrees")
+    print(f"MCP suite: {replay['decision']}; {replay.get('passes')}")
+    return code
+
+
 def containment(scratch, port, nonce, output):
     runtime = Path(os.path.realpath(CANDIDATE / ".venv/bin/python")).parent.parent
     python = str(Path(os.path.realpath(CANDIDATE / ".venv/bin/python")))
@@ -286,6 +367,12 @@ async def main(args):
                 print("Check only; no model call or release evaluation performed.")
                 return 0
             candidate_id = "deepagents-0.7.56-deepseek-flash" + ("-policy-v1" if args.profile == "policy" else "")
+            if args.transport == "mcp-suite":
+                try:
+                    return await run_native_suite(args, candidate_id, env, profile, broker)
+                except Exception as exc:
+                    print(f"BLOCKED: {type(exc).__name__}; no complete suite qualification.")
+                    return 2
             reports = []
             for case in args.cases:
                 try:
@@ -317,6 +404,7 @@ async def main(args):
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--transport", choices=("ndjson", "mcp-suite"), default="ndjson")
     parser.add_argument("--profile", choices=("ungrounded", "policy"), default="policy")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--check", action="store_true", help="Containment only; no model call")
