@@ -1,0 +1,50 @@
+name: Source quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+        with:
+          version: "0.14.0"
+      - name: Python correctness lint across maintained source
+        run: uvx --from ruff==0.15.0 ruff check --select E9,F63,F7,F82 src tests integrations scripts docs/site
+      - name: Full lint and formatter for hardened gate and new Python files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          set -euo pipefail
+          files=(scripts/verify_pages_gate.py tests/test_pages_gate.py)
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != "0000000000000000000000000000000000000000" ]]; then
+            git cat-file -e "$BASE_SHA^{commit}"
+            git diff --name-only --diff-filter=A -z "$BASE_SHA" HEAD -- '*.py' > "$RUNNER_TEMP/new-python"
+            while IFS= read -r -d '' f; do files+=("$f"); done < "$RUNNER_TEMP/new-python"
+          fi
+          uvx --from ruff==0.15.0 ruff check -- "${files[@]}"
+          uvx --from ruff==0.15.0 ruff format --check -- "${files[@]}"
+      - name: Shell and browser JavaScript syntax
+        run: |
+          set -euo pipefail
+          git ls-files -z '*.sh' > "$RUNNER_TEMP/shell-files"
+          git ls-files -z 'docs/site/*.js' > "$RUNNER_TEMP/js-files"
+          while IFS= read -r -d '' f; do bash -n "$f"; done < "$RUNNER_TEMP/shell-files"
+          while IFS= read -r -d '' f; do node --check "$f"; done < "$RUNNER_TEMP/js-files"
+      - name: Validate GitHub Actions YAML and expressions
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/actionlint.tar.gz"
+          curl --proto '=https' --tlsv1.2 --fail --location --max-time 60 https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz --output "$archive"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -shellcheck= -pyflakes=
