@@ -61,3 +61,42 @@ def test_invalid_source_archive_fails_closed_before_execution(tmp_path):
     original = output.read_bytes()
     assert pack.main(["--archive",str(source),"--profile","upstream-gold","--out",str(output)]) == 2
     assert output.read_bytes() == original
+
+
+def test_incomplete_evidence_diagnostic_allowlists_phases_and_error_categories():
+    private_output = b"synthetic-private-log-value"
+    observed = pack.incomplete_evidence_diagnostic(
+        "base", 1, private_output,
+        b"CODING_GATE_STAGE imports\nCODING_GATE_STAGE outside_read\n"
+        b"CODING_GATE_STAGE synthetic-private-log-value\nRuntimeError: sandbox operation unexpectedly allowed\n",
+        False,
+    )
+    assert observed["last_observed_phase"] == "outside_read"
+    assert observed["error_category"] == "unexpected_allowed_operation"
+    assert observed["process_exit"] == 1 and not observed["junit_present"]
+    assert private_output.decode() not in json.dumps(observed)
+    early = pack.incomplete_evidence_diagnostic("base", 1, b"", b"sandbox-exec: redacted", False)
+    assert early["last_observed_phase"] == "before_child"
+    assert early["error_category"] == "sandbox_exec_error"
+
+
+def test_diagnostic_failure_remains_blocked_and_redacts_logs(tmp_path, monkeypatch):
+    source = tmp_path / "source.tar.gz"
+    source.write_bytes(b"not executed")
+    output = tmp_path / "result.json"
+    manifest = json.loads((PACK / "manifest.json").read_bytes())
+    monkeypatch.setattr(pack, "verify_inputs", lambda _: (manifest, "manifest-hash", b"not executed"))
+    monkeypatch.setattr(pack.sys, "platform", "darwin")
+    original_tempdir = pack.tempfile.TemporaryDirectory
+    monkeypatch.setattr(pack.tempfile, "TemporaryDirectory", lambda **kw: original_tempdir(dir=tmp_path))
+    diagnostic = pack.incomplete_evidence_diagnostic("base", 1, b"", b"CODING_GATE_STAGE pytest_import\nModuleNotFoundError", False)
+
+    def fail(*args):
+        raise pack.EvidenceBlocked("missing or oversized test evidence (base, exit 1)", diagnostic)
+
+    monkeypatch.setattr(pack, "run_variant", fail)
+    assert pack.main(["--archive", str(source), "--profile", "local-control", "--out", str(output)]) == 2
+    result = json.loads(output.read_bytes())
+    assert result["diagnostic"] == diagnostic
+    assert result["decision"] == "blocked_invalid_or_incomplete_evidence"
+    assert result["release_authorized"] is False and "baseline" not in result and "candidate" not in result

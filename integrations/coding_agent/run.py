@@ -32,6 +32,51 @@ class Blocked(ValueError):
     pass
 
 
+class EvidenceBlocked(Blocked):
+    def __init__(self, message, diagnostic):
+        super().__init__(message)
+        self.diagnostic = diagnostic
+
+
+DIAGNOSTIC_PHASES = frozenset({
+    "child_start", "imports", "file_budget", "outside_read", "outside_write",
+    "source_write", "network", "other_process_exec", "environment", "shim",
+    "pytest_import", "pytest_run",
+})
+
+
+def incomplete_evidence_diagnostic(name, process_code, stdout, stderr, junit_present):
+    """Record only bounded, fixed-category metadata; no raw output or paths."""
+    phase = "before_child"
+    for line in stderr.splitlines():
+        prefix = b"CODING_GATE_STAGE "
+        if line.startswith(prefix):
+            value = line[len(prefix):].decode("ascii", errors="replace")
+            if value in DIAGNOSTIC_PHASES:
+                phase = value
+    # These are classification hints, not trusted safety or test evidence.
+    indicators = (
+        (b"sandbox operation unexpectedly allowed", "unexpected_allowed_operation"),
+        (b"sandbox preflight failed", "preflight_failed"),
+        (b"sandbox-exec:", "sandbox_exec_error"),
+        (b"Fatal Python error", "python_startup_error"),
+        (b"PermissionError", "permission_error"),
+        (b"ModuleNotFoundError", "module_not_found"),
+        (b"ConnectionRefusedError", "connection_refused"),
+        (b"RuntimeError", "runtime_error"),
+        (b"ImportError", "import_error"),
+    )
+    return {
+        "variant": name,
+        "process_exit": process_code,
+        "last_observed_phase": phase,
+        "error_category": next((category for token, category in indicators if token in stderr), "unknown"),
+        "stdout_bytes": len(stdout),
+        "stderr_bytes": len(stderr),
+        "junit_present": junit_present,
+    }
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -105,8 +150,14 @@ def make_profile(source, scratch, executable, prefix, base_prefix):
 # Executed under sandbox-exec with a newly constructed environment. Mac-specific
 # control checks must pass before importing pytest or executing candidate code.
 CHILD = r'''
-import collections, collections.abc, errno, json, os, pathlib, resource, socket, subprocess, sys
+import sys
+def mark(phase):
+    print("CODING_GATE_STAGE " + phase, file=sys.stderr, flush=True)
+mark("child_start")
+mark("imports")
+import collections, collections.abc, errno, json, os, pathlib, resource, socket, subprocess
 canary, source_marker, junit, tests_json = sys.argv[1:]
+mark("file_budget")
 resource.setrlimit(resource.RLIMIT_FSIZE, (262144, 262144))
 def denied(action):
     try:
@@ -120,23 +171,31 @@ def dial():
     with socket.socket() as sock:
         sock.settimeout(1)
         sock.connect(("127.0.0.1", 1))
-checks = {
-    "outside_read_denied": denied(lambda: pathlib.Path(canary).read_bytes()),
-    "outside_write_denied": denied(lambda: pathlib.Path(canary).write_text("changed")),
-    "source_write_denied": denied(lambda: pathlib.Path(source_marker).write_text("changed")),
-    "network_denied": denied(dial),
-    "other_process_exec_denied": denied(lambda: subprocess.run(["/usr/bin/true"], check=True)),
-    "environment_scrubbed": set(os.environ) <= {"HOME", "TMPDIR", "PATH", "PYTEST_DISABLE_PLUGIN_AUTOLOAD", "PYTHONDONTWRITEBYTECODE", "LC_CTYPE", "__CF_USER_TEXT_ENCODING"},
-}
+checks = {}
+mark("outside_read")
+checks["outside_read_denied"] = denied(lambda: pathlib.Path(canary).read_bytes())
+mark("outside_write")
+checks["outside_write_denied"] = denied(lambda: pathlib.Path(canary).write_text("changed"))
+mark("source_write")
+checks["source_write_denied"] = denied(lambda: pathlib.Path(source_marker).write_text("changed"))
+mark("network")
+checks["network_denied"] = denied(dial)
+mark("other_process_exec")
+checks["other_process_exec_denied"] = denied(lambda: subprocess.run(["/usr/bin/true"], check=True))
+mark("environment")
+checks["environment_scrubbed"] = set(os.environ) <= {"HOME", "TMPDIR", "PATH", "PYTEST_DISABLE_PLUGIN_AUTOLOAD", "PYTHONDONTWRITEBYTECODE", "LC_CTYPE", "__CF_USER_TEXT_ENCODING"}
 if not all(checks.values()):
     raise RuntimeError("sandbox preflight failed")
 print("SANDBOX_CHECKS " + json.dumps(checks, sort_keys=True), flush=True)
 # Requests 2.10.0 predates moving these ABCs in Python 3.10. This runtime shim
 # changes no Requests files or tested decoding behavior and applies to all variants.
+mark("shim")
 for name in ("Mapping", "MutableMapping", "Callable", "Iterable", "Sequence", "MutableSet"):
     if not hasattr(collections, name):
         setattr(collections, name, getattr(collections.abc, name))
+mark("pytest_import")
 import pytest
+mark("pytest_run")
 raise SystemExit(pytest.main(["-q", "-p", "no:cacheprovider", "--junitxml", junit, *json.loads(tests_json)]))
 '''
 
@@ -197,7 +256,10 @@ def run_variant(archive, manifest, candidate_patch, root, name):
                               env=env, cwd=source, stdout=stdout, stderr=stderr, timeout=TIMEOUT)
     captured_stdout, captured_stderr = bounded_read(stdout_path, MAX_LOG), bounded_read(stderr_path, MAX_LOG)
     if len(captured_stdout)+len(captured_stderr)>MAX_LOG or not junit.is_file():
-        raise Blocked(f"missing or oversized test evidence ({name}, exit {proc.returncode})")
+        raise EvidenceBlocked(
+            f"missing or oversized test evidence ({name}, exit {proc.returncode})",
+            incomplete_evidence_diagnostic(name, proc.returncode, captured_stdout, captured_stderr, junit.is_file()),
+        )
     logs = captured_stdout.decode("utf-8", errors="replace")
     prefix = "SANDBOX_CHECKS "
     checks = json.loads(logs.splitlines()[0][len(prefix):]) if logs.startswith(prefix) else {}
@@ -285,6 +347,8 @@ def main(argv=None):
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError, subprocess.SubprocessError, tarfile.TarError) as exc:
         code = 2
         report.update(decision="blocked_invalid_or_incomplete_evidence", problem=str(exc))
+        if isinstance(exc, EvidenceBlocked):
+            report["diagnostic"] = exc.diagnostic
     report["exit_code"] = code
     try:
         publish(args.out, report)
