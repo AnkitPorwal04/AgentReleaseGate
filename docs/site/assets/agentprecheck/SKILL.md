@@ -70,6 +70,14 @@ sample, actual model run, or connection-only preparation. Exit 0 = fixture
 pass, 1 = regression, 2 = blocked/incomplete. Missing or partial evidence is
 never a pass. A fixture pass is not production authorization.
 
+For a failed retail case, distinguish the agent's recorded attempted call
+(`candidate_reports[].calls`), the synthetic tool's recorded response
+(`state_evidence.trace[].result`), and actual state effect
+(`before_sha256`, `after_sha256`, `expected_sha256`, `exact_state`).
+Use independently checked evidence only. A refusal with unchanged state can
+still fail an action-policy check; do not describe an attempted action as
+a completed transaction.
+
 There is no hosted agent, account, or universal adapter. The generic evaluation
 covers six retail workflow cases; other domains need domain-specific fixtures,
 tools, policies and evidence. See the [security boundary](https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/security-boundary.md).
