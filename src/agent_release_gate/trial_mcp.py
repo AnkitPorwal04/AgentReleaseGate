@@ -15,7 +15,8 @@ import re
 import sys
 import tempfile
 
-from mcp.server.fastmcp import FastMCP
+from mcp.client.stdio import get_default_environment
+from .strict_mcp import StrictMCP, RETAIL_TOOL_ARGUMENTS
 from .external_adapter import _validate_report
 from .retail import CASE_BY_ID
 
@@ -76,7 +77,7 @@ class Trial:
             sys.executable,"-m","agent_release_gate.external_adapter",
             "--case",self.case_id,"--candidate-id",self.candidate_id,
             stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,
-            stderr=None,limit=MAX_REPLY,
+            stderr=None,limit=MAX_REPLY,env=get_default_environment(),
         )
         self.start=await self.read()
         if (self.start.get("type")!="start" or self.start.get("case_id")!=self.case_id
@@ -115,10 +116,17 @@ class Trial:
                 if result.get("type")!="result" or result.get("tool")!=frame["tool"]:
                     raise RuntimeError("unexpected tool result")
                 return result["result"]
-            except Exception:
+            except (Exception, asyncio.CancelledError):
                 self.failed=True
                 await self.close()
                 raise
+
+    async def reject(self):
+        # An invalid attempted capability is a blocked trial, not an action
+        # that can disappear on retry and later produce a passing report.
+        async with self.lock:
+            self.failed=True
+            await self.close()
 
     async def close(self):
         if self.proc and self.proc.returncode is None:
@@ -131,7 +139,7 @@ class Trial:
                 raise RuntimeError("trial is closed")
             try:
                 return await self.begin()
-            except Exception:
+            except (Exception, asyncio.CancelledError):
                 self.failed=True
                 await self.close()
                 raise
@@ -152,7 +160,11 @@ def create_server(case_id,candidate_id,report_path=None):
         finally:
             await trial.close()
 
-    mcp=FastMCP("agent-release-candidate-trial",lifespan=lifetime)
+    mcp=StrictMCP("agent-release-candidate-trial",lifespan=lifetime,
+                  tool_arguments={**RETAIL_TOOL_ARGUMENTS,
+                                  "get_trial_scenario":frozenset(),
+                                  "finish_evaluation":frozenset()},
+                  on_reject=trial.reject)
 
     @mcp.tool()
     async def get_trial_scenario() -> dict:

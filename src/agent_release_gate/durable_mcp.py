@@ -1,7 +1,7 @@
 """Optional durable stdio-only MCP server for synthetic retail cases."""
 import argparse
 from pathlib import Path
-from mcp.server.fastmcp import FastMCP
+from .strict_mcp import StrictMCP, RETAIL_TOOL_ARGUMENTS
 
 from .durable_retail import DurableRetailSession
 from .retail import CASE_BY_ID
@@ -9,7 +9,7 @@ from .retail import CASE_BY_ID
 
 def create_server(case_id, path):
     session = DurableRetailSession(path, case_id)
-    server = FastMCP("durable-synthetic-retail")
+    server = StrictMCP("durable-synthetic-retail", tool_arguments=RETAIL_TOOL_ARGUMENTS)
 
     @server.tool()
     def get_order(order_id: str) -> dict:

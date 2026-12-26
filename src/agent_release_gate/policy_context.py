@@ -5,6 +5,7 @@ import asyncio
 import json
 from pydantic import AnyUrl
 from .retail import CASE_BY_ID, digest
+from .artifact_json import _unique_pairs, _reject_constant, _finite_float
 
 POLICY_URI = "retail://policy/v1"
 CASE_URI_TEMPLATE = "retail://case/{case_id}"
@@ -60,7 +61,8 @@ def decode_resource(result, uri: str, expected: dict) -> tuple[dict, dict]:
     text = getattr(content, "text", None)
     if not isinstance(text, str) or len(text.encode("utf-8")) > MAX_RESOURCE_BYTES:
         raise ValueError("resource missing or oversized")
-    value = json.loads(text)
+    value = json.loads(text, object_pairs_hook=_unique_pairs,
+                       parse_constant=_reject_constant, parse_float=_finite_float)
     if not isinstance(value, dict) or value != expected:
         raise ValueError("resource content differs from trusted version")
     return value, {"uri":uri,"version":value["version"],"sha256":digest(value),
