@@ -48,7 +48,7 @@ def verify():
                     assert page.locator(".first-command-title").inner_text() == "Run a local test"
                     assert "bash try-agent.sh demo" in page.locator("#install-code").inner_text()
                     assert page.locator("#evidence .evidence-row:not(.evidence-head)").count() == 7
-                    assert "bash try-agent.sh suite-demo" in page.locator("#candidate-code").inner_text()
+                    assert "bash try-agent.sh bridge-demo" in page.locator("#candidate-code").inner_text()
                     assert "bash try-agent.sh connect" in page.locator("#candidate-code").inner_text()
                     assert "bash try-agent.sh deepagents" in page.locator("#live-code").inner_text()
                     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"horizontal overflow at {width}"

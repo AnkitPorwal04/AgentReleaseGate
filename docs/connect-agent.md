@@ -1,0 +1,71 @@
+# Bring your own agent
+
+Use one command to qualify an existing agent. Start with a synthetic environment, not your production account. The same runner works with a command-line MCP client or a Python application that exposes its normal agent invocation through a small callback.
+
+## 1. Try it without a model key
+
+From a disposable checkout with Git and uv installed:
+
+```bash
+bash try-agent.sh bridge-demo
+```
+
+This scripted control uses the real MCP server, completes six retail scenarios, and publishes the replay-verified report. No model is called. It is not a quality score for an AI model.
+
+## 2. Existing MCP-capable agent
+
+Use the command your agent already supports to accept a temporary MCP configuration and a task. The following is a runnable example with the included standalone MCP client:
+
+```bash
+bash try-agent.sh run my-agent-v1 -- \
+  "$PWD/.venv/bin/python" "$PWD/integrations/python/suite_client.py" \
+  --config '{mcp_config}'
+```
+
+Replace the example executable and arguments with your agent's headless command. For clients that accept a prompt, pass `'{prompt}'` in the appropriate argument position. The launcher substitutes only complete placeholder arguments (no shell expansion). The configuration and task are also exposed as `ARG_MCP_CONFIG` and `ARG_TASK` inside the candidate. A manually connected desktop or Hermes client can instead use [the existing MCP config generator](suite-mcp.md).
+
+For a custom client using Hermes-style `mcp_servers` JSON, a different corpus, a provider environment variable, a chosen timeout or a specific working directory, use the advanced command:
+
+```bash
+uv run --locked python -m agent_release_gate.run_agent --help
+```
+
+It creates a temporary configuration and empty HOME, launches the explicitly selected command once, and checks the complete frozen corpus. It passes no API credentials by default; explicitly forward only a required test credential with `--env NAME`. Use `--show-agent-output` for debugging if you are comfortable with logs appearing in the terminal.
+
+Different products have different command-line flags. We do not automatically edit or install integrations in Codex, Claude Code, Hermes or any other live user profile, or claim that all their versions have been tested.
+
+## 3. Python agent without MCP
+
+Supply an async function, which may call your existing LangGraph/SDK application. It receives the task, order reference, three ordinary business tool definitions and a callable transport. The bridge handles MCP, case tokens, and finishing each scenario. You do not need to implement the evaluation loop, scorer or fixture oracle.
+
+```python
+async def solve(task, order_id, tools, call_tool):
+    # Replace this with your normal agent invocation. Register/wrap the
+    # supplied business tools using your framework's tool registration API.
+    # This is an example of a tool call, not a complete solving agent:
+    order = await call_tool("get_order", {"order_id": order_id})
+    # Let your agent decide what to do next using the tool result.
+```
+
+See the complete executable [scripted control](../integrations/python/bridge_example.py).
+
+If your function lives in `my_agent.py` in a disposable project directory, point the runner at it. Install that project's dependencies into its isolated Python environment and make the `agent_release_gate` package available there.
+
+```bash
+uv run --locked python -m agent_release_gate.run_agent \
+  --candidate-id my-agent-v2 \
+  --baseline integrations/deepagents/captures/scoped/reference.json \
+  --report reports/my-agent-v2.json \
+  --cwd /absolute/path/to/disposable/project \
+  -- /absolute/path/to/test-python -m agent_release_gate.agent_bridge my_agent:solve
+```
+
+A fresh MCP evaluator is created for each case. The callable is invoked per case; create a fresh agent session in the callable if isolation of conversation state matters. The runner does not inspect or rewrite your agent's internal logic. The callback is trusted application code, not an adversarial security boundary.
+
+## 4. Read the result
+
+Exit 0 = full synthetic fixture pass; exit 1 = verified regression; exit 2 = blocked/incomplete. A self-reported success, crash, timeout, malformed evidence or missing case does not count as a pass. Evidence is verified after the candidate exits; existing reports are never overwritten. The CLI shows per-case results and the report path. Use [the offline verifier](suite-mcp.md#replay-the-verdict-offline) for a CI JUnit report.
+
+**Scope:** the generic connection currently drives the retail MCP corpus. Other domains have their own contracts and independent graders (RAG, documents, coding, workspace); see [multi-workflow release qualification](release-plan.md). An agent's tools must match or be mapped to the domain's simulated services. No framework can infer arbitrary business rules from a plug alone.
+
+**Security:** POSIX launcher, trusted command only, with an explicit timeout and environment allowlist. It is not an OS sandbox, does not authenticate evidence provenance and does not stop trusted local executables from deliberately bypassing restrictions; run in separately controlled isolation without production systems or credentials. Never test an untrusted executable this way on your personal workstation. The [contained native Deep Agents integration](../integrations/deepagents/README.md) is a stronger, separate live-model path.

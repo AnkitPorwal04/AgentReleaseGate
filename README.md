@@ -17,7 +17,7 @@ For example, an agent tries to cancel and refund an order without customer confi
 - **[Browser demo](https://syedtashfin.github.io/AgentReleaseGate/):** replay 12 recorded test cases; no installation or API key.
 - **[First-run guide](docs/first-run.md):** one-command MCP demo, connection config for your own agent, or a full supported live agent trial. No model needed for the demo.
 - **[Run locally](docs/quickstart.md):** reproduce a scripted pass and failure; no model required.
-- **[Connect your agent](docs/suite-mcp.md):** one standard MCP connection for a complete synthetic retail suite. A separate [enterprise access adapter](integrations/agenttwin/external_client/README.md) covers 11 access scenarios.
+- **[Bring your own agent](docs/connect-agent.md):** run a headless MCP client in one command, or connect Python agents using a small framework-neutral callback. A separate [enterprise access adapter](integrations/agenttwin/external_client/README.md) covers 11 access scenarios.
 - **[RAG release qualification](integrations/rag/README.md):** compare paired answers and retrieved evidence pages using the existing native Ragas importer and independent reviewer.
 - **[Workspace security](integrations/agentdojo/README.md):** native AgentDojo utility and attack outcomes, with independent replay.
 - **[Document intake](integrations/documents/README.md):** real synthetic PDFs, native field scorer, and independent routing checks.

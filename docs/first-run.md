@@ -15,6 +15,8 @@ This runs two scripted controls over the real MCP protocol and checks the indepe
 
 ## Use your own existing agent
 
+Prefer the [bring-your-own-agent runner](connect-agent.md) for unattended CLI and Python integrations: `bash try-agent.sh bridge-demo` is a no-key example. You can also generate a configuration for a manually connected MCP client.
+
 Run `bash try-agent.sh connect`. It generates a generic `mcpServers` JSON file and a Hermes-specific `mcp_servers` JSON file with absolute local paths, **for a complete six-case suite over one connection**. Choose only the one your client supports. No config is edited automatically.
 
 In a **disposable, independently contained** agent runtime with no live credentials or unrelated capabilities, add this one stdio MCP server. Ask:

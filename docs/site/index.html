@@ -183,12 +183,12 @@ bash try-agent.sh demo</code></pre>
     </div>
     <div class="install-flow">
       <article class="install-block">
-        <div class="install-copy"><h3><span class="step-number">01</span> Connect one MCP server</h3><p>Generate generic MCP or Hermes config for a six-case suite. Add it only to an independently contained test agent, not your live profile. The command does not edit your settings.</p><p><a href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/suite-mcp.md">Connection instructions</a> and eight-case alternative.</p></div>
+        <div class="install-copy"><h3><span class="step-number">01</span> Bring your own agent</h3><p>Run a headless MCP client from one command, or connect Python agents with a small callback. Use a disposable test environment; your live profile is not modified.</p><p><a href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/connect-agent.md">Integration guide</a> · <a href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/suite-mcp.md">Manual MCP setup</a>.</p></div>
         <div class="snippet"><div class="snippet-head"><span>Terminal</span><button type="button" class="copy" data-copy="candidate-code">Copy</button></div>
-          <pre><code id="candidate-code"># Rehearse the complete suite without an AI model
-bash try-agent.sh suite-demo
+          <pre><code id="candidate-code"># Rehearse the framework-neutral bridge (no API key)
+bash try-agent.sh bridge-demo
 
-# Print config and instructions for your agent
+# Connect an existing MCP client manually
 bash try-agent.sh connect</code></pre>
         </div>
       </article>

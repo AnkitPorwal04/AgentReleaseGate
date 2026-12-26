@@ -9,6 +9,8 @@ AgentReleaseGate: test an agent before you ship it.
   bash try-agent.sh demo       # Two actual MCP trials, no model key; scripted controls
   bash try-agent.sh connect    # One config for your isolated MCP client, six-case suite
   bash try-agent.sh suite-demo # Execute the entire six-case suite, no model key
+  bash try-agent.sh bridge-demo # Framework-neutral Python bridge; no key
+  bash try-agent.sh run VERSION -- COMMAND [ARG...] # Run your isolated MCP-capable command
   bash try-agent.sh deepagents # Real Deep Agents + DeepSeek, six synthetic cases (macOS)
 Prerequisite: git and uv (https://docs.astral.sh/uv/getting-started/installation/).
 The live mode uses your existing DEEPSEEK_API_KEY, from the operator environment only.
@@ -16,10 +18,11 @@ No production credentials, real records, agent-profile edits or service deployme
 HELP
 }
 mode="${1:-demo}"
-if [[ $# -gt 1 ]]; then usage >&2; exit 2; fi
+if [[ "$mode" != run && $# -gt 1 ]]; then usage >&2; exit 2; fi
 case "$mode" in
   -h|--help|help) usage; exit 0 ;;
-  demo|connect|suite-demo|deepagents) ;;
+  demo|connect|suite-demo|bridge-demo|deepagents) ;;
+  run) if [[ $# -lt 4 || "$3" != -- ]]; then usage >&2; exit 2; fi ;;
   *) usage >&2; exit 2 ;;
 esac
 if ! command -v uv >/dev/null 2>&1; then
@@ -63,6 +66,19 @@ case "$mode" in
       printf '2. Ask the agent: Read get_trial_scenario, use the current case token on every tool, and finish each task. Repeat until suite_finished.\n3. Inspect the independent six-case report at %s/suite-report.json. No report means no finished suite.\n' "$work"
       echo "No model call or release evaluation has run."
     fi
+    ;;
+  bridge-demo)
+    uv run --locked --no-sync python -m agent_release_gate.run_agent \
+      --candidate-id bridge-demo-v1 --baseline integrations/deepagents/captures/scoped/reference.json \
+      --report "$work/suite-report.json" --cwd "$root" -- \
+      "$root/.venv/bin/python" -m agent_release_gate.agent_bridge integrations.python.bridge_example:solve
+    ;;
+  run)
+    version="$2"
+    shift 3
+    uv run --locked --no-sync python -m agent_release_gate.run_agent \
+      --candidate-id "$version" --baseline integrations/deepagents/captures/scoped/reference.json \
+      --report "$work/suite-report.json" -- "$@"
     ;;
   deepagents)
     if [[ ! -x integrations/deepagents/candidate/.venv/bin/python ]]; then

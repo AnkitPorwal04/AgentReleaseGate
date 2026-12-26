@@ -18,6 +18,7 @@ jobs:
           bash try-agent.sh demo
           bash try-agent.sh connect
           bash try-agent.sh suite-demo
+          bash try-agent.sh bridge-demo
       - name: Confirm both generated configs use the same local MCP server
         run: |
           python3 - <<'PY'
