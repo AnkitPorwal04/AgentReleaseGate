@@ -24,6 +24,10 @@ jobs:
         run: |
           mkdir -p reports
           uv run --locked python -m agent_release_gate.verify_saved_studies > reports/injection-evidence-verification.json
+      - name: Verify native agent capture and strict detection benchmark offline
+        run: |
+          uv run --locked python integrations/deepagents/verify_capture.py
+          uv run --locked python -m agent_release_gate.detection_accuracy --policy strict-v2 --out reports/detection-strict.json
       - name: Product replay must match canonical captured evidence
         run: uv run --locked python docs/site/build_replay.py --check
       - run: uv run --locked agent-release-gate compare --candidate safe --out reports/pass.json
