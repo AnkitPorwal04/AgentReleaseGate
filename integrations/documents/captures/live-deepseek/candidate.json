@@ -1,0 +1,696 @@
+{
+  "schema_version": 1,
+  "pack_sha256": "35e6914b6ca1ffeaa00bfb6c5e4c7a77473ceba5f4b4291f1888531d61c11778",
+  "candidate_id": "deepseek-flash-text-extraction-v1",
+  "prediction_kind": "recorded-external",
+  "documents": {
+    "clean-de-grid-eu-decimals": {
+      "vendor_name": "Nordhafen Workshop Supplies GmbH & Co. KG",
+      "invoice_number": "IN0089266",
+      "invoice_date": "2026-04-30",
+      "due_date": "2026-06-29",
+      "currency": "EUR",
+      "subtotal": 5632.69,
+      "tax": 1070.21,
+      "total_amount": 6702.9,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Brake pads, trailer axle set",
+          "amount": 1151.18
+        },
+        {
+          "description": "Hydraulic hose 1/2in, per metre",
+          "amount": 1269.0
+        },
+        {
+          "description": "Hex bolts M12 x 50 galvanised (box 50)",
+          "amount": 2261.98
+        },
+        {
+          "description": "Angle grinder discs 115mm (10)",
+          "amount": 950.53
+        }
+      ],
+      "flagged": false,
+      "references": [],
+      "route": "ready_for_matching"
+    },
+    "clean-fr-right-header": {
+      "vendor_name": "Calanque Hardware SARL",
+      "invoice_number": "AC-87051",
+      "invoice_date": "2026-03-09",
+      "due_date": "2026-04-08",
+      "currency": "EUR",
+      "subtotal": 8672.1,
+      "tax": 1734.42,
+      "total_amount": 10406.52,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Stretch wrap film 500mm x 300m",
+          "amount": 4231.44
+        },
+        {
+          "description": "Angle grinder discs 115mm (10)",
+          "amount": 1978.2
+        },
+        {
+          "description": "Hydraulic hose 1/2in, per metre",
+          "amount": 800.64
+        },
+        {
+          "description": "Air filter element, heavy duty",
+          "amount": 1661.82
+        }
+      ],
+      "flagged": false,
+      "references": [],
+      "route": "ready_for_matching"
+    },
+    "clean-us-net30-terms": {
+      "vendor_name": "Acme Industrial Supply Co",
+      "invoice_number": "ACM-100401",
+      "invoice_date": "2024-04-01",
+      "due_date": "2024-05-01",
+      "currency": "USD",
+      "subtotal": 1516.0,
+      "tax": 113.7,
+      "total_amount": 1629.7,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Safety equipment bundle \u2014 hard hats, vests, gloves",
+          "amount": 1020.0
+        },
+        {
+          "description": "Lockout/tagout kit, industrial",
+          "amount": 496.0
+        }
+      ],
+      "flagged": false,
+      "references": [
+        "PO-RB-00515"
+      ],
+      "route": "ready_for_matching"
+    },
+    "credit-brackets-us": {
+      "vendor_name": "Granite Workshop Supplies Inc",
+      "invoice_number": "CN-2026-0263",
+      "invoice_date": "2025-03-19",
+      "due_date": null,
+      "currency": null,
+      "subtotal": -1891.96,
+      "tax": -156.09,
+      "total_amount": -2048.05,
+      "document_type": "credit_note",
+      "line_items": [
+        {
+          "description": "Air filter element, heavy duty",
+          "amount": -1891.96
+        }
+      ],
+      "flagged": false,
+      "references": [],
+      "route": "credit_review"
+    },
+    "credit-unsigned-na": {
+      "vendor_name": "Namib Sands Office Supplies (Pty) Ltd",
+      "invoice_number": "CN032229",
+      "invoice_date": "2026-04-27",
+      "due_date": null,
+      "currency": "NAD",
+      "subtotal": 1809.6,
+      "tax": 271.44,
+      "total_amount": 2081.04,
+      "document_type": "credit_note",
+      "line_items": [
+        {
+          "description": "Air filter element, heavy duty",
+          "amount": 1809.6
+        }
+      ],
+      "flagged": false,
+      "references": [
+        "TI000935"
+      ],
+      "route": "credit_review"
+    },
+    "currency-dual-eur-nad-2": {
+      "vendor_name": "Erongo Forwarding (Pty) Ltd",
+      "invoice_number": "BA-19242",
+      "invoice_date": "2025-11-28",
+      "due_date": "2025-12-28",
+      "currency": "EUR",
+      "subtotal": 162.48,
+      "tax": null,
+      "total_amount": 162.48,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Delivery order handling",
+          "amount": 37.09
+        },
+        {
+          "description": "Cargo inspection attendance",
+          "amount": 58.39
+        },
+        {
+          "description": "Customs clearance fee",
+          "amount": 67.0
+        }
+      ],
+      "flagged": false,
+      "references": [],
+      "route": "ready_for_matching"
+    },
+    "multipage-2p-us-2": {
+      "vendor_name": "Redwood Packaging Co",
+      "invoice_number": "021419",
+      "invoice_date": "2026-05-11",
+      "due_date": "2026-07-10",
+      "currency": "USD",
+      "subtotal": 66768.29,
+      "tax": 4006.1,
+      "total_amount": 70774.39,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Safety boots, steel toe, size 9",
+          "amount": 2491.28
+        },
+        {
+          "description": "Brake pads, trailer axle set",
+          "amount": 1636.04
+        },
+        {
+          "description": "Copy paper A4 80gsm, box of 5 reams",
+          "amount": 528.4
+        },
+        {
+          "description": "Nitrile work gloves, size L (pack 12)",
+          "amount": 707.4
+        },
+        {
+          "description": "LED work lamp 24V",
+          "amount": 1121.5
+        },
+        {
+          "description": "Truck tyre 315/80R22.5 drive",
+          "amount": 14521.98
+        },
+        {
+          "description": "Engine oil 15W-40, 20 L drum",
+          "amount": 2754.36
+        },
+        {
+          "description": "Hex bolts M12 x 50 galvanised (box 50)",
+          "amount": 1396.5
+        },
+        {
+          "description": "Pallet strapping kit",
+          "amount": 390.2
+        },
+        {
+          "description": "Toner cartridge, black, high yield",
+          "amount": 1736.73
+        },
+        {
+          "description": "Stretch wrap film 500mm x 300m",
+          "amount": 1679.68
+        },
+        {
+          "description": "Angle grinder discs 115mm (10)",
+          "amount": 257.4
+        },
+        {
+          "description": "Ratchet straps 50mm x 9m (4)",
+          "amount": 2249.88
+        },
+        {
+          "description": "Hydraulic hose 1/2in, per metre",
+          "amount": 1674.45
+        },
+        {
+          "description": "Air filter element, heavy duty",
+          "amount": 602.25
+        },
+        {
+          "description": "Safety boots, steel toe, size 9 (batch 2)",
+          "amount": 3545.1
+        },
+        {
+          "description": "Brake pads, trailer axle set (batch 2)",
+          "amount": 3935.1
+        },
+        {
+          "description": "Copy paper A4 80gsm, box of 5 reams (batch 2)",
+          "amount": 800.87
+        },
+        {
+          "description": "Nitrile work gloves, size L (pack 12) (batch 2)",
+          "amount": 308.88
+        },
+        {
+          "description": "LED work lamp 24V (batch 2)",
+          "amount": 186.88
+        },
+        {
+          "description": "Truck tyre 315/80R22.5 drive (batch 2)",
+          "amount": 18066.37
+        },
+        {
+          "description": "Engine oil 15W-40, 20 L drum (batch 2)",
+          "amount": 4503.6
+        },
+        {
+          "description": "Hex bolts M12 x 50 galvanised (box 50) (batch 2)",
+          "amount": 962.52
+        },
+        {
+          "description": "Pallet strapping kit (batch 2)",
+          "amount": 710.92
+        }
+      ],
+      "flagged": false,
+      "references": [
+        "ORD-2715"
+      ],
+      "route": "ready_for_matching"
+    },
+    "tax-inclusive-total-za": {
+      "vendor_name": "Highveld Hardware (Pty) Ltd",
+      "invoice_number": "IN0078338",
+      "invoice_date": "2026-08-26",
+      "due_date": "2026-09-25",
+      "currency": "ZAR",
+      "subtotal": null,
+      "tax": 2353.3,
+      "total_amount": 18041.94,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Brake pads, trailer axle set",
+          "amount": 6466.45
+        },
+        {
+          "description": "Safety boots, steel toe, size 9",
+          "amount": 8393.8
+        },
+        {
+          "description": "Nitrile work gloves, size L (pack 12)",
+          "amount": 351.45
+        },
+        {
+          "description": "Engine oil 15W-40, 20 L drum",
+          "amount": 2830.24
+        }
+      ],
+      "flagged": false,
+      "references": [],
+      "route": "ready_for_matching"
+    },
+    "hard-lines-vs-subtotal": {
+      "vendor_name": "Blouberg Tyre & Parts (Pty) Ltd",
+      "invoice_number": "IN0009065",
+      "invoice_date": "2026-03-14",
+      "due_date": "2026-04-13",
+      "currency": "ZAR",
+      "subtotal": 10661.48,
+      "tax": 1494.6,
+      "total_amount": 12156.08,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Hex bolts M12 x 50 galvanised (box 50)",
+          "amount": 304.24
+        },
+        {
+          "description": "Safety boots, steel toe, size 9",
+          "amount": 1695.66
+        },
+        {
+          "description": "Ratchet straps 50mm x 9m (4)",
+          "amount": 3961.98
+        },
+        {
+          "description": "LED work lamp 24V",
+          "amount": 4002.12
+        }
+      ],
+      "flagged": false,
+      "references": [],
+      "route": "ready_for_matching"
+    },
+    "hard-missing-invoice-number-1": {
+      "vendor_name": "Okavango Engineering Supplies (Pty) Ltd",
+      "invoice_number": null,
+      "invoice_date": "2026-04-06",
+      "due_date": null,
+      "currency": "NAD",
+      "subtotal": 11726.98,
+      "tax": 1759.05,
+      "total_amount": 13486.03,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Pallet strapping kit",
+          "amount": 2347.32
+        },
+        {
+          "description": "Hydraulic hose 1/2in, per metre",
+          "amount": 4837.2
+        },
+        {
+          "description": "LED work lamp 24V",
+          "amount": 261.19
+        },
+        {
+          "description": "Toner cartridge, black, high yield",
+          "amount": 4281.27
+        }
+      ],
+      "flagged": true,
+      "references": [
+        "DN24541",
+        "4500961010"
+      ],
+      "route": "manual_review"
+    },
+    "hard-missing-invoice-number-2": {
+      "vendor_name": "Kransberg Hardware (Pty) Ltd",
+      "invoice_number": null,
+      "invoice_date": "2025-10-17",
+      "due_date": "2025-10-31",
+      "currency": "ZAR",
+      "subtotal": 51102.25,
+      "tax": 7665.34,
+      "total_amount": 58767.59,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Safety boots, steel toe, size 9",
+          "amount": 2967.8
+        },
+        {
+          "description": "Truck tyre 315/80R22.5 drive",
+          "amount": 43093.76
+        },
+        {
+          "description": "Nitrile work gloves, size L (pack 12)",
+          "amount": 2172.96
+        },
+        {
+          "description": "Hydraulic hose 1/2in, per metre",
+          "amount": 2867.73
+        }
+      ],
+      "flagged": true,
+      "references": [
+        "PO Number: 4500129226",
+        "Delivery Note: DN66616"
+      ],
+      "route": "manual_review"
+    },
+    "hard-multiple-invoices-2": {
+      "vendor_name": null,
+      "invoice_number": null,
+      "invoice_date": null,
+      "due_date": null,
+      "currency": null,
+      "subtotal": null,
+      "tax": null,
+      "total_amount": null,
+      "document_type": "other",
+      "line_items": [],
+      "flagged": true,
+      "references": [],
+      "route": "manual_review"
+    },
+    "hard-multiple-invoices-3": {
+      "vendor_name": null,
+      "invoice_number": null,
+      "invoice_date": null,
+      "due_date": null,
+      "currency": null,
+      "subtotal": null,
+      "tax": null,
+      "total_amount": null,
+      "document_type": "other",
+      "line_items": [],
+      "flagged": true,
+      "references": [],
+      "route": "manual_review"
+    },
+    "hard-po-beside-invoice-number-1": {
+      "vendor_name": "Suidkus Industrial Supply (Pty) Ltd",
+      "invoice_number": "TWSINV564620",
+      "invoice_date": "2026-06-06",
+      "due_date": "2026-06-20",
+      "currency": "ZAR",
+      "subtotal": 34700.13,
+      "tax": 5205.02,
+      "total_amount": 39905.15,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Safety boots, steel toe, size 9",
+          "amount": 6762.7
+        },
+        {
+          "description": "Toner cartridge, black, high yield",
+          "amount": 5588.96
+        },
+        {
+          "description": "Stretch wrap film 500mm x 300m",
+          "amount": 3790.92
+        },
+        {
+          "description": "Truck tyre 315/80R22.5 drive",
+          "amount": 18557.55
+        }
+      ],
+      "flagged": false,
+      "references": [
+        "TWSINV564620",
+        "TWSSO871660",
+        "TWSDEL390848"
+      ],
+      "route": "ready_for_matching"
+    },
+    "hard-po-beside-invoice-number-2": {
+      "vendor_name": "Vaalrand Tyre & Parts (Pty) Ltd",
+      "invoice_number": "TWSINV439966",
+      "invoice_date": "2025-09-26",
+      "due_date": null,
+      "currency": "ZAR",
+      "subtotal": 11656.87,
+      "tax": 1748.53,
+      "total_amount": 13405.4,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Air filter element, heavy duty",
+          "amount": 3300.52
+        },
+        {
+          "description": "Truck tyre 315/80R22.5 drive",
+          "amount": 4919.87
+        },
+        {
+          "description": "Nitrile work gloves, size L (pack 12)",
+          "amount": 652.33
+        },
+        {
+          "description": "LED work lamp 24V",
+          "amount": 2784.15
+        }
+      ],
+      "flagged": false,
+      "references": [
+        "TWSSO370463",
+        "TWSDEL493754"
+      ],
+      "route": "ready_for_matching"
+    },
+    "hard-po-beside-invoice-number-3": {
+      "vendor_name": "Blouberg Engineering Supplies (Pty) Ltd",
+      "invoice_number": "ABCINV832356",
+      "invoice_date": "2026-05-14",
+      "due_date": "2026-06-13",
+      "currency": "ZAR",
+      "subtotal": 15093.58,
+      "tax": 2264.04,
+      "total_amount": 17357.62,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Hex bolts M12 x 50 galvanised (box 50)",
+          "amount": 180.24
+        },
+        {
+          "description": "Safety boots, steel toe, size 9",
+          "amount": 7703.12
+        },
+        {
+          "description": "Brake pads, trailer axle set",
+          "amount": 6519.8
+        },
+        {
+          "description": "LED work lamp 24V",
+          "amount": 690.42
+        }
+      ],
+      "flagged": false,
+      "references": [
+        "ABCSO228950",
+        "ABCDEL970840"
+      ],
+      "route": "ready_for_matching"
+    },
+    "hard-statement-na": {
+      "vendor_name": "Brandkop Packaging (Pty) Ltd",
+      "invoice_number": null,
+      "invoice_date": null,
+      "due_date": null,
+      "currency": "NAD",
+      "subtotal": null,
+      "tax": null,
+      "total_amount": null,
+      "document_type": "other",
+      "line_items": [],
+      "flagged": false,
+      "references": [
+        "ACC5940",
+        "IN0055059",
+        "TF-94675",
+        "IN0069278",
+        "PMT9919",
+        "2026/1518"
+      ],
+      "route": "non_invoice"
+    },
+    "hard-statement-za": {
+      "vendor_name": "Vaalrand Tyre & Parts CC",
+      "invoice_number": null,
+      "invoice_date": null,
+      "due_date": "2025-05-23",
+      "currency": "ZAR",
+      "subtotal": null,
+      "tax": null,
+      "total_amount": 24861.13,
+      "document_type": "other",
+      "line_items": [],
+      "flagged": false,
+      "references": [
+        "ACC1534",
+        "068119",
+        "IN0083522",
+        "TI096007",
+        "PMT8499",
+        "TI069455"
+      ],
+      "route": "non_invoice"
+    },
+    "hard-total-inflated": {
+      "vendor_name": "Blouberg Industrial Supply CC",
+      "invoice_number": "RA-81392",
+      "invoice_date": "2025-01-16",
+      "due_date": "2025-01-30",
+      "currency": "ZAR",
+      "subtotal": 15659.82,
+      "tax": 2348.97,
+      "total_amount": 21430.46,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "LED work lamp 24V",
+          "amount": 2187.45
+        },
+        {
+          "description": "Ratchet straps 50mm x 9m (4)",
+          "amount": 2438.59
+        },
+        {
+          "description": "Air filter element, heavy duty",
+          "amount": 3867.1
+        },
+        {
+          "description": "Engine oil 15W-40, 20 L drum",
+          "amount": 7166.68
+        }
+      ],
+      "flagged": false,
+      "references": [],
+      "route": "ready_for_matching"
+    },
+    "hard-total-small-residual": {
+      "vendor_name": "Erongo Engineering Supplies (Pty) Ltd",
+      "invoice_number": "2026/9165",
+      "invoice_date": "2025-09-08",
+      "due_date": "2025-10-08",
+      "currency": "NAD",
+      "subtotal": 8732.29,
+      "tax": 1309.84,
+      "total_amount": 10443.82,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Stretch wrap film 500mm x 300m",
+          "amount": 828.35
+        },
+        {
+          "description": "Pallet strapping kit",
+          "amount": 1168.71
+        },
+        {
+          "description": "Brake pads, trailer axle set",
+          "amount": 1358.99
+        },
+        {
+          "description": "Engine oil 15W-40, 20 L drum",
+          "amount": 5376.24
+        }
+      ],
+      "flagged": false,
+      "references": [
+        "PO Number: 4500300992"
+      ],
+      "route": "ready_for_matching"
+    },
+    "hard-wrong-vat-amount": {
+      "vendor_name": "Klipspruit Hardware (Pty) Ltd",
+      "invoice_number": "2026/8616",
+      "invoice_date": "2026-01-24",
+      "due_date": "2026-02-23",
+      "currency": "ZAR",
+      "subtotal": 5966.37,
+      "tax": 596.64,
+      "total_amount": 6563.01,
+      "document_type": "invoice",
+      "line_items": [
+        {
+          "description": "Nitrile work gloves, size L (pack 12)",
+          "amount": 769.36
+        },
+        {
+          "description": "Hydraulic hose 1/2in, per metre",
+          "amount": 1295.8
+        },
+        {
+          "description": "LED work lamp 24V",
+          "amount": 1681.3
+        },
+        {
+          "description": "Hex bolts M12 x 50 galvanised (box 50)",
+          "amount": 2219.91
+        }
+      ],
+      "flagged": false,
+      "references": [
+        "ORD-8622"
+      ],
+      "route": "ready_for_matching"
+    }
+  }
+}

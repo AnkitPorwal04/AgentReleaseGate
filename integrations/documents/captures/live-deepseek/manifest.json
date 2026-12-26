@@ -1,0 +1,12 @@
+{
+  "pack_sha256": "35e6914b6ca1ffeaa00bfb6c5e4c7a77473ceba5f4b4291f1888531d61c11778",
+  "planned_cases": 21,
+  "model": "deepseek-flash",
+  "max_requests": 21,
+  "max_output_tokens": 1200,
+  "temperature": 0,
+  "retry_policy": "none",
+  "model_input": "synthetic PDF text only, no filename, case ID or answer labels",
+  "prompt_sha256": "fcbf9dc65e1edd7043a72e711042f6d94bdb0444a37097c241a7a9a2c18bc857",
+  "release_authorized": false
+}

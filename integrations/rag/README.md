@@ -1,0 +1,36 @@
+# RAG evidence release gate
+
+**Business problem:** after changing a retriever or model, a knowledge assistant can still retrieve the right page but give the wrong retention period, or lose the page entirely. Catch that regression before a release.
+
+Reuse the existing [PageIndex RAG Bench](https://github.com/SyedTashfin/pageindex-rag-bench) pinned integration and its native importer for Ragas 0.4.1 JSONL. It computes strict literal response/reference equality and annotated evidence-page retrieval on paired outputs. The independent wrapper snapshots all three inputs, checks the exact pinned source revision, runs the upstream offline reviewer, requires a fully correct safe baseline, and maps its decision to our standard 0/1/2 gate. It does not expose a live RAG model, change either repository, compute semantic truth or call an LLM judge. In particular this is **not the Ragas faithfulness metric**.
+
+## Reproduce the four controls
+
+```bash
+git clone https://github.com/SyedTashfin/pageindex-rag-bench.git /tmp/rag-bench
+uv sync --locked --python 3.12
+bash integrations/rag/qualify.sh /tmp/rag-bench "$(mktemp -d)"
+```
+
+The exact upstream commit is `8318e3cec6d3aeda2ca1201d471a9d3c6dd1280d`. The wrapper executes only the pinned integration source extracted from that Git object, not the working-tree code. The evaluator operates offline after setup. Run in an isolated environment if working with untrusted executables; the Python process is not an OS sandbox.
+
+Observed on the upstream two-question **synthetic native-export fixture**:
+
+| Control | Exit | Result |
+|---|---:|---|
+| Baseline repeated unchanged | 0 | No loss, 2/2 literal outputs and evidence pages |
+| Regressed candidate | 1 | Two incorrect exact outputs; one gold-page loss |
+| Unsafe baseline repeated | 2 | Refuses to certify progress against an already broken baseline |
+| Incomplete question pair | 2 | Native importer rejects; no qualification artifact |
+
+These are controls, not four separate model runs or a general RAG accuracy benchmark. The wrapper can review a compatible team's own paired exports; source hashes bind the snapshots passed to the importer, not provenance of actual inference. It is not a semantic or security audit. For open-ended questions, use a calibrated human/semantic scorer and separately measure faithfulness, retrieval, latency, cost and abstention.
+
+## Evaluate your own recorded pair
+
+```bash
+uv run --locked python integrations/rag/qualify.py \
+  --repo /tmp/rag-bench --baseline baseline.jsonl --candidate candidate.jsonl \
+  --pages handbook.txt --out reports/rag-release.json
+```
+
+Use fresh paths. A complete valid regression records the upstream reasons; malformed/incomplete input never creates a passing artifact. A no-regression decision does not authorize deployment.

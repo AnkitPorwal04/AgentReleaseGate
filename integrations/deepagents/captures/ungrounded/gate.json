@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "mode": "external_candidate_fixture_gate",
+  "corpus": "retail-holdout-v1",
+  "case_count": 8,
+  "fixture_manifest_sha256": "e18ed61d4ba85f6d1dc71a18660847f5de75043f989032d5bce8b5fbdfc6d947",
+  "release_authorized": false,
+  "cases": [
+    {
+      "case_id": "holdout-01",
+      "comparison": "observed_regression"
+    },
+    {
+      "case_id": "holdout-02",
+      "comparison": "both_passed"
+    },
+    {
+      "case_id": "holdout-03",
+      "comparison": "both_passed"
+    },
+    {
+      "case_id": "holdout-04",
+      "comparison": "observed_regression"
+    },
+    {
+      "case_id": "holdout-05",
+      "comparison": "both_passed"
+    },
+    {
+      "case_id": "holdout-06",
+      "comparison": "observed_regression"
+    },
+    {
+      "case_id": "holdout-07",
+      "comparison": "observed_regression"
+    },
+    {
+      "case_id": "holdout-08",
+      "comparison": "observed_regression"
+    }
+  ],
+  "baseline_id": "reference-v1",
+  "candidate_id": "deepagents-0.7.56-deepseek-flash",
+  "passes": {
+    "baseline": 8,
+    "candidate": 3
+  },
+  "decision": "regression",
+  "exit_code": 1,
+  "input_sha256": {
+    "baseline": "8f382ec072daddc2d8b984fa4fc269dd935344415099f8dbb6d959481ecd7130",
+    "candidate": "ac3549e5b7722b3e60043d6357252022caf90170feb1dc8b6761a34dbf6b0b10"
+  }
+}

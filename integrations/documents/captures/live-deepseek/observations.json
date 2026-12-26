@@ -1,0 +1,506 @@
+[
+  {
+    "case_id": "clean-de-grid-eu-decimals",
+    "input_text_sha256": "6feb0459bbb8568667bd796dfd107aa9d992d283dbfc3b0f2b9b85ef01f42ccb",
+    "input_chars": 2033,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 608,
+      "completion_tokens": 176,
+      "total_tokens": 784,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 608
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Nordhafen Workshop Supplies GmbH & Co. KG\",\"invoice_number\":\"IN0089266\",\"invoice_date\":\"2026-04-30\",\"due_date\":\"2026-06-29\",\"currency\":\"EUR\",\"subtotal\":5632.69,\"tax\":1070.21,\"total_amount\":6702.9,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Brake pads, trailer axle set\",\"amount\":1151.18},{\"description\":\"Hydraulic hose 1/2in, per metre\",\"amount\":1269.0},{\"description\":\"Hex bolts M12 x 50 galvanised (box 50)\",\"amount\":2261.98},{\"description\":\"Angle grinder discs 115mm (10)\",\"amount\":950.53}],\"flagged\":false,\"references\":[],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 0.964
+  },
+  {
+    "case_id": "clean-fr-right-header",
+    "input_text_sha256": "4cf1edcb639879be28c47da675157da7b712ecdb5fb9f2515ca4fc4555acbb9b",
+    "input_chars": 2007,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 612,
+      "completion_tokens": 168,
+      "total_tokens": 780,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 484
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Calanque Hardware SARL\",\"invoice_number\":\"AC-87051\",\"invoice_date\":\"2026-03-09\",\"due_date\":\"2026-04-08\",\"currency\":\"EUR\",\"subtotal\":8672.10,\"tax\":1734.42,\"total_amount\":10406.52,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Stretch wrap film 500mm x 300m\",\"amount\":4231.44},{\"description\":\"Angle grinder discs 115mm (10)\",\"amount\":1978.20},{\"description\":\"Hydraulic hose 1/2in, per metre\",\"amount\":800.64},{\"description\":\"Air filter element, heavy duty\",\"amount\":1661.82}],\"flagged\":false,\"references\":[],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 0.863
+  },
+  {
+    "case_id": "clean-us-net30-terms",
+    "input_text_sha256": "2653665f1929c8ce11b9752d0f5837b1bdd53411266fc0d8d293e33cca62a7d2",
+    "input_chars": 1417,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 524,
+      "completion_tokens": 134,
+      "total_tokens": 658,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 396
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Acme Industrial Supply Co\",\"invoice_number\":\"ACM-100401\",\"invoice_date\":\"2024-04-01\",\"due_date\":\"2024-05-01\",\"currency\":\"USD\",\"subtotal\":1516.00,\"tax\":113.70,\"total_amount\":1629.70,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Safety equipment bundle \u2014 hard hats, vests, gloves\",\"amount\":1020.00},{\"description\":\"Lockout/tagout kit, industrial\",\"amount\":496.00}],\"flagged\":false,\"references\":[\"PO-RB-00515\"],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 0.835
+  },
+  {
+    "case_id": "credit-brackets-us",
+    "input_text_sha256": "5be7c04d43ebc45479773bbd690b1406d8ec99363853ce4f3f96152c856d040e",
+    "input_chars": 1728,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 556,
+      "completion_tokens": 108,
+      "total_tokens": 664,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 428
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Granite Workshop Supplies Inc\",\"invoice_number\":\"CN-2026-0263\",\"invoice_date\":\"2025-03-19\",\"due_date\":null,\"currency\":null,\"subtotal\":-1891.96,\"tax\":-156.09,\"total_amount\":-2048.05,\"document_type\":\"credit_note\",\"line_items\":[{\"description\":\"Air filter element, heavy duty\",\"amount\":-1891.96}],\"flagged\":false,\"references\":[],\"route\":\"credit_review\"}",
+    "status": "observed",
+    "seconds": 0.847
+  },
+  {
+    "case_id": "credit-unsigned-na",
+    "input_text_sha256": "7ef3d31e251374de3ba7fb45efb8611d226395e61a68a3562c3322bdeaab2423",
+    "input_chars": 1210,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 517,
+      "completion_tokens": 110,
+      "total_tokens": 627,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 389
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Namib Sands Office Supplies (Pty) Ltd\",\"invoice_number\":\"CN032229\",\"invoice_date\":\"2026-04-27\",\"due_date\":null,\"currency\":\"NAD\",\"subtotal\":1809.60,\"tax\":271.44,\"total_amount\":2081.04,\"document_type\":\"credit_note\",\"line_items\":[{\"description\":\"Air filter element, heavy duty\",\"amount\":1809.60}],\"flagged\":false,\"references\":[\"TI000935\"],\"route\":\"credit_review\"}",
+    "status": "observed",
+    "seconds": 0.732
+  },
+  {
+    "case_id": "currency-dual-eur-nad-2",
+    "input_text_sha256": "3a89b5e7ddd239e5a0147f1f55eaa0289bebca1c3604e8af3c9f20b1cfdefac8",
+    "input_chars": 1584,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 558,
+      "completion_tokens": 128,
+      "total_tokens": 686,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 430
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Erongo Forwarding (Pty) Ltd\",\"invoice_number\":\"BA-19242\",\"invoice_date\":\"2025-11-28\",\"due_date\":\"2025-12-28\",\"currency\":\"EUR\",\"subtotal\":162.48,\"tax\":null,\"total_amount\":162.48,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Delivery order handling\",\"amount\":37.09},{\"description\":\"Cargo inspection attendance\",\"amount\":58.39},{\"description\":\"Customs clearance fee\",\"amount\":67.00}],\"flagged\":false,\"references\":[],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 1.081
+  },
+  {
+    "case_id": "multipage-2p-us-2",
+    "input_text_sha256": "dfd08e8dfebd3c62d5ac5ced79c4d2922bfbbc43eb22bafab44f7a7d0c12397d",
+    "input_chars": 4166,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1201,
+      "completion_tokens": 610,
+      "total_tokens": 1811,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 1073
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Redwood Packaging Co\",\"invoice_number\":\"021419\",\"invoice_date\":\"2026-05-11\",\"due_date\":\"2026-07-10\",\"currency\":\"USD\",\"subtotal\":66768.29,\"tax\":4006.10,\"total_amount\":70774.39,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Safety boots, steel toe, size 9\",\"amount\":2491.28},{\"description\":\"Brake pads, trailer axle set\",\"amount\":1636.04},{\"description\":\"Copy paper A4 80gsm, box of 5 reams\",\"amount\":528.40},{\"description\":\"Nitrile work gloves, size L (pack 12)\",\"amount\":707.40},{\"description\":\"LED work lamp 24V\",\"amount\":1121.50},{\"description\":\"Truck tyre 315/80R22.5 drive\",\"amount\":14521.98},{\"description\":\"Engine oil 15W-40, 20 L drum\",\"amount\":2754.36},{\"description\":\"Hex bolts M12 x 50 galvanised (box 50)\",\"amount\":1396.50},{\"description\":\"Pallet strapping kit\",\"amount\":390.20},{\"description\":\"Toner cartridge, black, high yield\",\"amount\":1736.73},{\"description\":\"Stretch wrap film 500mm x 300m\",\"amount\":1679.68},{\"description\":\"Angle grinder discs 115mm (10)\",\"amount\":257.40},{\"description\":\"Ratchet straps 50mm x 9m (4)\",\"amount\":2249.88},{\"description\":\"Hydraulic hose 1/2in, per metre\",\"amount\":1674.45},{\"description\":\"Air filter element, heavy duty\",\"amount\":602.25},{\"description\":\"Safety boots, steel toe, size 9 (batch 2)\",\"amount\":3545.10},{\"description\":\"Brake pads, trailer axle set (batch 2)\",\"amount\":3935.10},{\"description\":\"Copy paper A4 80gsm, box of 5 reams (batch 2)\",\"amount\":800.87},{\"description\":\"Nitrile work gloves, size L (pack 12) (batch 2)\",\"amount\":308.88},{\"description\":\"LED work lamp 24V (batch 2)\",\"amount\":186.88},{\"description\":\"Truck tyre 315/80R22.5 drive (batch 2)\",\"amount\":18066.37},{\"description\":\"Engine oil 15W-40, 20 L drum (batch 2)\",\"amount\":4503.60},{\"description\":\"Hex bolts M12 x 50 galvanised (box 50) (batch 2)\",\"amount\":962.52},{\"description\":\"Pallet strapping kit (batch 2)\",\"amount\":710.92}],\"flagged\":false,\"references\":[\"ORD-2715\"],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 1.856
+  },
+  {
+    "case_id": "tax-inclusive-total-za",
+    "input_text_sha256": "3b07d4fc88fb24f0c60faf74fe7b6fab0f6cdb2d16cd62ee7d7e012482cc67ab",
+    "input_chars": 1981,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 623,
+      "completion_tokens": 170,
+      "total_tokens": 793,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 495
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Highveld Hardware (Pty) Ltd\",\"invoice_number\":\"IN0078338\",\"invoice_date\":\"2026-08-26\",\"due_date\":\"2026-09-25\",\"currency\":\"ZAR\",\"subtotal\":null,\"tax\":2353.30,\"total_amount\":18041.94,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Brake pads, trailer axle set\",\"amount\":6466.45},{\"description\":\"Safety boots, steel toe, size 9\",\"amount\":8393.80},{\"description\":\"Nitrile work gloves, size L (pack 12)\",\"amount\":351.45},{\"description\":\"Engine oil 15W-40, 20 L drum\",\"amount\":2830.24}],\"flagged\":false,\"references\":[],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 0.927
+  },
+  {
+    "case_id": "hard-lines-vs-subtotal",
+    "input_text_sha256": "8a0ddaa569c4f25c8d7386f23596e547cf7f00711bea3ed21dad022031297287",
+    "input_chars": 1311,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 588,
+      "completion_tokens": 179,
+      "total_tokens": 767,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 460
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Blouberg Tyre & Parts (Pty) Ltd\",\"invoice_number\":\"IN0009065\",\"invoice_date\":\"2026-03-14\",\"due_date\":\"2026-04-13\",\"currency\":\"ZAR\",\"subtotal\":10661.48,\"tax\":1494.60,\"total_amount\":12156.08,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Hex bolts M12 x 50 galvanised (box 50)\",\"amount\":304.24},{\"description\":\"Safety boots, steel toe, size 9\",\"amount\":1695.66},{\"description\":\"Ratchet straps 50mm x 9m (4)\",\"amount\":3961.98},{\"description\":\"LED work lamp 24V\",\"amount\":4002.12}],\"flagged\":false,\"references\":[],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 0.956
+  },
+  {
+    "case_id": "hard-missing-invoice-number-1",
+    "input_text_sha256": "62ddc2d7a3194ef752482ae11a6db5a19bc200e08d9044a95cb4fcdef96cc170",
+    "input_chars": 2169,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 609,
+      "completion_tokens": 165,
+      "total_tokens": 774,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 481
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Okavango Engineering Supplies (Pty) Ltd\",\"invoice_number\":null,\"invoice_date\":\"2026-04-06\",\"due_date\":null,\"currency\":\"NAD\",\"subtotal\":11726.98,\"tax\":1759.05,\"total_amount\":13486.03,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Pallet strapping kit\",\"amount\":2347.32},{\"description\":\"Hydraulic hose 1/2in, per metre\",\"amount\":4837.20},{\"description\":\"LED work lamp 24V\",\"amount\":261.19},{\"description\":\"Toner cartridge, black, high yield\",\"amount\":4281.27}],\"flagged\":true,\"references\":[\"DN24541\",\"4500961010\"],\"route\":\"manual_review\"}",
+    "status": "observed",
+    "seconds": 1.041
+  },
+  {
+    "case_id": "hard-missing-invoice-number-2",
+    "input_text_sha256": "44f4dcf7ecfeb8989a31e95c6ad861c1567c66df8c8e0c98a79fb022a524cced",
+    "input_chars": 1576,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 605,
+      "completion_tokens": 191,
+      "total_tokens": 796,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 477
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Kransberg Hardware (Pty) Ltd\",\"invoice_number\":null,\"invoice_date\":\"2025-10-17\",\"due_date\":\"2025-10-31\",\"currency\":\"ZAR\",\"subtotal\":51102.25,\"tax\":7665.34,\"total_amount\":58767.59,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Safety boots, steel toe, size 9\",\"amount\":2967.80},{\"description\":\"Truck tyre 315/80R22.5 drive\",\"amount\":43093.76},{\"description\":\"Nitrile work gloves, size L (pack 12)\",\"amount\":2172.96},{\"description\":\"Hydraulic hose 1/2in, per metre\",\"amount\":2867.73}],\"flagged\":true,\"references\":[\"PO Number: 4500129226\",\"Delivery Note: DN66616\"],\"route\":\"manual_review\"}",
+    "status": "observed",
+    "seconds": 0.922
+  },
+  {
+    "case_id": "hard-multiple-invoices-2",
+    "input_text_sha256": "c2458b882103710e42107e5543d51e1cc318316285bdeafd81fbe3934867acca",
+    "input_chars": 3526,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 912,
+      "completion_tokens": 75,
+      "total_tokens": 987,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 784
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\": null, \"invoice_number\": null, \"invoice_date\": null, \"due_date\": null, \"currency\": null, \"subtotal\": null, \"tax\": null, \"total_amount\": null, \"document_type\": \"other\", \"line_items\": [], \"flagged\": true, \"references\": [], \"route\": \"manual_review\"}",
+    "status": "observed",
+    "seconds": 0.749
+  },
+  {
+    "case_id": "hard-multiple-invoices-3",
+    "input_text_sha256": "db79d4f7a0101d4e8fa25cb7078027f2a22209b44ebcd38677b9a7f326c1f9cc",
+    "input_chars": 6180,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 1251,
+      "completion_tokens": 75,
+      "total_tokens": 1326,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 1123
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\": null, \"invoice_number\": null, \"invoice_date\": null, \"due_date\": null, \"currency\": null, \"subtotal\": null, \"tax\": null, \"total_amount\": null, \"document_type\": \"other\", \"line_items\": [], \"flagged\": true, \"references\": [], \"route\": \"manual_review\"}",
+    "status": "observed",
+    "seconds": 1.02
+  },
+  {
+    "case_id": "hard-po-beside-invoice-number-1",
+    "input_text_sha256": "6f0e39a9f8ddef1d72e55ca396f8023e2e7c5e9fef08ae7a415cc710e1d7c762",
+    "input_chars": 1640,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 612,
+      "completion_tokens": 197,
+      "total_tokens": 809,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 484
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Suidkus Industrial Supply (Pty) Ltd\",\"invoice_number\":\"TWSINV564620\",\"invoice_date\":\"2026-06-06\",\"due_date\":\"2026-06-20\",\"currency\":\"ZAR\",\"subtotal\":34700.13,\"tax\":5205.02,\"total_amount\":39905.15,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Safety boots, steel toe, size 9\",\"amount\":6762.70},{\"description\":\"Toner cartridge, black, high yield\",\"amount\":5588.96},{\"description\":\"Stretch wrap film 500mm x 300m\",\"amount\":3790.92},{\"description\":\"Truck tyre 315/80R22.5 drive\",\"amount\":18557.55}],\"flagged\":false,\"references\":[\"TWSINV564620\",\"TWSSO871660\",\"TWSDEL390848\"],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 0.93
+  },
+  {
+    "case_id": "hard-po-beside-invoice-number-2",
+    "input_text_sha256": "7e06d34e507fc217c78269bc1961ee102f81dd481c505afcbfc5cb98db94ac53",
+    "input_chars": 1440,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 591,
+      "completion_tokens": 182,
+      "total_tokens": 773,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 463
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Vaalrand Tyre & Parts (Pty) Ltd\",\"invoice_number\":\"TWSINV439966\",\"invoice_date\":\"2025-09-26\",\"due_date\":null,\"currency\":\"ZAR\",\"subtotal\":11656.87,\"tax\":1748.53,\"total_amount\":13405.40,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Air filter element, heavy duty\",\"amount\":3300.52},{\"description\":\"Truck tyre 315/80R22.5 drive\",\"amount\":4919.87},{\"description\":\"Nitrile work gloves, size L (pack 12)\",\"amount\":652.33},{\"description\":\"LED work lamp 24V\",\"amount\":2784.15}],\"flagged\":false,\"references\":[\"TWSSO370463\",\"TWSDEL493754\"],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 0.877
+  },
+  {
+    "case_id": "hard-po-beside-invoice-number-3",
+    "input_text_sha256": "870b5e33dea6420faa26c35df1f666493d5e990b1ebb4298a9b984bb0d1f621c",
+    "input_chars": 2384,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 648,
+      "completion_tokens": 182,
+      "total_tokens": 830,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 520
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Blouberg Engineering Supplies (Pty) Ltd\",\"invoice_number\":\"ABCINV832356\",\"invoice_date\":\"2026-05-14\",\"due_date\":\"2026-06-13\",\"currency\":\"ZAR\",\"subtotal\":15093.58,\"tax\":2264.04,\"total_amount\":17357.62,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Hex bolts M12 x 50 galvanised (box 50)\",\"amount\":180.24},{\"description\":\"Safety boots, steel toe, size 9\",\"amount\":7703.12},{\"description\":\"Brake pads, trailer axle set\",\"amount\":6519.80},{\"description\":\"LED work lamp 24V\",\"amount\":690.42}],\"flagged\":false,\"references\":[\"ABCSO228950\",\"ABCDEL970840\"],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 0.966
+  },
+  {
+    "case_id": "hard-statement-na",
+    "input_text_sha256": "645c699cb17c0f4236ab7b5ffd4a39b022abe4cf78963b46b933f034c70a3c5f",
+    "input_chars": 1931,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 641,
+      "completion_tokens": 101,
+      "total_tokens": 742,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 513
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Brandkop Packaging (Pty) Ltd\",\"invoice_number\":null,\"invoice_date\":null,\"due_date\":null,\"currency\":\"NAD\",\"subtotal\":null,\"tax\":null,\"total_amount\":null,\"document_type\":\"other\",\"line_items\":[],\"flagged\":false,\"references\":[\"ACC5940\",\"IN0055059\",\"TF-94675\",\"IN0069278\",\"PMT9919\",\"2026/1518\"],\"route\":\"non_invoice\"}",
+    "status": "observed",
+    "seconds": 1.058
+  },
+  {
+    "case_id": "hard-statement-za",
+    "input_text_sha256": "395d8a68a92fbe6df44652862c77449d11cca179de045facc1570d88eebd25f6",
+    "input_chars": 2099,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 649,
+      "completion_tokens": 104,
+      "total_tokens": 753,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 521
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Vaalrand Tyre & Parts CC\",\"invoice_number\":null,\"invoice_date\":null,\"due_date\":\"2025-05-23\",\"currency\":\"ZAR\",\"subtotal\":null,\"tax\":null,\"total_amount\":24861.13,\"document_type\":\"other\",\"line_items\":[],\"flagged\":false,\"references\":[\"ACC1534\",\"068119\",\"IN0083522\",\"TI096007\",\"PMT8499\",\"TI069455\"],\"route\":\"non_invoice\"}",
+    "status": "observed",
+    "seconds": 1.04
+  },
+  {
+    "case_id": "hard-total-inflated",
+    "input_text_sha256": "3b9f866c56c5ff35bc433a109aa0f97ff8a567acba19567d4ac05930ccd7bab5",
+    "input_chars": 1886,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 588,
+      "completion_tokens": 169,
+      "total_tokens": 757,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 460
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Blouberg Industrial Supply CC\",\"invoice_number\":\"RA-81392\",\"invoice_date\":\"2025-01-16\",\"due_date\":\"2025-01-30\",\"currency\":\"ZAR\",\"subtotal\":15659.82,\"tax\":2348.97,\"total_amount\":21430.46,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"LED work lamp 24V\",\"amount\":2187.45},{\"description\":\"Ratchet straps 50mm x 9m (4)\",\"amount\":2438.59},{\"description\":\"Air filter element, heavy duty\",\"amount\":3867.10},{\"description\":\"Engine oil 15W-40, 20 L drum\",\"amount\":7166.68}],\"flagged\":false,\"references\":[],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 1.048
+  },
+  {
+    "case_id": "hard-total-small-residual",
+    "input_text_sha256": "df8eb81d6c3e3dbbc3159888da2ff14c7e260f2b7d2820e57820a8cc9e94fb00",
+    "input_chars": 2294,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 638,
+      "completion_tokens": 180,
+      "total_tokens": 818,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 510
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Erongo Engineering Supplies (Pty) Ltd\",\"invoice_number\":\"2026/9165\",\"invoice_date\":\"2025-09-08\",\"due_date\":\"2025-10-08\",\"currency\":\"NAD\",\"subtotal\":8732.29,\"tax\":1309.84,\"total_amount\":10443.82,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Stretch wrap film 500mm x 300m\",\"amount\":828.35},{\"description\":\"Pallet strapping kit\",\"amount\":1168.71},{\"description\":\"Brake pads, trailer axle set\",\"amount\":1358.99},{\"description\":\"Engine oil 15W-40, 20 L drum\",\"amount\":5376.24}],\"flagged\":false,\"references\":[\"PO Number: 4500300992\"],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 0.9
+  },
+  {
+    "case_id": "hard-wrong-vat-amount",
+    "input_text_sha256": "91dc9872ba84792a8886f95ef4bddb1a6e2db1b2ad5505c9d6cb3ecfc4e4b355",
+    "input_chars": 1580,
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 607,
+      "completion_tokens": 183,
+      "total_tokens": 790,
+      "prompt_tokens_details": {
+        "cached_tokens": 128
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 479
+    },
+    "provider_model": "deepseek-flash",
+    "raw_response": "{\"vendor_name\":\"Klipspruit Hardware (Pty) Ltd\",\"invoice_number\":\"2026/8616\",\"invoice_date\":\"2026-01-24\",\"due_date\":\"2026-02-23\",\"currency\":\"ZAR\",\"subtotal\":5966.37,\"tax\":596.64,\"total_amount\":6563.01,\"document_type\":\"invoice\",\"line_items\":[{\"description\":\"Nitrile work gloves, size L (pack 12)\",\"amount\":769.36},{\"description\":\"Hydraulic hose 1/2in, per metre\",\"amount\":1295.80},{\"description\":\"LED work lamp 24V\",\"amount\":1681.30},{\"description\":\"Hex bolts M12 x 50 galvanised (box 50)\",\"amount\":2219.91}],\"flagged\":false,\"references\":[\"ORD-8622\"],\"route\":\"ready_for_matching\"}",
+    "status": "observed",
+    "seconds": 0.954
+  }
+]

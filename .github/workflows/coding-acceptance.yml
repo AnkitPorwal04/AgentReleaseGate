@@ -1,0 +1,30 @@
+name: Pinned coding acceptance slice (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  requests-pinned:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292696ff
+      - run: uv sync --locked --python 3.12
+      - name: Fetch frozen source outside execution sandbox
+        run: |
+          mkdir -p reports
+          curl --fail --location --max-time 60 https://codeload.github.com/psf/requests/tar.gz/36453b95b13079296776d11b09cab2567ea3e703 --output reports/source.tar.gz
+      - name: Prove official success is not sufficient and local control passes
+        run: |
+          rc=0
+          uv run --locked python integrations/coding_agent/run.py --archive reports/source.tar.gz --profile upstream-gold --out reports/coding-gold.json || rc=$?
+          test "$rc" -eq 1
+          uv run --locked python integrations/coding_agent/run.py --archive reports/source.tar.gz --profile local-control --out reports/coding-control.json
+          uv run --locked python -c 'import json; g=json.load(open("reports/coding-gold.json")); c=json.load(open("reports/coding-control.json")); assert g["official_selected_checks_passed"] is True and g["supplemental_semantics_passed"] is False and c["official_selected_checks_passed"] is True and c["supplemental_semantics_passed"] is True'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: coding-acceptance-evidence
+          path: reports/coding-*.json
+          retention-days: 7

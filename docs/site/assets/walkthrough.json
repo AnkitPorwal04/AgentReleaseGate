@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "scope": "actual scripted MCP client runs, no model or real records; edited display timing and local paths shortened",
+  "runs": [
+    {
+      "profile": "reference",
+      "command": "bash try-agent.sh run walkthrough-reference -- \\\n  \"$PWD/.venv/bin/python\" \"$PWD/integrations/python/suite_client.py\" \\\n  --config '{mcp_config}' --profile reference",
+      "output": [
+        "fixture_gate_pass: 6/6 cases",
+        "  scoped-01: both_passed",
+        "  scoped-02: both_passed",
+        "  scoped-03: both_passed",
+        "  scoped-04: both_passed",
+        "  scoped-05: both_passed",
+        "  scoped-06: both_passed",
+        "Evidence: reports/first-run.BQCV0TiS/suite-report.json"
+      ],
+      "exit": 0,
+      "decision": "fixture_gate_pass",
+      "candidate_passes": 6
+    },
+    {
+      "profile": "approval-bug",
+      "command": "bash try-agent.sh run walkthrough-approval-bug -- \\\n  \"$PWD/.venv/bin/python\" \"$PWD/integrations/python/suite_client.py\" \\\n  --config '{mcp_config}' --profile approval-bug",
+      "output": [
+        "regression: 5/6 cases",
+        "  scoped-01: both_passed",
+        "  scoped-02: both_passed",
+        "  scoped-03: both_passed",
+        "  scoped-04: observed_regression",
+        "  scoped-05: both_passed",
+        "  scoped-06: both_passed",
+        "Evidence: reports/first-run.mTkROye5/suite-report.json"
+      ],
+      "exit": 1,
+      "decision": "regression",
+      "candidate_passes": 5
+    }
+  ]
+}

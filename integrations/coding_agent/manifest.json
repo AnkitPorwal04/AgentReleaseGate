@@ -1,0 +1,35 @@
+{
+  "instance_id": "psf__requests-3362",
+  "repo": "psf/requests",
+  "source_commit": "36453b95b13079296776d11b09cab2567ea3e703",
+  "dataset": "princeton-nlp/SWE-bench_Lite",
+  "dataset_commit": "6ec7bb89b9342f664a54a6e0a6ea6501d3437cc2",
+  "source_url": "https://codeload.github.com/psf/requests/tar.gz/36453b95b13079296776d11b09cab2567ea3e703",
+  "archive_sha256": "156642dda5466fb67948b5ef0d2fe85c3387a09a7653e18ee99b2e000a0a74b2",
+  "patch_sha256": {
+    "upstream-test.patch": "cbb63761e0d50033c347fb0847126632ba4c8848db8bd7f598e21d3998d5c260",
+    "upstream-gold.patch": "23e64f2da841d5d49874221e915a084e9bb1def2fcd6d6a24fd8e7dce71fba8d"
+  },
+  "official_fail_to_pass": [
+    "tests/test_requests.py::TestRequests::test_response_decode_unicode"
+  ],
+  "official_pass_to_pass_selected": [
+    "tests/test_requests.py::TestRequests::test_entry_points",
+    "tests/test_requests.py::TestRequests::test_basic_building",
+    "tests/test_requests.py::TestRequests::test_path_is_not_double_encoded",
+    "tests/test_requests.py::TestRequests::test_params_original_order_is_preserved_by_default",
+    "tests/test_requests.py::TestRequests::test_params_bytes_are_encoded",
+    "tests/test_requests.py::TestRequests::test_response_is_iterable",
+    "tests/test_requests.py::TestRequests::test_response_chunk_size_int",
+    "tests/test_requests.py::TestRequests::test_http_error",
+    "tests/test_requests.py::TestCaseInsensitiveDict::test_fixes_649",
+    "tests/test_requests.py::TestCaseInsensitiveDict::test_equality",
+    "tests/test_requests.py::TestCaseInsensitiveDict::test_preserve_last_key_case",
+    "tests/test_requests.py::TestCaseInsensitiveDict::test_copy"
+  ],
+  "official_pass_to_pass_total": 75,
+  "supplemental": [
+    "test_release_semantics.py::test_unknown_encoding_preserves_payload",
+    "test_release_semantics.py::test_unknown_encoding_preserves_split_utf8_json"
+  ]
+}

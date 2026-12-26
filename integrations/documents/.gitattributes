@@ -1,0 +1,7 @@
+# Preserve exact upstream fixture bytes across platforms.
+fixtures/documents/*.pdf binary
+fixtures/answers/*.json -text
+fixtures/manifest.json -text
+vendor/score.py -text
+vendor/LICENSE -text
+fixtures/DATA_LICENSE -text -whitespace

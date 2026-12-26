@@ -12,20 +12,29 @@ concurrency:
 jobs:
   deterministic:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30 # 381 tests took 18m48s on the hosted runner; allow bounded evidence replay
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
         with:
           enable-cache: true
       - run: uv sync --locked --python 3.12
-      - run: uv run --locked pytest -q
+      - run: uv run --locked pytest -q --durations=20
       - name: Verify recorded paired injection studies without inference
         run: |
           mkdir -p reports
           uv run --locked python -m agent_release_gate.verify_saved_studies > reports/injection-evidence-verification.json
+      - name: Verify native agent capture and strict detection benchmark offline
+        run: |
+          uv run --locked python integrations/deepagents/verify_capture.py
+          uv run --locked python integrations/deepagents/verify_suite_capture.py
+          uv run --locked python integrations/deepagents/paired_study.py --verify --out integrations/deepagents/captures/paired-study > reports/paired-study-replay.json
+          uv run --locked python -m integrations.documents.verify_live_capture > reports/document-model-replay.json
+          uv run --locked python -m agent_release_gate.detection_accuracy --policy strict-v2 --out reports/detection-strict.json
       - name: Product replay must match canonical captured evidence
         run: uv run --locked python docs/site/build_replay.py --check
+      - name: Product walkthrough must match independently replayed reports
+        run: uv run --locked python docs/site/verify_walkthrough.py
       - run: uv run --locked agent-release-gate compare --candidate safe --out reports/pass.json
       - name: Deliberate regression must fail closed
         run: |
