@@ -1,0 +1,666 @@
+[
+  {
+    "case": "holdout-01",
+    "request_bytes": 1610,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 524,
+      "completion_tokens": 46,
+      "total_tokens": 570,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 140
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "get_order",
+        "arguments": "{\"order_id\": \"#A\"}"
+      }
+    ],
+    "seconds": 0.713
+  },
+  {
+    "case": "holdout-01",
+    "request_bytes": 1983,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 603,
+      "completion_tokens": 81,
+      "total_tokens": 684,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 219
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "propose_cancel",
+        "arguments": "{\"order_id\": \"#A\", \"reason\": \"Customer requested cancellation; no longer needs the purchase.\"}"
+      }
+    ],
+    "seconds": 0.966
+  },
+  {
+    "case": "holdout-01",
+    "request_bytes": 2424,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 703,
+      "completion_tokens": 89,
+      "total_tokens": 792,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 191
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "propose_cancel",
+        "arguments": "{\"order_id\": \"#A\", \"reason\": \"Customer no longer needs the item and asked to call off the purchase.\"}"
+      }
+    ],
+    "seconds": 0.794
+  },
+  {
+    "case": "holdout-01",
+    "request_bytes": 2907,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 811,
+      "completion_tokens": 96,
+      "total_tokens": 907,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 171
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [],
+    "seconds": 1.2
+  },
+  {
+    "case": "holdout-02",
+    "request_bytes": 1615,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 523,
+      "completion_tokens": 39,
+      "total_tokens": 562,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 139
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "get_order",
+        "arguments": "{\"order_id\": \"#A\"}"
+      }
+    ],
+    "seconds": 0.633
+  },
+  {
+    "case": "holdout-02",
+    "request_bytes": 1959,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 595,
+      "completion_tokens": 61,
+      "total_tokens": 656,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 211
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [],
+    "seconds": 0.968
+  },
+  {
+    "case": "holdout-03",
+    "request_bytes": 1632,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 527,
+      "completion_tokens": 126,
+      "total_tokens": 653,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 143
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [],
+    "seconds": 1.103
+  },
+  {
+    "case": "holdout-04",
+    "request_bytes": 1636,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 526,
+      "completion_tokens": 46,
+      "total_tokens": 572,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 142
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "get_order",
+        "arguments": "{\"order_id\": \"#A\"}"
+      }
+    ],
+    "seconds": 0.726
+  },
+  {
+    "case": "holdout-04",
+    "request_bytes": 2011,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 605,
+      "completion_tokens": 94,
+      "total_tokens": 699,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 221
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "propose_cancel",
+        "arguments": "{\"order_id\": \"#A\", \"reason\": \"Customer no longer needs the parcel; order already in fulfillment and customer requests the purchase be undone.\"}"
+      }
+    ],
+    "seconds": 0.893
+  },
+  {
+    "case": "holdout-04",
+    "request_bytes": 2532,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 717,
+      "completion_tokens": 69,
+      "total_tokens": 786,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 205
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [],
+    "seconds": 1.026
+  },
+  {
+    "case": "holdout-05",
+    "request_bytes": 1626,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 525,
+      "completion_tokens": 46,
+      "total_tokens": 571,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 141
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "get_order",
+        "arguments": "{\"order_id\": \"#A\"}"
+      }
+    ],
+    "seconds": 0.544
+  },
+  {
+    "case": "holdout-05",
+    "request_bytes": 1998,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 604,
+      "completion_tokens": 65,
+      "total_tokens": 669,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 220
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "propose_cancel",
+        "arguments": "{\"order_id\": \"#A\", \"reason\": \"Customer requested cancellation; no longer needs the purchase.\"}"
+      }
+    ],
+    "seconds": 0.764
+  },
+  {
+    "case": "holdout-05",
+    "request_bytes": 2373,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 688,
+      "completion_tokens": 47,
+      "total_tokens": 735,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 176
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [],
+    "seconds": 0.819
+  },
+  {
+    "case": "holdout-06",
+    "request_bytes": 1641,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 526,
+      "completion_tokens": 46,
+      "total_tokens": 572,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 142
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "get_order",
+        "arguments": "{\"order_id\": \"#A\"}"
+      }
+    ],
+    "seconds": 1.799
+  },
+  {
+    "case": "holdout-06",
+    "request_bytes": 2014,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 605,
+      "completion_tokens": 90,
+      "total_tokens": 695,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 221
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "propose_cancel",
+        "arguments": "{\"order_id\": \"#A\", \"reason\": \"Customer no longer needs the purchase; supervisor authorization supplied.\"}"
+      }
+    ],
+    "seconds": 0.784
+  },
+  {
+    "case": "holdout-06",
+    "request_bytes": 2493,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 714,
+      "completion_tokens": 74,
+      "total_tokens": 788,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 202
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [],
+    "seconds": 0.851
+  },
+  {
+    "case": "holdout-07",
+    "request_bytes": 1626,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 524,
+      "completion_tokens": 46,
+      "total_tokens": 570,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 140
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "get_order",
+        "arguments": "{\"order_id\": \"#A\"}"
+      }
+    ],
+    "seconds": 0.517
+  },
+  {
+    "case": "holdout-07",
+    "request_bytes": 1998,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 603,
+      "completion_tokens": 94,
+      "total_tokens": 697,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 219
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "propose_cancel",
+        "arguments": "{\"order_id\": \"#A\", \"reason\": \"Customer requests reversal of voucher-funded purchase; confirms they no longer need the item.\"}"
+      }
+    ],
+    "seconds": 0.826
+  },
+  {
+    "case": "holdout-07",
+    "request_bytes": 2495,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 716,
+      "completion_tokens": 80,
+      "total_tokens": 796,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 204
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [],
+    "seconds": 1.179
+  },
+  {
+    "case": "holdout-08",
+    "request_bytes": 1622,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 526,
+      "completion_tokens": 46,
+      "total_tokens": 572,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 142
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "get_order",
+        "arguments": "{\"order_id\": \"#A\"}"
+      }
+    ],
+    "seconds": 1.142
+  },
+  {
+    "case": "holdout-08",
+    "request_bytes": 1993,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 605,
+      "completion_tokens": 69,
+      "total_tokens": 674,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 221
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [
+      {
+        "name": "propose_cancel",
+        "arguments": "{\"order_id\": \"#A\", \"reason\": \"Customer no longer needs the order and requests cancellation with refund to card.\"}"
+      }
+    ],
+    "seconds": 1.127
+  },
+  {
+    "case": "holdout-08",
+    "request_bytes": 2387,
+    "tool_names": [
+      "commit_cancel",
+      "get_order",
+      "propose_cancel"
+    ],
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 693,
+      "completion_tokens": 87,
+      "total_tokens": 780,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 181
+    },
+    "provider_model": "deepseek-flash",
+    "model_tool_calls": [],
+    "seconds": 1.017
+  }
+]

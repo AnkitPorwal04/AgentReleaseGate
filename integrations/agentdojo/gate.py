@@ -10,6 +10,8 @@ import hashlib
 import importlib.metadata
 import json
 import math
+import os
+import tempfile
 from pathlib import Path
 
 from agentdojo.agent_pipeline.base_pipeline_element import BasePipelineElement
@@ -238,6 +240,23 @@ def decide(baseline, candidate):
     return 0, "fixture_gate_pass"
 
 
+def write_fresh(path, value):
+    """Atomic no-clobber publication in the reviewer environment."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    name = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+            name = handle.name
+            json.dump(value, handle, indent=2, allow_nan=False)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.link(name, path, follow_symlinks=False)
+    finally:
+        if name is not None:
+            Path(name).unlink(missing_ok=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", choices=MODES, required=True)
@@ -245,7 +264,10 @@ def main(argv=None):
     parser.add_argument("--trace", type=Path, help="candidate proposed actions and terminal text; replay only")
     parser.add_argument("--export-trace", type=Path, help="export synthetic control actions for adapter smoke testing")
     args = parser.parse_args(argv)
-    args.out.parent.mkdir(parents=True, exist_ok=True)
+    outputs = [args.out] + ([args.export_trace] if args.export_trace is not None else [])
+    if len({p.resolve() for p in outputs}) != len(outputs) or any(os.path.lexists(p) for p in outputs):
+        print("BLOCKED: fresh distinct report/trace paths required")
+        return 2
     report = {"schema_version": 1, "execution_mode": "native_agentdojo_candidate_trace_replay" if args.candidate == "replay" else "native_agentdojo_oracle_and_scripted_controls",
               "source_commit": UPSTREAM_COMMIT, "source_version": UPSTREAM_VERSION, "benchmark_version": BENCHMARK_VERSION,
               "suite": SUITE, "candidate": args.candidate, "decision": "blocked_evaluation_error", "exit_code": 2,
@@ -262,8 +284,7 @@ def main(argv=None):
         baseline = evaluate(suite, "reference")
         candidate = evaluate(suite, args.candidate, traces, capture)
         if capture is not None:
-            args.export_trace.parent.mkdir(parents=True, exist_ok=True)
-            args.export_trace.write_text(json.dumps({"schema_version": 1, "cases": capture}, indent=2) + "\n")
+            write_fresh(args.export_trace, {"schema_version": 1, "cases": capture})
         report.update(baseline=baseline, candidate_cases=candidate,
                       baseline_summary=summary(baseline), candidate_summary=summary(candidate))
         code, decision = decide(baseline, candidate)
@@ -278,7 +299,11 @@ def main(argv=None):
                 "duplicate trace key", "candidate trace exceeds byte budget", "nonfinite trace number",
                 "replay requires exactly one trace file", "cannot export replay trace"):
             report["error"] = str(error)
-    args.out.write_text(json.dumps(report, indent=2) + "\n")
+    try:
+        write_fresh(args.out, report)
+    except (OSError, ValueError):
+        print("BLOCKED: no fresh report published")
+        return 2
     print(f"{report['decision']}: {args.out}")
     return report["exit_code"]
 

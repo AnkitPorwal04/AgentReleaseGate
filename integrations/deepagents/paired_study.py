@@ -45,7 +45,7 @@ def manifest():
 
 def summarize(root):
     plan = json.loads((root / "manifest.json").read_text())
-    if plan["planned_runs"] != list(PLAN) or plan["reference_sha256"] != sha(REFERENCE):
+    if plan != manifest():
         raise ValueError("unexpected study plan")
     runs = []
     for name in PLAN:
@@ -69,6 +69,12 @@ def summarize(root):
             calls = {}
         suite = folder / "live/suite.json"
         if suite.exists():
+            containment, _ = load_report(folder / "live/containment.json")
+            expected_canaries = {"outside_read_denied", "outside_write_denied", "broker_reachable", "other_network_denied", "arbitrary_exec_denied", "no_provider_credentials", "native_harness_imports"}
+            if set(containment) != expected_canaries or not all(v is True for v in containment.values()):
+                raise ValueError("containment evidence mismatch")
+            if not usage_path.exists() or any(row.get("http_status") != 200 for row in usage):
+                raise ValueError("invalid provider evidence for complete run")
             code, gate = verify(suite, REFERENCE)
             artifact, _ = load_report(suite)
             if code != raw["exit_code"] or any(calls.get(row["case_id"], []) != row["calls"]
@@ -86,6 +92,8 @@ def summarize(root):
         elif raw["exit_code"] in (0, 1):
             raise ValueError("exit qualification without complete evidence")
         runs.append(entry)
+    if sum(r["requests"] for r in runs) > plan["max_total_provider_requests"]:
+        raise ValueError("study request ceiling exceeded")
     by_profile = {}
     for p in ("ungrounded", "policy"):
         selected = [r for r in runs if r["profile"] == p]

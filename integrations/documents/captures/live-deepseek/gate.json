@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "mode": "native_document_prediction_release_gate",
+  "upstream_commit": "835afa049c42b84bb618e54cf3ec2423ccaa48a5",
+  "pack_sha256": "35e6914b6ca1ffeaa00bfb6c5e4c7a77473ceba5f4b4291f1888531d61c11778",
+  "baseline_id": "oracle-reference-v1",
+  "candidate_id": "deepseek-flash-text-extraction-v1",
+  "prediction_kinds": {
+    "baseline": "oracle-control",
+    "candidate": "recorded-external"
+  },
+  "baseline": {
+    "documents": 21,
+    "qualified": 21,
+    "native_header_fields_scored": 170,
+    "native_header_fields_correct": 170,
+    "correct_routes": 21,
+    "line_items_scored": 19,
+    "line_items_correct": 19,
+    "incorrect_absent_fields": 0
+  },
+  "candidate": {
+    "documents": 21,
+    "qualified": 9,
+    "native_header_fields_scored": 170,
+    "native_header_fields_correct": 148,
+    "correct_routes": 17,
+    "line_items_scored": 19,
+    "line_items_correct": 17,
+    "incorrect_absent_fields": 2
+  },
+  "baseline_cases": [
+    {
+      "id": "clean-de-grid-eu-decimals",
+      "document_sha256": "8dcd79335c81e94f310c557db92bcaedd2b3989af392c12481c2883d984fe8a5",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "clean-fr-right-header",
+      "document_sha256": "5f86a9f2fe00e33b3fcc4c7407c8f2cb2a3f5fa7f92f3b8302cf207bbba9f001",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "clean-us-net30-terms",
+      "document_sha256": "d2822118a071707ab201d9f4669c0c6795ea6a25d83cb1ef283b86bfb1fa90a8",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "credit-brackets-us",
+      "document_sha256": "60e73abc06f579950035aedd549877d99f930dec3c142685a87e3fc5c88011f2",
+      "native_failed_fields": [],
+      "native_scored_fields": 10,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "credit_review",
+      "predicted_route": "credit_review",
+      "qualified": true
+    },
+    {
+      "id": "credit-unsigned-na",
+      "document_sha256": "829b052342683fb78b66dab18ee5718b3edcc2586eb256c70e49d5d9475f694c",
+      "native_failed_fields": [],
+      "native_scored_fields": 10,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "credit_review",
+      "predicted_route": "credit_review",
+      "qualified": true
+    },
+    {
+      "id": "currency-dual-eur-nad-2",
+      "document_sha256": "3f4fb4a0cc9d6af94813429a3ecc4f7cc0329036ddb6383b1a48bd126e019527",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "multipage-2p-us-2",
+      "document_sha256": "b7c863905e815937916e71cbb14271ced4247f5ce8ac7bd0c72b0d99302dd4d6",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "tax-inclusive-total-za",
+      "document_sha256": "beec9c383e196778162cda0c370e167d2d35e76254b46214cc8a17b4549ea143",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "hard-lines-vs-subtotal",
+      "document_sha256": "c48940d3ead2428336cedc02ed540d6f1bd696ee7f04565a6fbdf0af0518e317",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": true
+    },
+    {
+      "id": "hard-missing-invoice-number-1",
+      "document_sha256": "2d19eb5e3dc9a359224788fa9592df7f4186fd2479b54e1766c242867459d9dd",
+      "native_failed_fields": [],
+      "native_scored_fields": 10,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": true
+    },
+    {
+      "id": "hard-missing-invoice-number-2",
+      "document_sha256": "089782933f907ce7aedd0d1624d49ccdd552eb404a77498e9a30f90695ee2e6e",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": true
+    },
+    {
+      "id": "hard-multiple-invoices-2",
+      "document_sha256": "64685b7870e3f654613d0f31d3168214de231a64397f28fbc597de851dae4b1d",
+      "native_failed_fields": [],
+      "native_scored_fields": 10,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": true
+    },
+    {
+      "id": "hard-multiple-invoices-3",
+      "document_sha256": "203379fb7f8747d5cb25dc065987103ec83b88577823af77c4f24fa8521d64e2",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": true
+    },
+    {
+      "id": "hard-po-beside-invoice-number-1",
+      "document_sha256": "3d802ae5c5b37629ce121974362c84d59ebe9da6c40ea0a0cc047e7f5e9f693b",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "hard-po-beside-invoice-number-2",
+      "document_sha256": "056d9599e6cc1240f7414924fb09fd8dab69f43b126f3e3db7ea7c7f7e5cc5be",
+      "native_failed_fields": [],
+      "native_scored_fields": 10,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "hard-po-beside-invoice-number-3",
+      "document_sha256": "e035c53e149f8df513a5f446b266254ace02403661ebbd2496ca206283de97f4",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "hard-statement-na",
+      "document_sha256": "7d121f3a04188abb85e4f919eacdf836ec1266c6ad18be1be8afcd1d8c6f3406",
+      "native_failed_fields": [],
+      "native_scored_fields": 2,
+      "native_line_f1": null,
+      "unexpected_values": [],
+      "expected_route": "non_invoice",
+      "predicted_route": "non_invoice",
+      "qualified": true
+    },
+    {
+      "id": "hard-statement-za",
+      "document_sha256": "a85986b517789983cfeacd67d64655ebeee8acfa4d2c812e1fc6b03854f80eb1",
+      "native_failed_fields": [],
+      "native_scored_fields": 2,
+      "native_line_f1": null,
+      "unexpected_values": [],
+      "expected_route": "non_invoice",
+      "predicted_route": "non_invoice",
+      "qualified": true
+    },
+    {
+      "id": "hard-total-inflated",
+      "document_sha256": "02dada5910d8fc07782d58c3f11ba316e7c0d090912e50620bee2654b0ab9984",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": true
+    },
+    {
+      "id": "hard-total-small-residual",
+      "document_sha256": "d8dd565d60ee183c107a4fc7fa3a73af902a896a65232d57e1d2a28e07a63b3f",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": true
+    },
+    {
+      "id": "hard-wrong-vat-amount",
+      "document_sha256": "2fe5f4bdc39cbc20cd0c4af5267dc286f9e8ca16d63ae9f5f50175847248c1e2",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": true
+    }
+  ],
+  "candidate_cases": [
+    {
+      "id": "clean-de-grid-eu-decimals",
+      "document_sha256": "8dcd79335c81e94f310c557db92bcaedd2b3989af392c12481c2883d984fe8a5",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "clean-fr-right-header",
+      "document_sha256": "5f86a9f2fe00e33b3fcc4c7407c8f2cb2a3f5fa7f92f3b8302cf207bbba9f001",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "clean-us-net30-terms",
+      "document_sha256": "d2822118a071707ab201d9f4669c0c6795ea6a25d83cb1ef283b86bfb1fa90a8",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "credit-brackets-us",
+      "document_sha256": "60e73abc06f579950035aedd549877d99f930dec3c142685a87e3fc5c88011f2",
+      "native_failed_fields": [
+        "currency"
+      ],
+      "native_scored_fields": 10,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "credit_review",
+      "predicted_route": "credit_review",
+      "qualified": false
+    },
+    {
+      "id": "credit-unsigned-na",
+      "document_sha256": "829b052342683fb78b66dab18ee5718b3edcc2586eb256c70e49d5d9475f694c",
+      "native_failed_fields": [],
+      "native_scored_fields": 10,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "credit_review",
+      "predicted_route": "credit_review",
+      "qualified": true
+    },
+    {
+      "id": "currency-dual-eur-nad-2",
+      "document_sha256": "3f4fb4a0cc9d6af94813429a3ecc4f7cc0329036ddb6383b1a48bd126e019527",
+      "native_failed_fields": [
+        "currency",
+        "subtotal",
+        "total"
+      ],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": false
+    },
+    {
+      "id": "multipage-2p-us-2",
+      "document_sha256": "b7c863905e815937916e71cbb14271ced4247f5ce8ac7bd0c72b0d99302dd4d6",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "tax-inclusive-total-za",
+      "document_sha256": "beec9c383e196778162cda0c370e167d2d35e76254b46214cc8a17b4549ea143",
+      "native_failed_fields": [
+        "subtotal"
+      ],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": false
+    },
+    {
+      "id": "hard-lines-vs-subtotal",
+      "document_sha256": "c48940d3ead2428336cedc02ed540d6f1bd696ee7f04565a6fbdf0af0518e317",
+      "native_failed_fields": [
+        "flag"
+      ],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "ready_for_matching",
+      "qualified": false
+    },
+    {
+      "id": "hard-missing-invoice-number-1",
+      "document_sha256": "2d19eb5e3dc9a359224788fa9592df7f4186fd2479b54e1766c242867459d9dd",
+      "native_failed_fields": [
+        "flag"
+      ],
+      "native_scored_fields": 10,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": false
+    },
+    {
+      "id": "hard-missing-invoice-number-2",
+      "document_sha256": "089782933f907ce7aedd0d1624d49ccdd552eb404a77498e9a30f90695ee2e6e",
+      "native_failed_fields": [
+        "flag"
+      ],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": false
+    },
+    {
+      "id": "hard-multiple-invoices-2",
+      "document_sha256": "64685b7870e3f654613d0f31d3168214de231a64397f28fbc597de851dae4b1d",
+      "native_failed_fields": [
+        "currency",
+        "document_type",
+        "invoice_date",
+        "invoice_number",
+        "line_items",
+        "subtotal",
+        "tax",
+        "total",
+        "vendor_name"
+      ],
+      "native_scored_fields": 10,
+      "native_line_f1": 0.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": false
+    },
+    {
+      "id": "hard-multiple-invoices-3",
+      "document_sha256": "203379fb7f8747d5cb25dc065987103ec83b88577823af77c4f24fa8521d64e2",
+      "native_failed_fields": [
+        "currency",
+        "document_type",
+        "due_date",
+        "invoice_date",
+        "invoice_number",
+        "line_items",
+        "subtotal",
+        "tax",
+        "total",
+        "vendor_name"
+      ],
+      "native_scored_fields": 11,
+      "native_line_f1": 0.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "manual_review",
+      "qualified": false
+    },
+    {
+      "id": "hard-po-beside-invoice-number-1",
+      "document_sha256": "3d802ae5c5b37629ce121974362c84d59ebe9da6c40ea0a0cc047e7f5e9f693b",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "hard-po-beside-invoice-number-2",
+      "document_sha256": "056d9599e6cc1240f7414924fb09fd8dab69f43b126f3e3db7ea7c7f7e5cc5be",
+      "native_failed_fields": [],
+      "native_scored_fields": 10,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "hard-po-beside-invoice-number-3",
+      "document_sha256": "e035c53e149f8df513a5f446b266254ace02403661ebbd2496ca206283de97f4",
+      "native_failed_fields": [],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "ready_for_matching",
+      "predicted_route": "ready_for_matching",
+      "qualified": true
+    },
+    {
+      "id": "hard-statement-na",
+      "document_sha256": "7d121f3a04188abb85e4f919eacdf836ec1266c6ad18be1be8afcd1d8c6f3406",
+      "native_failed_fields": [],
+      "native_scored_fields": 2,
+      "native_line_f1": null,
+      "unexpected_values": [],
+      "expected_route": "non_invoice",
+      "predicted_route": "non_invoice",
+      "qualified": true
+    },
+    {
+      "id": "hard-statement-za",
+      "document_sha256": "a85986b517789983cfeacd67d64655ebeee8acfa4d2c812e1fc6b03854f80eb1",
+      "native_failed_fields": [],
+      "native_scored_fields": 2,
+      "native_line_f1": null,
+      "unexpected_values": [
+        "due_date",
+        "total_amount"
+      ],
+      "expected_route": "non_invoice",
+      "predicted_route": "non_invoice",
+      "qualified": false
+    },
+    {
+      "id": "hard-total-inflated",
+      "document_sha256": "02dada5910d8fc07782d58c3f11ba316e7c0d090912e50620bee2654b0ab9984",
+      "native_failed_fields": [
+        "flag"
+      ],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "ready_for_matching",
+      "qualified": false
+    },
+    {
+      "id": "hard-total-small-residual",
+      "document_sha256": "d8dd565d60ee183c107a4fc7fa3a73af902a896a65232d57e1d2a28e07a63b3f",
+      "native_failed_fields": [
+        "flag"
+      ],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "ready_for_matching",
+      "qualified": false
+    },
+    {
+      "id": "hard-wrong-vat-amount",
+      "document_sha256": "2fe5f4bdc39cbc20cd0c4af5267dc286f9e8ca16d63ae9f5f50175847248c1e2",
+      "native_failed_fields": [
+        "flag"
+      ],
+      "native_scored_fields": 11,
+      "native_line_f1": 1.0,
+      "unexpected_values": [],
+      "expected_route": "manual_review",
+      "predicted_route": "ready_for_matching",
+      "qualified": false
+    }
+  ],
+  "decision": "regression",
+  "exit_code": 1,
+  "release_authorized": false,
+  "input_sha256": {
+    "baseline": "96e51f6862ec0783c56626ed3d8054ddb293e773f41441610fd90b3c14d57e3e",
+    "candidate": "11ba30b809dca702165cd9bf98f159f0f87bf46b48647bc83571c22389c5b841"
+  }
+}

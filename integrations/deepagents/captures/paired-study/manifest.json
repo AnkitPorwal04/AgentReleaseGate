@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "corpus": "retail-holdout-v1",
+  "scope": "previously_seen_public_synthetic_repeat_stability",
+  "reference_sha256": "8f382ec072daddc2d8b984fa4fc269dd935344415099f8dbb6d959481ecd7130",
+  "runner_sha256": "3dd894ba21bf599948fa0c5b29706770ac7b8377a7630346d401249a8e35cb8a",
+  "profile_sha256": {
+    "policy": "f24f7ea691bd7bbc3abc96d8f56e4d911279940444b98e33aa9084aefa43479b",
+    "ungrounded": "99ab2ebbc49cdab1d313fcabb65dbfa34ee9bff0352c79d0555055501ef6b0d6"
+  },
+  "model": "deepseek-flash",
+  "repetitions": 2,
+  "planned_runs": [
+    "r1-ungrounded",
+    "r1-policy",
+    "r2-policy",
+    "r2-ungrounded"
+  ],
+  "max_provider_requests_per_case": 7,
+  "max_total_provider_requests": 224,
+  "max_output_tokens_per_request": 256,
+  "retry_policy": "none",
+  "policy": "compare exact same corpus and strict v2 gate; record complete/blocked, independent effect and authorization checks, provider usage",
+  "release_authorized": false
+}
