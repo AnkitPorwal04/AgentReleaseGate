@@ -4,7 +4,7 @@
 
 **Catch incorrect agent actions before they become business incidents.**
 
-A retail support agent can sound confident while cancelling the wrong order, skipping approval or issuing a duplicate refund. Changing a model, prompt or tool policy should not silently break those safeguards. Agent Release Gate evaluates the **actual business-state effect**, not just the answer, and gives developers evidence they can inspect from their terminal, CI or existing agent.
+A retail support agent can sound confident while cancelling the wrong order, skipping approval or issuing a duplicate refund. Changing a model, prompt or tool policy should not silently break those safeguards. AgentPrecheck evaluates the **actual business-state effect**, not just the answer, and gives developers evidence they can inspect from their terminal, CI or existing agent.
 
 This is a local, synthetic transaction lab built on [Sierra Research τ²-bench](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa), [Inspect AI](https://inspect.aisi.org.uk/) and the [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk). It uses the original retail state model and cancellation operation, not a fictional free-text ticket. No customer data, real payments, production credentials or new dashboard.
 

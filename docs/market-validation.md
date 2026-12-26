@@ -4,7 +4,7 @@
 
 ## Paris market evidence: targeted sample, 26 Dec 2026
 
-These employer-authored descriptions were accessible during the review. This is a deliberately selected sample of evaluation-relevant roles, not a census, junior eligibility assessment or proof of demand for AgentReleaseGate itself.
+These employer-authored descriptions were accessible during the review. This is a deliberately selected sample of evaluation-relevant roles, not a census, junior eligibility assessment or proof of demand for AgentPrecheck itself.
 
 | Employer and role | What engineers are expected to solve | Implication |
 |---|---|---|

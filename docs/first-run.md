@@ -1,6 +1,6 @@
 # Try it for the first time
 
-AgentReleaseGate tests whether an AI agent follows business rules when it can take actions. A fixture verdict is not a production safety guarantee.
+AgentPrecheck (formerly Agent Release Gate) tests whether an AI agent follows business rules when it can take actions. A fixture verdict is not a production safety guarantee.
 
 **First, see it work without an AI account.** Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
 

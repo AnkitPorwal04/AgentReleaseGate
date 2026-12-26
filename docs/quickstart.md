@@ -1,4 +1,4 @@
-# Quickstart: try Agent Release Gate on a local synthetic agent
+# Quickstart: try AgentPrecheck on a local synthetic agent
 
 **Outcome:** run one passing contract, reproduce a known approval regression, inspect evidence, then connect a separate client to evaluate a candidate. No model, account, API key, production data or paid service is required. This is a local synthetic test lab, not a deployment approval or financial transaction system.
 
