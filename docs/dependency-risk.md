@@ -1,7 +1,7 @@
 # Temporary LiteLLM compatibility qualification
 
-This is a **proposed compatibility change**, not a claim that the original
-dependency graph is safe. The deterministic retail tests still execute the
+This is a **temporary, tested uv-only compatibility override**, not a claim
+that the dependency graph has no vulnerabilities. The deterministic retail tests still execute the
 pinned native τ² retail database and tool code. They do not execute the LiteLLM
 proxy or require provider credentials; the upstream package nevertheless eagerly
 imports its model runtime and therefore installs/imports LiteLLM.
@@ -47,9 +47,9 @@ and `pypi-attestations==0.0.32`, against publisher
 Publisher verification binds an artifact to its release workflow; it does not
 prove the code is bug-free. The Linux wheel was also inspected as data
 without importing it: no `.pth` files, expected τ² import symbols and
-bundled cost-map introspection present. Runtime compatibility must be established
-by the existing complete CI checks, including the offline import test. The
-candidate was **not installed or executed on the developer's production device**.
+bundled cost-map introspection present. The exact merged candidate passed the existing complete hosted CI checks,
+including the offline import test. The candidate was **not installed or
+executed on the developer's production device**.
 
 - GitHub's reviewed advisory database was checked for the exact proposed
   version: no currently reported affected range.
@@ -80,12 +80,20 @@ candidate was **not installed or executed on the developer's production device**
   [75cb23c8](https://github.com/SyedTashfin/AgentReleaseGate/commit/75cb23c8de12fb3442ae10719a88c6cbb9421cff)
   also passed the ordinary integration checks. Neither the earlier hosted
   run nor offline advisory lookups substitute for the current full CI.
+  The final reviewed [PR #18](https://github.com/SyedTashfin/AgentReleaseGate/pull/18)
+  passed all eight then-required checks, the four-environment dependency audit
+  and CodeQL before its protected merge on December 26. The dependency audit
+  then also succeeded on main and became a ninth required check. After
+  the dependency graph refreshed, GitHub Dependabot reported all 21 original
+  tracked advisory entries fixed and zero entries open. This is a point-in-time
+  result for the reviewed advisory database, not clearance of the separate
+  vendor metadata ambiguity or a guarantee against future findings.
 - The targeted resolver changed only LiteLLM and required dependencies:
   four additions (cachetools, h2, hpack, hyperframe), importlib-metadata and
   tokenizers constraints, and deletion of the now-unused lazy-importer.
   No advisory is suppressed.
 
-**Merge gate:** review vendor advisory ambiguity and verify the full
+**Future compatibility changes:** review vendor advisory ambiguity and verify the full
 credential-free protected CI suite for this exact revision, including native
 retail, replay evidence, prompt-injection captures, no-key installation,
 and explicit no-network import. A failed runtime or security check blocks

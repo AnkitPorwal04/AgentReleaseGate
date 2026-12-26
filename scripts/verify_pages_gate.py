@@ -18,6 +18,7 @@ REQUIRED_WORKFLOWS = {
     "rag-qualification.yml": "rag-qualification",
     "gitea-staging.yml": "staging",
     "quality.yml": "quality",
+    "dependency-audit.yml": "dependency-audit",
 }
 ACTIONS_APP_ID = 15368
 SHA_PATTERN = re.compile(r"[0-9a-f]{40}")

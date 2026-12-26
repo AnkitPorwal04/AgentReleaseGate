@@ -245,3 +245,14 @@ def test_deploy_workflow_separates_validation_and_privileged_publication():
         for step in job["steps"]:
             if "uses" in step:
                 assert gate.SHA_PATTERN.fullmatch(step["uses"].split("@")[-1])
+
+
+def test_dependency_audit_failure_never_authorizes_release():
+    responses = evidence()
+    path = (
+        f"repos/{REPO}/actions/workflows/dependency-audit.yml/runs"
+        f"?head_sha={SHA}&event=push&branch=main&per_page=100"
+    )
+    responses[path]["workflow_runs"][0]["conclusion"] = "failure"
+    with pytest.raises(gate.GateBlocked, match="dependency-audit"):
+        gate.check_all(REPO, SHA, responses.__getitem__)
