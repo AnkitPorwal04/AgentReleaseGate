@@ -8,8 +8,9 @@ agent is safe in production.
 ## Repository controls
 
 The repository administrator configured strict protection on `main`: pull requests
-are required; the six regular integration checks must succeed from the GitHub
-Actions app; branches must be up to date; conversations must be resolved. Force
+are required; nine status checks (six integration lanes, source quality,
+dependency review and dependency audit) must succeed from the GitHub Actions
+app; branches must be up to date; conversations must be resolved. Force
 pushes and deletion are prohibited, including routine administrator bypass.
 
 The project has one maintainer, so it does not require an independent second
@@ -27,7 +28,7 @@ agent secrets or customer data into fixtures or artifacts.
 
 ## Required test lanes
 
-The existing integration checks run on every pull request and push to main:
+The six integration checks run on every pull request and push to main:
 
 - `deterministic`: full Python test suite, positive and deliberately regressed
   cases, independent replay, detection and historical evidence consistency.
@@ -37,7 +38,8 @@ The existing integration checks run on every pull request and push to main:
 - `rag-qualification`: pinned offline RAG evidence and multi-domain plan.
 - `staging`: real isolated Gitea application and negative controls.
 
-The new `quality` check rehearses the exact static Pages artifact without deployment privileges and adds reproducible Ruff correctness rules
+The required `quality` check rehearses the exact static Pages artifact without
+deployment privileges and adds reproducible Ruff correctness rules
 (`E9,F63,F7,F82`) across maintained Python sources, full default lint and
 formatter checks for the deployment-verifier files and new Python files, shell
 and browser JavaScript syntax, and checksum-verified Actionlint workflow checks.
@@ -58,15 +60,17 @@ uvx --from ruff==0.15.0 ruff format --check scripts/verify_pages_gate.py tests/t
 uv run --locked pytest -q
 ```
 
-The pinned `dependency-audit` workflow audits the three `uv.lock` environments
+The required, pinned `dependency-audit` workflow audits the three `uv.lock` environments
 with uv's OSV-backed audit and the Deep Agents requirements lock with a
 checksum-verified OSV scanner. It runs on PRs, pushes and weekly; an advisory or
 unavailable audit is a failing result, with JSON evidence retained seven days.
-The separate PR-only dependency-review job rejects newly introduced
-high/critical known advisories. Existing advisory remediation should be
-reviewed rather than hidden behind ignored vulnerabilities or a broadly waived
-check. Make a newly introduced CI check mandatory only after it has a successful
-hosted PR run and its scope is understood.
+The separate, required PR-only `dependency-review` job rejects newly introduced
+high/critical known advisories. Both checks became mandatory only after green
+hosted results and the reviewed dependency-remediation sequence. See the
+[dependency compatibility notes](dependency-risk.md) for what changed, the
+remaining vendor-advisory ambiguity and the limits of zero scanner matches.
+CodeQL scans are visible security checks; their results are not a blanket
+security certification. No advisory was suppressed to get a green audit.
 
 ## Deployment trust boundary
 
@@ -74,9 +78,9 @@ Pages is the only public deployment. The publication workflow is triggered by
 the completed retail CI **main push** workflow, never by a pull request's
 artifact. It checks out only the fixed protected main branch without persisted Git
 credentials, proves its actual HEAD matches the prevalidated target commit
-before executing any repository script, verifies the same-commit push runs and exact successful job/check
-identities for all six integration checks and the source-quality check, and
-confirms the target is still current main before packaging only the intended
+before executing any repository script, verifies the same-commit push runs and
+exact successful job/check identities for all six integration checks, source quality and dependency audit,
+and confirms the target is still current main before packaging only the intended
 static site. It also refuses symlinked site inputs. Missing, stale, failed,
 skipped, fake-app, PR, fork or mismatched evidence cannot qualify.
 
@@ -87,7 +91,9 @@ artifact. Packaging implements the official Linux Pages tar contract directly an
 execute or deploy candidate-agent code. A manual main-only retry can republish
 an already validated commit without replaying untrusted PR artifacts.
 
-This is a release gate for the project's static site, not a continuous
+The [first verified protected deployment](https://github.com/SyedTashfin/AgentReleaseGate/actions/runs/51999070870) and
+[subsequent protected dependency-update deployment](https://github.com/SyedTashfin/AgentReleaseGate/actions/runs/52003838475)
+provide reproducible run evidence. This is a release gate for the project's static site, not a continuous
 deployment mechanism for customer agents. Review changes to CI policy itself;
 branch protection cannot establish independent human separation of duties for
 a single maintainer, and current-head checks cannot provide a transactional
