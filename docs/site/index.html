@@ -99,12 +99,12 @@
       <li><h3><span class="step-number">02</span> Compare the evidence</h3><p>Check attempted actions, approval rules, state changes and task completion against a reference, even if a tool refused an unsafe attempt.</p></li>
       <li><h3><span class="step-number">03</span> Decide before release</h3><p>Use a replayable decision in CI. A regression or incomplete evaluation blocks qualification, rather than silently passing.</p></li>
     </ol>
-    <a href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/architecture.md" class="plain-link">Architecture and trust boundaries <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/architecture.md" class="plain-link">Architecture and trust boundaries <span aria-hidden="true">↗</span></a><p><a href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/release-plan.md">Combine required workflow checks in one release plan ↗</a></p>
   </section>
   <section class="section wrap" id="evidence">
     <div class="section-heading">
       <h2>Recorded evidence</h2>
-      <p>Four distinct integration paths. Each result links to the methods and original evidence; they measure different things and are not combined into one score.</p>
+      <p>Different business workflows, independently scored. Each result links to its methods and original evidence. No misleading combined accuracy score.</p>
     </div>
     <div class="evidence-table">
       <div class="evidence-row evidence-head" aria-hidden="true"><span>Evaluation</span><span>What was demonstrated</span><span>Source</span></div>
@@ -125,8 +125,23 @@
       </article>
       <article class="evidence-row">
         <h3>Deep Agents<br><small>Actual model decisions</small></h3>
-        <p><strong>6/6 qualified via the full MCP suite.</strong> Native LangChain Deep Agents with DeepSeek, a frozen synthetic corpus and independent replay. Earlier model runs exposed an unapproved commit attempt despite unchanged state.</p>
+        <p><strong>14/16 versus 3/16 in repeated live trials.</strong> Adding a shared retail policy improved qualification, but two unapproved commit attempts still blocked release despite exact final state.</p>
         <a href="https://github.com/SyedTashfin/AgentReleaseGate/tree/main/integrations/deepagents">Live trial evidence <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="evidence-row">
+        <h3>Workspace security<br><small>Native AgentDojo controls</small></h3>
+        <p><strong>42/42 legitimate tasks vs. 6/42 compromised utility.</strong> The compromised control reached 36/36 injected attacker goals; a deny-all control also failed on utility. These are native scripted controls, not model attack-rate measurements.</p>
+        <a href="https://github.com/SyedTashfin/AgentReleaseGate/tree/main/integrations/agentdojo">Workspace tests <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="evidence-row">
+        <h3>Invoice intake<br><small>Actual model predictions</small></h3>
+        <p><strong>9/21 synthetic PDFs qualified.</strong> DeepSeek extracted 148/170 header fields and routed 17/21 correctly, but treated three inconsistent invoices as ready for matching. Independent field and routing checks blocked the candidate.</p>
+        <a href="https://github.com/SyedTashfin/AgentReleaseGate/tree/main/integrations/documents">Document tests <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="evidence-row">
+        <h3>Coding<br><small>Pinned SWE-bench issue slice</small></h3>
+        <p><strong>13/13 selected official checks, 0/2 payload checks.</strong> The upstream gold patch passed its supplied assertion while yielding an empty stream. A separately authored payload-integrity test caught the data loss. No full benchmark score is claimed.</p>
+        <a href="https://github.com/SyedTashfin/AgentReleaseGate/tree/main/integrations/coding_agent">Coding evidence <span aria-hidden="true">↗</span></a>
       </article>
     </div>
     <p class="scope">Synthetic records and bounded trials, not customer adoption, universal prompt-injection immunity or production certification. <a href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/production-readiness.md">Read the readiness evidence</a> · <a href="https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/security-boundary.md">Security boundary</a></p>

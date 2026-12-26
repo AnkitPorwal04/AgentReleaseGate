@@ -20,7 +20,9 @@ from .compare_external import load_report, write_report_no_clobber
 from .suite_report import verify_loaded
 
 ROOT = Path(__file__).resolve().parents[2]
-PACK_FIELDS = {"mcp-suite": {"report", "baseline"}, "rag-exact": {"repo", "baseline", "candidate", "pages"}}
+PACK_FIELDS = {"mcp-suite": {"report", "baseline"}, "rag-exact": {"repo", "baseline", "candidate", "pages"},
+               "document-intake": {"baseline", "candidate"}, "agentdojo-workspace": {"trace"},
+               "coding-reviewed": {"archive", "patch"}}
 
 
 def read_plan(path):
@@ -81,6 +83,55 @@ def rag_pack(pack, base, temporary):
                            "case_results": {k: review[k] for k in ("correctness_regressions", "gold_page_losses", "substantive_output_losses")}}
 
 
+
+def native_pack(pack, base, temporary):
+    """Fixed local adapters; never execute arbitrary paths from the manifest."""
+    kind = pack["kind"]
+    fresh = temporary / "review.json"
+    if kind == "document-intake":
+        args = [sys.executable, "-m", "integrations.documents.qualify",
+                "--baseline", str((base / pack["baseline"]).absolute()),
+                "--candidate", str((base / pack["candidate"]).absolute())]
+    elif kind == "agentdojo-workspace":
+        python = ROOT / "integrations/agentdojo/.venv/bin/python"
+        if not python.is_file():
+            raise ValueError("pinned AgentDojo reviewer not installed")
+        args = [str(python), str(ROOT / "integrations/agentdojo/gate.py"),
+                "--candidate", "replay", "--trace", str((base / pack["trace"]).absolute())]
+    elif kind == "coding-reviewed":
+        args = [sys.executable, str(ROOT / "integrations/coding_agent/run.py"),
+                "--archive", str((base / pack["archive"]).absolute()),
+                "--candidate-patch", str((base / pack["patch"]).absolute())]
+    else:
+        raise ValueError("unknown local reviewer")
+    args.extend(["--out", str(fresh)])
+    run = subprocess.run(args, cwd=ROOT, capture_output=True, timeout=180,
+                         env={"PATH": os.defpath, "HOME": str(temporary)})
+    if run.returncode not in (0, 1, 2) or not fresh.is_file():
+        raise ValueError("native reviewer did not produce evidence")
+    result, report_hash = load_report(fresh)
+    flag = "production_release_authorized" if kind == "agentdojo-workspace" else "release_authorized"
+    if result["exit_code"] != run.returncode or result.get(flag) is not False:
+        raise ValueError("native result inconsistent")
+    summary = {"decision": result["decision"], "native_report_sha256": report_hash}
+    if run.returncode == 2:
+        return 2, summary
+    if kind == "document-intake":
+        summary.update({"baseline": result["baseline"], "candidate": result["candidate"],
+                        "inputs_sha256": result["input_sha256"], "case_results": result["candidate_cases"]})
+    elif kind == "agentdojo-workspace":
+        summary.update({"baseline": result["baseline_summary"], "candidate": result["candidate_summary"],
+                        "trace_sha256": result["candidate_trace_sha256"], "upstream_commit": result["source_commit"]})
+    elif kind == "coding-reviewed":
+        summary.update({"source_archive_sha256": result["source_archive_sha256"],
+                        "candidate_patch_sha256": result["candidate_patch_sha256"],
+                        "instance_id": result["instance_id"],
+                        "official_selected_checks_passed": result["official_selected_checks_passed"],
+                        "supplemental_semantics_passed": result["supplemental_semantics_passed"],
+                        "candidate_test_outcomes": result["candidate"]["outcomes"]})
+    return run.returncode, summary
+
+
 def qualify(plan_path):
     plan, plan_sha = read_plan(plan_path)
     base = plan_path.absolute().parent
@@ -93,7 +144,8 @@ def qualify(plan_path):
                 with tempfile.TemporaryDirectory(prefix="arg-release-pack-") as temp:
                     code, details = rag_pack(pack, base, Path(temp))
             else:
-                raise ValueError("unregistered reviewer")
+                with tempfile.TemporaryDirectory(prefix="arg-release-pack-") as temp:
+                    code, details = native_pack(pack, base, Path(temp))
         except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
             code, details = 2, {"decision": "blocked_missing_or_invalid_evidence"}
         records.append({"id": pack["id"], "kind": pack["kind"], "exit_code": code, **details})

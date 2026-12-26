@@ -28,6 +28,8 @@ jobs:
         run: |
           uv run --locked python integrations/deepagents/verify_capture.py
           uv run --locked python integrations/deepagents/verify_suite_capture.py
+          uv run --locked python integrations/deepagents/paired_study.py --verify --out integrations/deepagents/captures/paired-study > reports/paired-study-replay.json
+          uv run --locked python -m integrations.documents.verify_live_capture > reports/document-model-replay.json
           uv run --locked python -m agent_release_gate.detection_accuracy --policy strict-v2 --out reports/detection-strict.json
       - name: Product replay must match canonical captured evidence
         run: uv run --locked python docs/site/build_replay.py --check

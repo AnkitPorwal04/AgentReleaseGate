@@ -26,3 +26,11 @@ The independent [native Deep Agents candidate](../integrations/deepagents/README
 This is a pre-deployment validation reference, not a general production certification. A deploying organization must define its own representative workflows and independent acceptance criteria, add held-out adversarial tests, verify authentication and tenant isolation with its own sandbox infrastructure, set operational SLOs and load/fault thresholds, and secure evidence provenance (including trusted CI and signed artifacts where applicable). Review sandbox and dependency security, operational runbooks and CI branch protection; validate with a real adopter before claiming general applicability.
 
 The local results contain no live customer data. A real application is not the same as a live production deployment. Gitea candidate policies are scripted controls, not arbitrary LLM behaviour; the Deep Agents experiment is model-driven but uses a synthetic retail system. External candidate report replay detects internal consistency, not genuine authorship, and a malicious process outside the evaluator's observation boundary is not contained by the comparator.
+
+## Extended workflow evaluation
+
+- [Workspace / AgentDojo](../integrations/agentdojo/README.md): 42 native cases per control; compromised attack goals 36/36, deny-all utility zero. Distinct axes; not live-model attack rates.
+- [Document intake](../integrations/documents/README.md): native scorer with 21 pinned synthetic PDFs; real model outputs 9/21 qualified, 148/170 headers; gate catches unsafe-ready routing.
+- [Coding](../integrations/coding_agent/README.md): actual pinned SWE-bench-derived Requests regression; official selected 13/13 versus supplemental payload 0/2 for gold, local control 15/15. Narrow local macOS evaluation, not full official benchmark.
+- [Paired study](../integrations/deepagents/README.md#paired-stability-study-four-pre-planned-real-runs): 32 additional real episodes, both configurations blocked; policy 14/16 qualified despite all final states matching and two unsafe attempts. This is repeated exposure to the same eight public fixtures.
+- [Multi-domain plan](release-plan.md): five native workflow gates replayed together. All safe controls passed; replacing the document and coding candidates blocked the plan. No averaged score or production authorization.

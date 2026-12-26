@@ -48,4 +48,15 @@ bash integrations/rag/qualify_plan.sh /tmp/rag-bench "$(mktemp -d)"
 
 This checks three outcomes against a real recorded synthetic MCP run and the upstream Ragas fixture pair: all pass, RAG regression despite retail pass, and blocked missing evidence. These are integration controls, not three customer releases.
 
-The coordinator currently registers these two artifact-review packs only. Other business workflows must supply their own reviewed domain oracle and evidence contract; never reinterpret an unrelated test score as an action-state, document or coding pass. Use the individual native pack entry points until the coordinator explicitly supports them. Run customer evaluation data and reports in an appropriately isolated environment, locally or in a trusted CI system. No private artifact upload is requested.
+The coordinator registers five pack kinds: `mcp-suite`, `rag-exact`, `document-intake` (baseline/candidate predictions), `agentdojo-workspace` (candidate action trace, pinned separate reviewer installed), and `coding-reviewed` (pinned archive and reviewed candidate patch; macOS sandbox required). Other business workflows must supply their own reviewed domain oracle and evidence contract; never reinterpret an unrelated test score as an action-state, document or coding pass. Use the individual native pack entry points for standalone CI or finer-grained diagnostics. Run customer evaluation data and reports in an appropriately isolated environment, locally or in a trusted CI system. No private artifact upload is requested.
+
+## Five-domain local rehearsal (macOS)
+
+Install the pinned standalone AgentDojo reviewer, obtain the source archive using the [coding instructions](../integrations/coding_agent/README.md), and ensure the RAG clone is available.
+
+```bash
+(cd integrations/agentdojo && uv sync --locked --python 3.12)
+bash integrations/qualify_five.sh /tmp/rag-bench /tmp/requests-3362.tar.gz "$(mktemp -d)"
+```
+
+Actual [positive control](../examples/release-plans/pass.json) qualified all five packs. The [regression control](../examples/release-plans/regression.json) used the real recorded 21-document DeepSeek extraction outputs and original upstream coding gold patch; both failed while retail, knowledge and workspace passed. The coordinator blocked the release plan. This is a mixed synthetic evidence rehearsal, not a single customer/product deployment or a claim that one model solved every domain.

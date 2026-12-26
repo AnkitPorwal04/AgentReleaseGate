@@ -104,3 +104,26 @@ A separate local input-availability smoke test ran Poppler `pdftotext -layout`
 on all 21 source PDFs: 21 returned nonempty text (46,142 characters total).
 This only establishes that the files can be read by a text extractor; it
 does not measure extraction accuracy or constitute agent inference.
+
+## Actual model prediction run (separate from the scripted controls)
+
+A one-shot bounded DeepSeek Flash candidate processed all 21 **synthetic text-layer PDFs** using Poppler text extraction and a uniform structured-output/routing prompt. The model received only the extracted document text, not the filename, case ID, answer keys or manifest routing labels. No tools, payment operations, retry or output repair. This is actual model inference, not an OCR or autonomous accounting-agent benchmark.
+
+| Measured output | Result |
+|---|---:|
+| Model requests / provider-reported tokens | 21 / 17,725 |
+| Native header fields correct | 148/170 |
+| All line items correct | 17/19 |
+| Routes correct | 17/21 |
+| Fully qualified documents | **9/21** |
+| Release gate | **Regression (exit 1)** |
+
+Three inconsistent total/tax cases were incorrectly routed to `ready_for_matching` instead of review. A supplier statement also contained invented payable/date values. These are **policy/extraction failures in this bounded synthetic candidate**, not actual payments or claims about all DeepSeek or document agents. The field grader and independently authored routing labels both matter; an aggregate score alone would hide risk.
+
+[Actual candidate and raw response evidence](captures/live-deepseek/) is replayable without model calls:
+
+```bash
+uv run --locked python -m integrations.documents.verify_live_capture
+```
+
+With a pre-existing, explicitly authorized DeepSeek key in the operator environment and Poppler installed, the optional `python -m integrations.documents.live_candidate --live --out /tmp/unique-document-run` reproduces the workflow. It uses only these public synthetic PDFs. Do not send customer records to a model provider without the appropriate permissions. Charges depend on the provider; the offline gate requires no key.

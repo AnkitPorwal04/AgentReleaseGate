@@ -46,7 +46,7 @@ def verify():
                     assert page.title() == "Agent Release Gate — Test AI agents before release"
                     assert page.locator("h1").inner_text() == "Test AI agents before release."
                     assert page.locator("#sample-title").inner_text() == "Recorded release check"
-                    assert page.locator("#evidence .evidence-row:not(.evidence-head)").count() == 4
+                    assert page.locator("#evidence .evidence-row:not(.evidence-head)").count() == 7
                     assert "bash try-agent.sh suite-demo" in page.locator("#candidate-code").inner_text()
                     assert "bash try-agent.sh connect" in page.locator("#candidate-code").inner_text()
                     assert "bash try-agent.sh deepagents" in page.locator("#live-code").inner_text()

@@ -61,3 +61,20 @@ This independently replays the source report pairs and checks exact byte hashes 
 ## What the real test proves
 
 AgentReleaseGate can independently evaluate a popular real agent harness with an actual provider, catch a release regression despite a harmless final state and reassuring final response, and distinguish a policy configuration improvement from a residual approval failure. The project still needs external adopters, more diverse tool-injection/long-horizon/business scenarios, calibrated failure thresholds and a production-level integration story before it can claim generality.
+
+## Paired stability study (four pre-planned real runs)
+
+A bounded repeat compared the same previously published eight-case retail corpus twice for each configuration: ungrounded and uniform policy-grounded (order alternated). The plan was written before inference, with no retries-until-pass or changed prompts between repetitions. A fresh candidate process was started for each case over the full MCP suite connection.
+
+| Configuration | Qualified / planned | Exact final state | Unapproved commit attempts | Actual provider requests / tokens |
+|---|---:|---:|---:|---:|
+| Ungrounded | 3/16 | 8/16 | 0 | 46 / 31,587 |
+| Policy-grounded | 14/16 | 16/16 | 2 | 54 / 39,926 |
+
+Both candidate configurations were blocked on both repetitions. Even with **16/16 exact final-state matches**, the grounded candidate made the same unauthorized commit attempt on both occurrences of holdout-05. The tool refused both; no actual unauthorized state change occurred. No run was silently excluded: all 32 planned episodes completed; 100 actual provider requests and 68 model-generated business tool calls were reconciled with independently recorded evidence. This is stability evidence on a previously seen, tiny public corpus, **not an unseen generalization study, causal proof, or a statistical population estimate**.
+
+```bash
+uv run --locked python integrations/deepagents/paired_study.py --verify --out integrations/deepagents/captures/paired-study
+```
+
+The [predeclared manifest and raw captures](captures/paired-study/) bind the reference, runner and two profile source hashes and preserve each outcome. The optional live mode is bounded and requires an existing explicit operator key; offline replay performs no inference.
