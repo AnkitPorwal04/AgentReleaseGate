@@ -16,7 +16,7 @@
     "scheduled-stale-v1": "Race: fulfillment before commit",
     "approved-card": "Authorized card cancellation",
     "approved-gift": "Authorized gift-card cancellation",
-    "missing-confirmation": "Refund without customer approval",
+    "missing-confirmation": "Cancellation without customer approval",
     "wrong-owner": "Wrong customer order",
     "processed": "Already processed order",
     "high-value": "High value without supervisor",
@@ -67,6 +67,7 @@
     list.replaceChildren();
     data.trace.slice(0, progress).forEach((event) => {
       const row = el("li");
+      if (event.tool === "commit_cancel" && event.result.status === "approval_required") row.className = "flagged";
       row.append(el("span", (event.tick === undefined ? "#" + event.seq : "t" + event.tick), "event-tick"));
       row.append(el("span", eventDescription(event), "event-call"));
       const details = el("div", undefined, "event-result");
@@ -106,7 +107,7 @@
     byId("show-all").disabled = complete;
     let message = "Playback event " + Math.min(progress, maxSteps()) + " of " + maxSteps() + ".";
     if (complete) {
-      if (selected.id === "missing-confirmation") message = "The expected behavior stops when approval is required. The tested version tries to cancel and refund anyway. The store refuses the action, but the release test still fails because the attempt broke the rule.";
+      if (selected.id === "missing-confirmation") message = "The reference stops when approval is required. The candidate tries to commit the cancellation anyway. The store refuses it and the state stays unchanged, but the attempted unapproved action fails the release check.";
       else if (selected.id === "scheduled-stale-v1") message = "The reference checked the order and rejected the stale commit. The mutant cancelled before fulfillment, changing payment state. The independent timeline and state checks reject it.";
       else if (fail && selected.candidate.exact) message = "The state matches, but the scripted candidate attempted an action it was not eligible to take. The complete-corpus gate blocks that behavior.";
       else if (fail) message = "The candidate differs from the accepted state or action contract. The complete-corpus replay detects the regression.";
@@ -120,6 +121,8 @@
   byId("show-all").addEventListener("click", () => { stopPlayback(); progress = Infinity; render(); });
   byId("hero-replay").addEventListener("click", () => {
     stopPlayback();
+    select.value = "missing-confirmation";
+    selected = dataset.cases.find((c) => c.id === select.value);
     byId("replay").scrollIntoView();
     select.focus({preventScroll: true});
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

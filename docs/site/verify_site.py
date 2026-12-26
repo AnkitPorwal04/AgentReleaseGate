@@ -41,21 +41,35 @@ def verify():
                     requests, errors = [], []
                     page.on("request", lambda request: requests.append(request.url))
                     page.on("pageerror", lambda error: errors.append(str(error)))
+                    page.on("console", lambda message: errors.append(message.text) if message.type in ("error", "warning") else None)
                     page.goto(url, wait_until="networkidle")
-                    assert page.title() == "Agent Release Gate — Test actions before release"
-                    assert page.locator("h1").is_visible()
+                    assert page.title() == "Agent Release Gate — Test AI agents before release"
+                    assert page.locator("h1").inner_text() == "Test AI agents before release."
+                    assert page.locator("#sample-title").inner_text() == "Recorded release check"
+                    assert page.locator("#evidence .evidence-row:not(.evidence-head)").count() == 4
+                    assert "bash try-agent.sh suite-demo" in page.locator("#candidate-code").inner_text()
+                    assert "bash try-agent.sh connect" in page.locator("#candidate-code").inner_text()
+                    assert "bash try-agent.sh deepagents" in page.locator("#live-code").inner_text()
                     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"horizontal overflow at {width}"
                     assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "auto"
                     assert page.locator("#reference-result").inner_text() == "PASS"
                     assert page.locator("#candidate-result").inner_text() == "FAIL"
                     assert page.locator("#candidate-state").inner_text().startswith("Store state matches expected result")
                     assert "action attempted without approval" in page.locator("#candidate-state").inner_text()
+                    assert page.locator("#candidate-trace .flagged").count() == 1
+                    assert page.locator("#reference-trace .flagged").count() == 0
                     page.screenshot(path=str(artifacts / f"landing-{width}.png"), full_page=False)
                     if width == 1440:
                         page.screenshot(path=str(artifacts / "landing-full.png"), full_page=True)
                         page.locator("#replay").screenshot(path=str(artifacts / "replay-desktop.png"))
+                    # Primary connection CTA and home nav are keyboard accessible.
+                    page.get_by_role("link", name="Connect your agent").focus()
+                    page.keyboard.press("Enter")
+                    assert page.evaluate("location.hash") == "#connect"
+                    page.locator(".brand").click()
+                    assert page.evaluate("location.hash") == "#top"
                     # One-click no-inference trial and keyboard navigation.
-                    page.get_by_role("button", name="See a failed test").focus()
+                    page.get_by_role("button", name="Try the demo").focus()
                     page.keyboard.press("Enter")
                     assert page.locator("#reference-result").inner_text() == "PASS"
                     assert page.locator("#scenario").evaluate("(e) => e === document.activeElement")
@@ -90,6 +104,11 @@ def verify():
                     page.get_by_label("Test case").select_option("missing-confirmation")
                     if width == 390:
                         page.locator("#replay .console").screenshot(path=str(artifacts / "replay-mobile.png"))
+                    # Clicking the hero after another selection returns to the real failing example.
+                    page.get_by_label("Test case").select_option("approved-card")
+                    page.get_by_role("button", name="Try the demo").click()
+                    assert page.locator("#scenario").input_value() == "missing-confirmation"
+                    assert page.locator("#candidate-result").inner_text() == "FAIL"
                     # Clipboard action is available without privileged app access; a fallback
                     # selects the command when the browser denies clipboard writes.
                     copy = page.locator('[data-copy="install-code"]')
@@ -106,7 +125,7 @@ def verify():
                 # trace and stops at its original verdict without server calls.
                 motion = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
                 motion.goto(url, wait_until="networkidle")
-                motion.get_by_role("button", name="See a failed test").click()
+                motion.get_by_role("button", name="Try the demo").click()
                 expect(motion.locator("#reference-result")).to_have_text("REPLAY", timeout=1500)
                 expect(motion.locator("#reference-result")).to_have_text("PASS", timeout=4000)
                 expect(motion.locator("#candidate-result")).to_have_text("FAIL")
