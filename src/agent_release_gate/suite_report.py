@@ -11,6 +11,10 @@ from .suite_mcp import SUPPORTED
 def verify(report_path, baseline_path):
     artifact, _ = load_report(report_path)
     baseline, baseline_hash = load_report(baseline_path)
+    return verify_loaded(artifact, baseline, baseline_hash)
+
+
+def verify_loaded(artifact, baseline, baseline_hash):
     if (not isinstance(artifact, dict) or set(artifact) != {
         "schema_version", "mode", "baseline_sha256", "candidate_reports", "gate", "release_authorized"
     } or artifact["schema_version"] != 1 or artifact["mode"] != "sequential_mcp_suite"

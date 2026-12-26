@@ -23,9 +23,12 @@ jobs:
       - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
       - run: uv sync --locked --python 3.12
       - run: bash integrations/rag/qualify.sh upstream-rag reports/rag
+      - run: bash integrations/rag/qualify_plan.sh upstream-rag reports/multi-domain
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: rag-release-evidence
-          path: reports/rag/
+          path: |
+            reports/rag/
+            reports/multi-domain/
           retention-days: 7
