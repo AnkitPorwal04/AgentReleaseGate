@@ -18,18 +18,22 @@ The trade-off is reproducibility over universal coverage: each business workflow
 
 ## Try it
 
-**[Browser demo](https://syedtashfin.github.io/AgentReleaseGate/):** replay 12 recorded test cases; no installation or API key.
+**Already using an AI agent with a terminal?** Give it the [AgentPrecheck skill](docs/site/assets/agentprecheck/SKILL.md). It can run the no-key sample for you and guide you through testing a separate candidate without touching your live profile.
 
-**Run the real local MCP demo (Git and [uv](https://docs.astral.sh/uv/getting-started/installation/)):**
+**[Browser demo](https://syedtashfin.github.io/AgentReleaseGate/):** replay 12 recorded cases without installation or an API key.
+
+**Run the real local sample (Git and [uv](https://docs.astral.sh/uv/getting-started/installation/)):**
 
 ```bash
 work=$(mktemp -d)
 git clone https://github.com/SyedTashfin/AgentReleaseGate.git "$work/gate"
 cd "$work/gate"
-bash try-agent.sh demo
+bash try-agent.sh sample
 ```
 
-Expected: two scripted controls pass. The first install downloads locked open-source packages; no model, API key, production service or real data is needed. Use the supported locked uv workflow, not generic pip installation ([temporary dependency compatibility notes](docs/dependency-risk.md)).
+Expected: a known-good scripted client qualifies 6/6 cases; the same suite blocks an intentional regression at 5/6. Both use a real MCP connection and independently checked synthetic state. Neither tests an AI model. The first install downloads locked open-source packages; no key, production service or real data is needed. Use the supported locked uv workflow, not generic pip installation ([dependency compatibility notes](docs/dependency-risk.md)).
+
+**Test your actual agent:** in a separate test environment, run the previously measured native Deep Agents integration with `bash try-agent.sh deepagents` (macOS, existing DeepSeek test key; provider charges may apply). The experimental `bash try-agent.sh claude-code` adapter uses your installed Claude Code CLI, a dedicated Anthropic test key, and invocation-local MCP tools; only the transport has been tested with a scripted control. For Hermes/other clients use the generated config or existing headless command; no automatic edits to a live agent profile. [Connection guide](docs/first-run.md).
 
 - **[First-run guide](docs/first-run.md):** connect your own agent or run a supported live agent trial.
 - **[Scripted quickstart](docs/quickstart.md):** reproduce a pass and a deliberate failure; no model required.

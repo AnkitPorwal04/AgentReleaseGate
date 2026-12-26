@@ -48,10 +48,28 @@ def verify():
                     assert page.locator(".intro-lead").inner_text() == "Test AI agent behavior before release."
                     assert "Formerly Agent Release Gate" in page.locator(".detail").inner_text()
                     assert page.locator(".brand").get_attribute("aria-label") == "AgentPrecheck home"
-                    assert page.locator(".first-command-title").inner_text() == "Run a local test"
-                    assert "bash try-agent.sh demo" in page.locator("#install-code").inner_text()
+                    assert page.locator(".first-command-title").inner_text() == "Run the no-key sample yourself"
+                    assert "bash try-agent.sh sample" in page.locator("#install-code").inner_text()
+                    assert not page.locator("#skill-prompt").is_visible()
+                    assert "Run its no-key sample in a fresh temporary checkout" in page.locator("#skill-prompt").text_content()
+                    copy_prompt = page.locator('[data-copy="skill-prompt"]')
+                    copy_prompt.focus()
+                    page.keyboard.press("Enter")
+                    expect(copy_prompt).to_have_text(re.compile(r"^(Copied|Selected)$"), timeout=2500)
+                    prompt_details = page.locator(".prompt-details")
+                    if not page.locator("#skill-prompt").is_visible():
+                        prompt_details.locator("summary").click()
+                    assert page.locator("#skill-prompt").is_visible()
+                    prompt_details.locator("summary").click()
+                    assert not page.locator("#skill-prompt").is_visible()
+                    assert "bash try-agent.sh claude-code" in page.locator("#claude-code").inner_text()
+                    with page.expect_download() as downloaded_skill:
+                        page.get_by_role("link", name="Download skill").click()
+                    assert Path(downloaded_skill.value.path()).read_bytes() == (SITE / "assets/agentprecheck/SKILL.md").read_bytes()
+                    page.locator("#top").scroll_into_view_if_needed()
+                    page.screenshot(path=str(artifacts / f"landing-{width}.png"), full_page=False)
                     assert page.locator("#evidence .evidence-row:not(.evidence-head)").count() == 7
-                    assert "bash try-agent.sh bridge-demo" in page.locator("#candidate-code").inner_text()
+                    assert "bash try-agent.sh bridge-demo" in page.locator("#bridge-code").text_content()
                     video = page.locator(".walkthrough video")
                     assert video.count() == 1
                     assert video.get_attribute("controls") is not None
@@ -62,7 +80,7 @@ def verify():
                     page.locator(".walkthrough-transcript summary").click()
                     assert page.locator(".walkthrough-transcript p").is_visible()
                     page.locator(".walkthrough-transcript summary").click()
-                    assert page.locator(".connection-options dt").count() == 3
+                    assert page.locator(".connection-card").count() == 3
 
                     assert "bash try-agent.sh connect" in page.locator("#candidate-code").inner_text()
                     assert "bash try-agent.sh deepagents" in page.locator("#live-code").inner_text()
@@ -79,7 +97,6 @@ def verify():
                     page.get_by_role("button", name="Play workflow").click()
                     assert page.locator("#pipeline-verdict").inner_text() == "BLOCKED"
                     assert page.locator("#pipeline-candidate").inner_text() == "3/3 events"
-                    page.screenshot(path=str(artifacts / f"landing-{width}.png"), full_page=False)
                     if width == 1440:
                         page.screenshot(path=str(artifacts / "landing-full.png"), full_page=True)
                         page.locator("#replay").screenshot(path=str(artifacts / "replay-desktop.png"))

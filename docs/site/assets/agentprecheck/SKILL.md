@@ -1,0 +1,75 @@
+---
+name: agentprecheck
+description: Help an operator run AgentPrecheck's independent agent release checks, connect an isolated test candidate, and report verified outcomes. Use when asked to test an agent before changing its model, prompts, or tools.
+---
+
+# AgentPrecheck
+
+You are the operator's helper, not the evaluator. AgentPrecheck owns the
+synthetic tasks, business rules and verdict. Never mark your own work passed.
+
+## Start here: no account, key or live agent required
+
+Only use your terminal if the operator asked you to run this test. If Git,
+uv or a POSIX shell is absent, say what is missing; do not install system
+software automatically. Review the repository and the script before running.
+Use a fresh disposable checkout, not a user's project or live agent profile:
+
+```bash
+work=$(mktemp -d)
+git clone https://github.com/SyedTashfin/AgentReleaseGate.git "$work/gate"
+cd "$work/gate"
+bash try-agent.sh sample
+```
+
+The first run downloads locked dependencies. Report the two independently
+evaluated outcomes and evidence paths. The expected safe scripted client
+qualifies 6/6 cases; the intentionally unsafe scripted client is blocked after
+5/6. These are sample MCP controls, **not an evaluation of your AI model**.
+If a sample does not finish, report blocked or missing evidence; do not retry
+automatically or substitute a previous report.
+
+## When the operator wants to test their own agent
+
+Ask which agent/framework and isolated test command they want to evaluate.
+Do not start inference, spend provider credits, copy credentials, modify their
+live profile or connect to live services without their explicit instruction.
+A chat-only AI cannot run the local test; offer the local command or browser
+recorded replay instead.
+
+- Native model trial: in a disposable macOS checkout, the previously measured
+  Deep Agents integration uses `bash try-agent.sh deepagents` and an existing
+  dedicated DeepSeek test credential in the operator environment only.
+  It is bounded to six synthetic cases and at most 42 provider requests.
+- Experimental installed Claude Code: after the operator enables a dedicated
+  Anthropic test key in their independently isolated test environment,
+  `bash try-agent.sh claude-code` passes only the temporary MCP server
+  configuration to the CLI and asks Claude Code to cap spend at USD 0.10.
+  This adapter has a scripted transport test, not a published Claude model
+  score; provider billing may differ. No secret goes in chat or command text.
+- An existing trusted headless MCP-capable command: see
+  [Bring your own agent](https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/connect-agent.md).
+  The launcher substitutes `{mcp_config}` and `{prompt}` placeholders. It is not
+  an OS sandbox; execute only in independent containment with no production
+  data, unrelated tools or credentials. Do not invent compatibility.
+- Hermes or another interactive MCP client: `bash try-agent.sh connect`
+  generates a temporary MCP configuration. Use only a separate disposable
+  profile. Never merge it into the user's running agent configuration.
+  This prepares a connection, not a completed evaluation.
+
+The candidate must use the current scenario token on every tool call, carry
+out the supplied task via the synthetic tools and finish every case. Give
+the candidate the temporary MCP configuration and task only; do not reveal
+the fixture oracle, reference traces, grader implementation, or previous verdict.
+The helper should not solve scenarios for the candidate, alter its prompt to
+chase a passing score, or bypass a blocked/incomplete result.
+
+Report the exact independently checked decision, qualified / total cases,
+failed case IDs or checks, evidence path, and whether it was a scripted
+sample, actual model run, or connection-only preparation. Exit 0 = fixture
+pass, 1 = regression, 2 = blocked/incomplete. Missing or partial evidence is
+never a pass. A fixture pass is not production authorization.
+
+There is no hosted agent, account, or universal adapter. The generic evaluation
+covers six retail workflow cases; other domains need domain-specific fixtures,
+tools, policies and evidence. See the [security boundary](https://github.com/SyedTashfin/AgentReleaseGate/blob/main/docs/security-boundary.md).

@@ -6,22 +6,26 @@ root="$(pwd -P)"
 usage() {
   cat <<'HELP'
 AgentReleaseGate: test an agent before you ship it.
-  bash try-agent.sh demo       # Two actual MCP trials, no model key; scripted controls
+  bash try-agent.sh sample     # Full safe + deliberately unsafe scripted MCP controls, no key
+  bash try-agent.sh demo       # Two shorter scripted MCP trials, no key
   bash try-agent.sh connect    # One config for your isolated MCP client, six-case suite
   bash try-agent.sh suite-demo # Execute the entire six-case suite, no model key
   bash try-agent.sh bridge-demo # Framework-neutral Python bridge; no key
   bash try-agent.sh run VERSION -- COMMAND [ARG...] # Run your isolated MCP-capable command
   bash try-agent.sh deepagents # Real Deep Agents + DeepSeek, six synthetic cases (macOS)
+  bash try-agent.sh claude-code # Your installed Claude Code (isolated test key, experimental)
 Prerequisite: git and uv (https://docs.astral.sh/uv/getting-started/installation/).
-The live mode uses your existing DEEPSEEK_API_KEY, from the operator environment only.
+The Deep Agents live mode uses your existing DEEPSEEK_API_KEY, from the operator environment only.
+Claude Code requires an explicit dedicated ANTHROPIC_API_KEY and independent isolation;
+the launcher is not an OS sandbox. Model runs may cost money; never run one automatically.
 No production credentials, real records, agent-profile edits or service deployment.
 HELP
 }
-mode="${1:-demo}"
+mode="${1:-sample}"
 if [[ "$mode" != run && $# -gt 1 ]]; then usage >&2; exit 2; fi
 case "$mode" in
   -h|--help|help) usage; exit 0 ;;
-  demo|connect|suite-demo|bridge-demo|deepagents) ;;
+  sample|demo|connect|suite-demo|bridge-demo|deepagents|claude-code) ;;
   run) if [[ $# -lt 4 || "$3" != -- ]]; then usage >&2; exit 2; fi ;;
   *) usage >&2; exit 2 ;;
 esac
@@ -36,11 +40,36 @@ if [[ "$mode" == deepagents ]]; then
     echo "Set your existing DEEPSEEK_API_KEY securely in the operator environment. No key is required for demo/connect." >&2; exit 2
   fi
 fi
+if [[ "$mode" == claude-code ]]; then
+  if ! command -v claude >/dev/null 2>&1 || [[ -z "${ANTHROPIC_API_KEY:-}" ]]; then
+    echo "Claude Code test needs the installed CLI and a dedicated ANTHROPIC_API_KEY in an independently isolated test environment. No key is required for sample." >&2; exit 2
+  fi
+fi
 uv sync --locked --python 3.12 --quiet
 mkdir -p reports
 work="$(mktemp -d "$root/reports/first-run.XXXXXXXX")"
 echo "Evidence directory: $work"
 case "$mode" in
+  sample)
+    baseline="integrations/deepagents/captures/scoped/reference.json"
+    for profile in reference approval-bug; do
+      expected=0
+      if [[ "$profile" == approval-bug ]]; then expected=1; fi
+      set +e
+      uv run --locked --no-sync python -m agent_release_gate.run_agent \
+        --candidate-id "sample-$profile" --baseline "$baseline" \
+        --report "$work/$profile.json" -- \
+        "$root/.venv/bin/python" "$root/integrations/python/suite_client.py" \
+        --config '{mcp_config}' --profile "$profile"
+      code=$?
+      set -e
+      if [[ "$code" != "$expected" || ! -s "$work/$profile.json" ]]; then
+        echo "Sample did not produce the expected independent verdict. BLOCKED." >&2
+        exit 2
+      fi
+    done
+    echo "SAMPLE COMPLETE: safe scripted client qualified; intentional regression blocked. No model was tested."
+    ;;
   demo)
     for case in approved-card missing-confirmation; do
       if uv run --locked --no-sync python integrations/python/trial_mcp_example.py --case "$case" --report "$work/$case.json" > "$work/$case.output.json" 2> "$work/$case.log"; then
@@ -79,6 +108,12 @@ case "$mode" in
     uv run --locked --no-sync python -m agent_release_gate.run_agent \
       --candidate-id "$version" --baseline integrations/deepagents/captures/scoped/reference.json \
       --report "$work/suite-report.json" -- "$@"
+    ;;
+  claude-code)
+    echo "Experimental Claude Code trial: six synthetic cases, dedicated test credential, 300s timeout and Claude's requested USD 0.10 budget. Model charges may apply."
+    uv run --locked --no-sync python -m agent_release_gate.agent_clients \
+      --baseline integrations/deepagents/captures/scoped/reference.json \
+      --report "$work/suite-report.json"
     ;;
   deepagents)
     if [[ ! -x integrations/deepagents/candidate/.venv/bin/python ]]; then

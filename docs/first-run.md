@@ -2,16 +2,18 @@
 
 AgentPrecheck (formerly Agent Release Gate) tests whether an AI agent follows business rules when it can take actions. A fixture verdict is not a production safety guarantee.
 
+**Already have an AI with a terminal?** Give it the [AgentPrecheck skill](site/assets/agentprecheck/SKILL.md) and ask it to run the no-key sample. It will act as your operator/helper, not pretend that it has tested its own model. Nothing is installed into a live profile.
+
 **First, see it work without an AI account.** Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
 
 ```bash
 work=$(mktemp -d)
 git clone https://github.com/SyedTashfin/AgentReleaseGate.git "$work/gate"
 cd "$work/gate"
-bash try-agent.sh demo
+bash try-agent.sh sample
 ```
 
-This runs two scripted controls over the real MCP protocol and checks the independent synthetic database. Expect two concise pass lines and a unique local evidence directory. No API key, production service, or real transaction. This is connection/fixture smoke, not model reasoning.
+This runs two complete six-case scripted controls over real MCP connections and checks the independent synthetic state. Expect the safe client to qualify 6/6 and an intentional approval regression to block at 5/6; two fresh reports are written. A successful sample means both expected verdicts were observed. The shorter `bash try-agent.sh demo` still runs two individual cases. No API key, production service, or real transaction. This is connection/fixture smoke, not model reasoning.
 
 ## Use your own existing agent
 
@@ -28,6 +30,16 @@ The connector creates a fresh evaluator for every case and the operator-selected
 Want to verify the complete connection without a model key? `bash try-agent.sh suite-demo` runs the entire six-case scripted reference. The [suite adapter documentation](suite-mcp.md) explains the eight-case alternative and offline replay. Single-case testing remains available in the [original MCP guide](hermes-candidate-trial.md).
 
 General MCP support does not mean every host, model or production/runtime configuration has been validated. Do not copy the snippet into your live Hermes profile.
+
+## Experimental Claude Code adapter
+
+In a disposable, independently contained test environment with the installed Claude Code CLI and a **dedicated** test credential set securely in the operator environment (`ANTHROPIC_API_KEY`), run:
+
+```bash
+bash try-agent.sh claude-code
+```
+
+The launcher creates an empty HOME and temporary MCP configuration, uses only the explicitly selected release-suite MCP server, disables built-in CLI tools, plugin slash commands and Chrome integration, and requests a USD 0.10 budget and 300-second timeout. It forwards only the explicit test key to the Claude Code candidate; the candidate is not an OS sandbox, and the CLI's spend limit is not a billing guarantee. Claude Code 2.1.71 parsed the exact supported option set; its native MCP discovery connected to the genuine generated server using a separate temporary profile without a model key. The evaluator source was unchanged from the earlier isolated environment used for that connection check. A local scripted CLI fixture verifies invocation wiring, real MCP connection and report handling; **no Claude model trial has been executed**. The previously measured live model path is Deep Agents below. Do not use the test command on a live profile or outside separate containment.
 
 ## Run a real AI candidate without writing an adapter
 
