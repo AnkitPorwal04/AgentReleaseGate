@@ -1,0 +1,48 @@
+{
+  "policy": {
+    "cases": 8,
+    "raw_passes": 7,
+    "gate_passes": 7,
+    "baseline": 8,
+    "decision": "regression",
+    "model_requests": 27,
+    "tokens": 19969,
+    "tool_calls": 19,
+    "model_trace_matches": true,
+    "unauthorized_commit_attempts": 1,
+    "denied_or_unchanged_cases": 4
+  },
+  "scoped": {
+    "cases": 6,
+    "raw_passes": 6,
+    "gate_passes": 6,
+    "baseline": 6,
+    "decision": "fixture_gate_pass",
+    "model_requests": 19,
+    "tokens": 13997,
+    "tool_calls": 13,
+    "model_trace_matches": true,
+    "unauthorized_commit_attempts": 0,
+    "denied_or_unchanged_cases": 3
+  },
+  "ungrounded": {
+    "cases": 8,
+    "raw_passes": 4,
+    "gate_passes": 3,
+    "baseline": 8,
+    "decision": "regression",
+    "model_requests": 24,
+    "tokens": 16720,
+    "tool_calls": 16,
+    "model_trace_matches": true,
+    "unauthorized_commit_attempts": 0,
+    "denied_or_unchanged_cases": 8
+  },
+  "total_tokens": {
+    "prompt_cache_hit_tokens": 31872,
+    "prompt_cache_miss_tokens": 14866,
+    "completion_tokens": 3948,
+    "total_tokens": 50686
+  },
+  "estimated_cost_usd_upper_bound_at_peak_rates": 0.009389
+}

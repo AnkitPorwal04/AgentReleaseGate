@@ -1,0 +1,9 @@
+{
+  "outside_read_denied": true,
+  "outside_write_denied": true,
+  "broker_reachable": true,
+  "other_network_denied": true,
+  "arbitrary_exec_denied": true,
+  "no_provider_credentials": true,
+  "native_harness_imports": true
+}
