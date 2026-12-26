@@ -61,11 +61,25 @@ candidate was **not installed or executed on the developer's production device**
 - The vendor's own published advisory list was also examined, not just
   Dependabot. One old advisory,
   [GHSA-mpqq-3cc5-fgh2](https://github.com/BerriAI/litellm/security/advisories/GHSA-mpqq-3cc5-fgh2),
-  gives an open-ended range `>=1.86.0` but identifies 1.86.3 as patched. Its
+  is recorded as low severity and gives an open-ended range `>=1.86.0` but identifies 1.86.3 as patched. Its
   inconsistent metadata prevents an unqualified assertion that the vendor
   list has no matches; its scope is proxy authorization-failure logging,
-  not AgentReleaseGate's offline retail operations. Do not ignore this
+  not AgentPrecheck's offline retail operations. Do not ignore this
   discrepancy or infer that previously exposed keys are safe.
+  Independent review of the verified Linux release wheel found
+  `redact_logged_api_key` hashing the normalized key and called by the
+  spend-log row builder, metadata cleanup and database spend-update writer.
+  That matches the described correction; the project does not execute or
+  validate LiteLLM's proxy authorization-failure logging runtime.
+- After both independently merged pytest fixes, the same compatibility
+  change was rebased onto main and the four locked environments audited
+  without installing this candidate on the developer device. The root
+  (130 audited package versions), AgentDojo (73), AgentTwin (39) and
+  Deep Agents (60 requirements found by OSV Scanner) returned no matching
+  advisories in those scans. The earlier hosted candidate at
+  [75cb23c8](https://github.com/SyedTashfin/AgentReleaseGate/commit/75cb23c8de12fb3442ae10719a88c6cbb9421cff)
+  also passed the ordinary integration checks. Neither the earlier hosted
+  run nor offline advisory lookups substitute for the current full CI.
 - The targeted resolver changed only LiteLLM and required dependencies:
   four additions (cachetools, h2, hpack, hyperframe), importlib-metadata and
   tokenizers constraints, and deletion of the now-unused lazy-importer.
