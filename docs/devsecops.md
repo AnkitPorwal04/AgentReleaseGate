@@ -30,8 +30,9 @@ agent secrets or customer data into fixtures or artifacts.
 
 The six integration checks run on every pull request and push to main:
 
-- `deterministic`: full Python test suite, positive and deliberately regressed
-  cases, independent replay, detection and historical evidence consistency.
+- `deterministic`: full Python test suite including the offline OpenAI Agents SDK
+  controls and cancellation test, independent replay, detection and historical
+  evidence consistency.
 - `scripted-access`: AgentTwin scripted access integration.
 - `onboarding`: first-run demo, candidate MCP and full suite/bridge smoke tests.
 - `workspace`: native AgentDojo workspace qualification and negative controls.
@@ -60,7 +61,7 @@ uvx --from ruff==0.15.0 ruff format --check scripts/verify_pages_gate.py tests/t
 uv run --locked pytest -q
 ```
 
-The required, pinned `dependency-audit` workflow audits the three `uv.lock` environments
+The required, pinned `dependency-audit` workflow audits the four `uv.lock` environments
 with uv's OSV-backed audit and the Deep Agents requirements lock with a
 checksum-verified OSV scanner. It runs on PRs, pushes and weekly; an advisory or
 unavailable audit is a failing result, with JSON evidence retained seven days.
