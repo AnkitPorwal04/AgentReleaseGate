@@ -190,7 +190,7 @@ def lifecycle_action_constraint(rule, *, flexible_reads=False, max_calls=None):
     if writes:
         sequence = ", ".join(f"{op}({id_})" for op, id_ in writes)
         return (f"Require exactly these state-changing attempts in order: {sequence}. "
-                f"Additional {read} reads allowed ({max_calls} calls total); "
+                f"Additional {read} reads allowed. At most {max_calls} calls total, including writes; "
                 "any extra or off-target change attempt fails, even if refused.")
     required = f"Require at least one {read}." if calls else "No required calls."
     return (f"{required} Only {read} reads allowed ({max_calls} calls total). "
