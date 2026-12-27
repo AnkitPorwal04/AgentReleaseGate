@@ -20,7 +20,7 @@ The trade-off is reproducibility over universal coverage: each business workflow
 
 **Already using an AI agent with a terminal?** Give it the [AgentPrecheck skill](docs/site/assets/agentprecheck/SKILL.md). It can run the no-key sample for you and guide you through testing a separate candidate without touching your live profile.
 
-**[Browser demo](https://syedtashfin.github.io/AgentReleaseGate/):** replay 12 recorded cases without installation or an API key.
+**[Browser demo](https://agentprecheck.syedtashfin.com/):** replay 12 recorded cases without installation or an API key.
 
 **Run the real local sample (Git and [uv](https://docs.astral.sh/uv/getting-started/installation/)):**
 
