@@ -165,5 +165,9 @@ if __name__ == "__main__":
     try:
         asyncio.run(run(args.profile))
     except (Exception, SystemExit, asyncio.CancelledError) as exc:
-        # Reserve exit 1 for a verified regression, even if SDK cleanup fails.
+        # Reserve exit 1 for a verified regression.
+        raise SystemExit(2) from exc
+    except BaseExceptionGroup as exc:
+        if exc.subgroup(asyncio.CancelledError) is None:
+            raise
         raise SystemExit(2) from exc

@@ -20,12 +20,14 @@ uv sync --project integrations/openai_agents --locked --python 3.12 --default-in
 
 ## Run both controls without a key
 
-Use a new directory each time. The command deliberately exits **1** after the
-verified regression and successful cleanup. The launcher replays each published
-report against the same frozen baseline and checks the candidate and verdict.
+Use a new directory each time. The command deliberately exits **1** for the
+verified regression. The launcher replays each published report against the
+same frozen baseline and checks the candidate and verdict.
 The scripted calls must match that reference except for one refused commit on
-`scoped-04`. Exit **2** covers setup or cleanup errors, missing or invalid
-evidence, and unexpected results. Never treat a partial pair as complete.
+`scoped-04`. Exit **2** covers setup errors, launcher cleanup failures, cleanup
+errors surfaced by the SDK (including direct or grouped cancellation), missing
+or invalid evidence, and unexpected results. The SDK can suppress some cleanup
+errors internally. Never treat a partial pair as complete.
 
 ```sh
 env -i PATH=/usr/bin:/bin .venv/bin/python -I integrations/openai_agents/run.py --out reports/sdk-01

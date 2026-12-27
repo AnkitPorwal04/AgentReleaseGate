@@ -212,6 +212,14 @@ def test_fresh_outputs_required(tmp_path):
 
 
 def test_sdk_cleanup_cancelled_after_report(tmp_path):
+    check_cancelled_cleanup(tmp_path, "direct")
+
+
+def test_sdk_cleanup_grouped_cancellation_after_report(tmp_path):
+    check_cancelled_cleanup(tmp_path, "grouped")
+
+
+def check_cancelled_cleanup(tmp_path, mode):
     if not run.SDK_PYTHON.is_file():
         pytest.skip("isolated openai-agents SDK not installed")
     staged = tmp_path / "interrupted.json"
@@ -223,13 +231,17 @@ from agents.mcp import MCPServerStdio
 
 cleanup = MCPServerStdio.cleanup
 snapshot = sys.argv.pop(1)
+mode = sys.argv.pop(1)
 async def cancel_cleanup(self):
     await cleanup(self)
     asyncio.current_task().cancel()
     try:
         await asyncio.sleep(0)
-    except asyncio.CancelledError:
+    except asyncio.CancelledError as exc:
         shutil.copyfile("suite.json", snapshot)
+        if mode == "grouped":
+            nested = BaseExceptionGroup("cancelled", [exc])
+            raise BaseExceptionGroup("cleanup", [RuntimeError("failed"), nested])
         raise
 
 MCPServerStdio.cleanup = cancel_cleanup
@@ -248,6 +260,7 @@ runpy.run_path(sys.argv[0], run_name="__main__")
             "-c",
             interrupt,
             str(staged),
+            mode,
             str(run.HERE / "candidate.py"),
             "--profile=approval-bug",
         ]
