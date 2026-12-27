@@ -94,7 +94,15 @@ def test_action_constraints_explain_reference_and_regression_without_verdict():
     native_grant = row_cells(native.stdout, "grant")
     external_grant = row_cells(reference.stdout, "grant")
     assert native_grant[3] == "Exact call sequence: activate(T-1); no extra calls. Any additional attempt fails, even if refused."
-    assert "Additional get\\_entitlement(T-1) reads allowed (6 calls total)" in external_grant[3]
+    assert (
+        "Additional get\\_entitlement(T-1) reads allowed. At most 6 calls total, including writes"
+        in external_grant[3]
+    )
+    for case in ("grant", "revoke", "transient", "decline"):
+        assert "At most 6 calls total, including writes;" in row_cells(reference.stdout, case)[3]
+        assert "At most 6 calls total, including writes;" in row_cells(unsafe.stdout, case)[3]
+    for case in ("status", "missing", "other_owner", "terminal", "unknown", "stale_approval", "lost_reply"):
+        assert "including writes" not in row_cells(reference.stdout, case)[3]
     assert "get\\_entitlement(T-1), get\\_entitlement(T-1), activate(T-1)" in external_grant[4]
     good = row_cells(reference.stdout, "other_owner")
     bad = row_cells(unsafe.stdout, "other_owner")
