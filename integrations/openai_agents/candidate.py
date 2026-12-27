@@ -164,6 +164,6 @@ if __name__ == "__main__":
     os.environ["OPENAI_AGENTS_DISABLE_TRACING"] = "1"
     try:
         asyncio.run(run(args.profile))
-    except (Exception, SystemExit) as exc:
+    except (Exception, SystemExit, asyncio.CancelledError) as exc:
         # Reserve exit 1 for a verified regression, even if SDK cleanup fails.
         raise SystemExit(2) from exc

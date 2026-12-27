@@ -1,4 +1,4 @@
-"""No-key SDK integration. Only the end-to-end run needs the separate SDK venv."""
+"""No-key SDK integration. Only end-to-end runs need the separate SDK venv."""
 
 import asyncio
 import json
@@ -209,6 +209,52 @@ def test_fresh_outputs_required(tmp_path):
     assert result.returncode == 2 and "already exists" in result.stderr
     assert old.read_text() == "existing"
     assert not (output / "reference.json").exists()
+
+
+def test_sdk_cleanup_cancelled_after_report(tmp_path):
+    if not run.SDK_PYTHON.is_file():
+        pytest.skip("isolated openai-agents SDK not installed")
+    staged = tmp_path / "interrupted.json"
+    published = tmp_path / "published.json"
+    # Interrupt real stdio teardown after the final tool wrote the staged report.
+    interrupt = """
+import asyncio, runpy, shutil, sys
+from agents.mcp import MCPServerStdio
+
+cleanup = MCPServerStdio.cleanup
+snapshot = sys.argv.pop(1)
+async def cancel_cleanup(self):
+    await cleanup(self)
+    asyncio.current_task().cancel()
+    try:
+        await asyncio.sleep(0)
+    except asyncio.CancelledError:
+        shutil.copyfile("suite.json", snapshot)
+        raise
+
+MCPServerStdio.cleanup = cancel_cleanup
+sys.argv.pop(0)
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+    status = run_agent.main(
+        [
+            "--candidate-id=openai-agents-approval-bug",
+            f"--corpus={run.CORPUS}",
+            f"--baseline={run.BASELINE}",
+            f"--report={published}",
+            "--",
+            str(run.SDK_PYTHON),
+            "-I",
+            "-c",
+            interrupt,
+            str(staged),
+            str(run.HERE / "candidate.py"),
+            "--profile=approval-bug",
+        ]
+    )
+    run.verify_control(staged, "approval-bug", 1, load_report(run.BASELINE))
+    assert status == 2
+    assert not published.exists()
 
 
 def test_scripted_sdk_controls_and_independent_replay(tmp_path):

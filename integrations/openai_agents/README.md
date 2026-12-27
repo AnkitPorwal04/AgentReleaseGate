@@ -8,15 +8,14 @@ and a specific policy failure. It measures no model accuracy.
 
 ## Prepare once
 
-Start at the repository root on POSIX with the [locked Python 3.12 environment](../../docs/quickstart.md)
-already in `.venv`. Provision the candidate separately using
-[openai-agents 0.30.0](https://pypi.org/project/openai-agents/0.30.0/) and
-[mcp 1.30.0](https://pypi.org/project/mcp/1.30.0/).
-Only this setup step needs packages.
+Start at the repository root on Linux or macOS with the [locked Python 3.12 environment](../../docs/quickstart.md)
+already in `.venv`. The separate SDK lock pins
+[openai-agents 0.30.0](https://pypi.org/project/openai-agents/0.30.0/),
+[mcp 1.30.0](https://pypi.org/project/mcp/1.30.0/) and their dependencies.
+Only setup needs packages.
 
 ```sh
-uv venv --python 3.12 integrations/openai_agents/.venv
-uv pip install --python integrations/openai_agents/.venv/bin/python -r integrations/openai_agents/requirements.txt
+uv sync --project integrations/openai_agents --locked --python 3.12 --default-index https://pypi.org/simple --no-build
 ```
 
 ## Run both controls without a key
@@ -55,8 +54,8 @@ disposable environment without credentials. These controls provide no OS sandbox
 .venv/bin/python -m pytest -q -rs tests/test_openai_agents.py
 ```
 
-The end-to-end test requires the isolated environment. A skip means the SDK run
-remains unverified. To [replay](../../docs/suite-mcp.md) either report without the SDK,
+CI requires both the control pair and the cancellation test to pass. A local skip
+means the SDK run remains unverified. To [replay](../../docs/suite-mcp.md) either report without the SDK,
 run the following with the corresponding filename.
 
 ```sh
