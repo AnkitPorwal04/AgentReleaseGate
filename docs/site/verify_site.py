@@ -44,9 +44,14 @@ def verify():
                     page.on("console", lambda message: errors.append(message.text) if message.type in ("error", "warning") else None)
                     page.goto(url, wait_until="networkidle")
                     assert page.title() == "AgentPrecheck — Test AI agent behavior before release"
-                    assert page.locator("h1").inner_text() == "AgentPrecheck"
-                    assert page.locator(".intro-lead").inner_text() == "Test AI agent behavior before release."
-                    assert "Formerly Agent Release Gate" in page.locator(".detail").inner_text()
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://agentprecheck.syedtashfin.com/"
+                    assert page.locator('link[rel="apple-touch-icon"]').get_attribute("href") == "assets/apple-touch-icon.png"
+                    assert page.locator("h1").inner_text() == "Test your AI agent before it goes live."
+                    assert "clear pass or block" in page.locator(".intro-lead").inner_text()
+                    assert page.locator(".report-outcome strong").inner_text() == "Release blocked"
+                    assert "synthetic store" in page.locator(".hero-report-footer").inner_text()
+                    assert not page.locator("#install-code").is_visible()
+                    assert page.locator("#replay").evaluate("(e) => e.offsetTop") < page.locator("#connect").evaluate("(e) => e.offsetTop")
                     assert page.locator(".brand").get_attribute("aria-label") == "AgentPrecheck home"
                     assert page.locator(".first-command-title").inner_text() == "Run the no-key sample yourself"
                     assert "bash try-agent.sh sample" in page.locator("#install-code").inner_text()
@@ -66,7 +71,7 @@ def verify():
                     with page.expect_download() as downloaded_skill:
                         page.get_by_role("link", name="Download skill").click()
                     assert Path(downloaded_skill.value.path()).read_bytes() == (SITE / "assets/agentprecheck/SKILL.md").read_bytes()
-                    page.locator("#top").scroll_into_view_if_needed()
+                    page.evaluate("window.scrollTo(0, 0)")
                     page.screenshot(path=str(artifacts / f"landing-{width}.png"), full_page=False)
                     assert page.locator("#evidence .evidence-row:not(.evidence-head)").count() == 7
                     assert "bash try-agent.sh bridge-demo" in page.locator("#bridge-code").text_content()
@@ -112,8 +117,9 @@ def verify():
                     assert page.locator("#reference-result").inner_text() == "PASS"
                     assert page.locator("#scenario").evaluate("(e) => e === document.activeElement")
                     # Use its visible navigation and test the playback actions.
-                    page.get_by_role("navigation").get_by_role("link", name="Demo").click()
-                    assert page.evaluate("location.hash") == "#replay"
+                    if width == 1440:
+                        page.get_by_role("navigation").get_by_role("link", name="Demo").click()
+                        assert page.evaluate("location.hash") == "#replay"
                     page.get_by_role("button", name="Start over").click()
                     assert page.locator("#reference-result").inner_text() == "REPLAY"
                     assert "Playback event 0" in page.locator("#replay-note").inner_text()
@@ -149,6 +155,8 @@ def verify():
                     assert page.locator("#candidate-result").inner_text() == "FAIL"
                     # Clipboard action is available without privileged app access; a fallback
                     # selects the command when the browser denies clipboard writes.
+                    page.locator(".terminal-start summary").click()
+                    assert page.locator("#install-code").is_visible()
                     copy = page.locator('[data-copy="install-code"]')
                     copy.focus()
                     page.keyboard.press("Enter")

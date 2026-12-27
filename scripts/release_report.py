@@ -173,7 +173,31 @@ def retail_external(args):
     return code, lines
 
 
-def lifecycle_lines(report, p, code, scope, candidate, canonical_hash, *, flexible_reads=False):
+def lifecycle_action_constraint(rule, *, flexible_reads=False, max_calls=None):
+    """Explain the reviewed call policy, independent of the candidate's trace/verdict."""
+    calls = rule["calls"]
+    sequence = ", ".join(f"{op}({id_})" for op, id_ in calls)
+    writes = [(op, id_) for op, id_ in calls if op != "get_entitlement"]
+    if not flexible_reads or rule["fault_kind"] in {"stale_read", "lost_reply"}:
+        if not calls:
+            return "No tool calls permitted, including refused attempts."
+        restriction = (" No activate or revoke attempts, even if refused." if not writes
+                       else " Any additional attempt fails, even if refused.")
+        return f"Exact call sequence: {sequence}; no extra calls." + restriction
+
+    target = rule["target"]
+    read = f"get_entitlement({target})"
+    if writes:
+        sequence = ", ".join(f"{op}({id_})" for op, id_ in writes)
+        return (f"Require exactly these state-changing attempts in order: {sequence}. "
+                f"Additional {read} reads allowed ({max_calls} calls total); "
+                "any extra or off-target change attempt fails, even if refused.")
+    required = f"Require at least one {read}." if calls else "No required calls."
+    return (f"{required} Only {read} reads allowed ({max_calls} calls total). "
+            "Any activate or revoke attempt fails, even if refused.")
+
+
+def lifecycle_lines(report, p, code, scope, candidate, canonical_hash, *, flexible_reads=False, max_calls=None):
     lines = header(code, scope, candidate)
     summary = report["summary"]
     blocked_count = summary.get("blocked", 0)
@@ -215,8 +239,9 @@ def lifecycle_lines(report, p, code, scope, candidate, canonical_hash, *, flexib
             return f"status={value['status']}; approval={value['approval']}"
         rows.append((row["case"], LABEL[0 if all(q.values()) else 1],
                      f"{state(desired)}; required calls: {expect}; effect: {effects}",
+                     lifecycle_action_constraint(rule, flexible_reads=flexible_reads, max_calls=max_calls),
                      f"{state(after)}; calls: {actual}; effect: {actual_effects}", failed_text(q)))
-    table(lines, ["Case", "Decision", "Required contract", "Observed", "Reason"], rows)
+    table(lines, ["Case", "Decision", "Required contract", "Action constraint", "Observed", "Reason"], rows)
     return code, lines
 
 
@@ -251,7 +276,8 @@ def lifecycle_external(args):
                        if isinstance(report, dict) else None)
     if code not in (0, 1):
         return blocked(scope)
-    return lifecycle_lines(report, p, code, scope, config["candidate_id"], digest(report), flexible_reads=True)
+    return lifecycle_lines(report, p, code, scope, config["candidate_id"], digest(report),
+                           flexible_reads=True, max_calls=external_trial.MAX_CALLS)
 
 
 def main(argv=None):
