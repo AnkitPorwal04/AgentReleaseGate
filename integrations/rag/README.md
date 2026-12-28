@@ -71,6 +71,48 @@ curtain). The answer text stays correct in every control.
 | Both pages lost | 2/2 → 0/2 | 1 | 1 |
 | Baseline already misses one | 1/2 → 1/2 (default), 1/2 → 2/2 (required) | 0 | 2 |
 
+### Different rules in one corpus
+
+Some questions need every annotated page, while others can be answered from any one of
+them. Set the rule per question with `--page-policy`:
+
+```json
+{
+  "schema_version": 1,
+  "baseline_sha256": "<output of sha256sum baseline.jsonl>",
+  "questions": {"Q007": "all", "Q008": "any"}
+}
+```
+
+Question IDs are assigned by row order in the baseline (Q001 is its first row), so a
+policy is valid for one exact baseline file. If the baseline changes in any way,
+including its row order, the gate exits 2 until you check the IDs and update
+`baseline_sha256`. Candidate rows can be in any order.
+
+- `all`: losing a reference page exits 1, and a baseline that misses one exits 2.
+- `any`: one reference page is enough, so using a different one is not a loss.
+- Questions not listed keep the default: a partial loss is reported only, and losing
+  every page still fails.
+
+Unknown or duplicate IDs and any other value exit 2 without a JSON report. The option
+cannot be combined with `--require-all-pages`. The report shows each question's rule in
+`evidence_coverage`.
+
+`handbook-v1/either-page.jsonl` adds Q008, whose answer (curtain) is on both page 3 and
+page 4. These controls use the rules above:
+
+| Control | Q007 (`all`), baseline → candidate | Q008 (`any`), baseline → candidate | Exit |
+|---|---|---|---:|
+| All pages found | 2/2 → 2/2 | 2/2 → 2/2 | 0 |
+| Alternative page only | 2/2 → 2/2 | 2/2 → 1/2 | 0 |
+| Baseline uses the other alternative | 2/2 → 2/2 | page 4 → page 3 | 0 |
+| Required page lost | 2/2 → 1/2 | 2/2 → 1/2 | 1, only Q007 fails |
+| Both alternatives lost | 2/2 → 2/2 | 2/2 → 0/2 | 1, only Q008 fails |
+| Baseline misses a required page | 1/2 → 2/2 | 1/2 → 2/2 | 2 |
+
+Swapping the last two baseline rows exits 2 with the old policy. A policy written for the
+new order reports the same lost page as before, now under Q008.
+
 These are authored examples of exact output and page retrieval. No inference or semantic judgment is involved.
 
 ## Evaluate your own recorded pair
@@ -81,6 +123,7 @@ uv run --locked python integrations/rag/qualify.py \
   --pages handbook.txt --out reports/rag-release.json
 ```
 
-Add `--require-all-pages` if every annotated reference page is needed for its answer.
+Add `--require-all-pages` if every annotated reference page is needed for its answer, or
+`--page-policy policy.json` to choose the rule per question.
 
 Use fresh paths. A complete valid regression records the upstream reasons; malformed/incomplete input never creates a passing artifact. A no-regression decision does not authorize deployment.
