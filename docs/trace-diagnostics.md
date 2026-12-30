@@ -1,7 +1,7 @@
 # Diagnose a recorded agent run (experimental)
 
 **Who this is for:** engineers who already have a runnable, tool-using agent and
-an OpenTelemetry GenAI trace export. If an agent fails a task, this gives a local
+an OpenTelemetry GenAI or OpenInference trace export. If an agent fails a task, this gives a local
 first look at where the recorded operation failed or repeated and whether
 resource telemetry is present. It is not a scanner of arbitrary chat windows
 or an installation inventory.
@@ -61,6 +61,34 @@ are ambiguous and totals are withheld. Missing, invalid or ambiguous values
 are unknown. Span-duration sums are not end-to-end wall-clock latency.
 Token counts come from instrumentation and may be estimates; monetary cost
 and total agent usage are not inferred.
+
+## OpenInference spans
+
+The same OTLP commands accept explicit [OpenInference span kinds](https://github.com/Arize-ai/openinference/blob/main/spec/general/span-kinds.md).
+`openinference.span.kind` must be `TOOL` or `AGENT` to contribute to the
+tool or agent counts. Both use the recorded OTLP status. Tool grouping uses
+`tool.name` and repeat detection can use `tool.id`. Neither `input.value`
+nor [`tool.parameters`](https://github.com/Arize-ai/openinference/blob/main/spec/attributes/semantic-conventions.md#tool)
+is used as a call argument. OpenInference token totals are not inferred.
+
+When both attributes are present, the diagnostic counts each span once under
+its GenAI operation. It accepts the pairs emitted by
+[OpenInference Python 0.1.51](https://github.com/Arize-ai/openinference/blob/python-openinference-instrumentation-v0.1.51/python/openinference-instrumentation/src/openinference/instrumentation/_genai_conversion.py#L242-L256).
+
+| `openinference.span.kind` | `gen_ai.operation.name` |
+| --- | --- |
+| `AGENT` | `invoke_agent` |
+| `TOOL` | `execute_tool` |
+| `LLM` | `chat` or `text_completion` |
+| `EMBEDDING` | `embeddings` |
+| `RETRIEVER` | `retrieval` |
+
+Other pairs and conflicting tool names or call IDs block the diagnostic.
+For example, GenAI `create_agent` and `invoke_workflow` remain supported on
+their own, but pairing either with `AGENT` is ambiguous. Unsupported
+OpenInference kinds without a GenAI operation are excluded with a warning
+when supported spans are present. The warning flags reported errors among
+the excluded spans. An export with no supported spans is blocked.
 
 ## What remains untested
 

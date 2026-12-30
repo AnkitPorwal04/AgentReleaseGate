@@ -42,7 +42,9 @@ def span(
     duration=20,
     extra=(),
 ):
-    attrs = [attr("gen_ai.operation.name", {"stringValue": operation})]
+    attrs = []
+    if operation is not None:
+        attrs.append(attr("gen_ai.operation.name", {"stringValue": operation}))
     if name is not None:
         attrs.append(attr("gen_ai.tool.name", {"stringValue": name}))
     if call_id is not None:
@@ -301,6 +303,194 @@ def test_malformed_blocked(raw, reason):
     assert result["reason"] == reason
     assert result["release_authorized"] is False
     assert result["scope"]["span_count"] == 0
+
+
+def test_openinference_tool_error_alone_and_with_native_success():
+    tool = span(
+        1,
+        None,
+        name=None,
+        code=2,
+        duration=None,
+        extra=[
+            attr("openinference.span.kind", {"stringValue": "TOOL"}),
+            attr("tool.name", {"stringValue": SECRET}),
+            attr("tool.id", {"stringValue": "private-call-id"}),
+            attr("tool.parameters", {"stringValue": SECRET}),
+            attr("input.value", {"stringValue": SECRET}),
+        ],
+    )
+    alone = analyze(tool)
+    assert alone["status"] == "DIAGNOSTIC_ONLY"
+    assert alone["tool_calls"]["reported_error_spans"] == 1
+    native = span(2, code=1, call_id="private-call-id")
+    mixed = diag.diagnose(jsonl(bundle(native), bundle(tool)), format="jsonl")
+    assert mixed["scope"]["genai_span_count"] == 2
+    (row,) = mixed["tool_calls"]["tools"]
+    assert row["evidence"] == [1, 2]
+    assert row["reported_ok_spans"] == row["reported_error_spans"] == 1
+    assert row["repeated_name_spans"] == 0  # Same call ID across conventions.
+    assert row["argument_comparable_spans"] == 0
+    assert row["latency"]["total_ns"] is None
+    assert mixed["model_calls"]["input_tokens"]["total"] is None
+    for private in (SECRET, "private-call-id", TRACE_1, tool["spanId"]):
+        assert private not in json.dumps(mixed)
+
+
+def test_openinference_agent_and_dual_labels_count_each_span_once():
+    agent = attr("openinference.span.kind", {"stringValue": "AGENT"})
+    tool = attr("openinference.span.kind", {"stringValue": "TOOL"})
+    report = analyze(
+        span(1, None, name=None, code=2, extra=[agent]),
+        span(2, "invoke_agent", name=None, extra=[agent]),
+        span(3, code=2, extra=[tool, attr("tool.name", {"stringValue": SECRET})]),
+        span(4, None, name=None, extra=[tool]),
+    )
+    assert report["scope"]["genai_span_count"] == 4
+    agents = report["operation_status"]["agent_spans"]
+    assert agents["observed_spans"] == 2
+    assert agents["evidence_error_ordinals"] == [1]
+    tools = report["tool_calls"]
+    assert tools["reported_error_spans"] == tools["unknown_name_spans"] == 1
+    assert tools["unset_or_missing_status_spans"] == 1
+    assert tools["tools"][0]["evidence"] == [3]
+
+
+def test_openinference_with_genai_agent_chat_and_tool():
+    report = analyze(
+        span(
+            1,
+            "invoke_agent",
+            name=None,
+            extra=[attr("openinference.span.kind", {"stringValue": "AGENT"})],
+        ),
+        span(
+            2,
+            "chat",
+            name=None,
+            parent=1,
+            kind=3,
+            code=1,
+            input_={"intValue": "12"},
+            extra=[
+                attr("openinference.span.kind", {"stringValue": "LLM"}),
+                attr("input.value", {"stringValue": SECRET}),
+            ],
+        ),
+        span(
+            3,
+            "execute_tool",
+            parent=1,
+            code=2,
+            extra=[
+                attr("openinference.span.kind", {"stringValue": "TOOL"}),
+                attr("tool.name", {"stringValue": SECRET}),
+            ],
+        ),
+    )
+    assert report["status"] == "DIAGNOSTIC_ONLY"
+    assert report["release_authorized"] is False
+    assert report["scope"]["genai_span_count"] == 3
+    assert report["operation_status"]["agent_spans"]["observed_spans"] == 1
+    assert report["operation_status"]["model_spans"]["reported_ok_spans"] == 1
+    assert report["model_calls"]["input_tokens"]["total"] == 12
+    assert report["model_calls"]["output_tokens"]["total"] is None
+    (tool,) = report["tool_calls"]["tools"]
+    assert tool["evidence_error_ordinals"] == [3]
+    assert report["evidence_locations"]["3"]["span"] == 3
+    assert diag.UNSUPPORTED_NOTE not in report["notes"]
+    for private in (SECRET, TRACE_1, f"{3:016x}"):
+        assert private not in json.dumps(report)
+
+
+@pytest.mark.parametrize(
+    ("kind", "operation", "group"),
+    [
+        ("LLM", "text_completion", "model_spans"),
+        ("EMBEDDING", "embeddings", "model_spans"),
+        ("RETRIEVER", "retrieval", "other_supported_spans"),
+    ],
+)
+def test_openinference_dual_labels_keep_native_status(kind, operation, group):
+    report = analyze(
+        span(
+            1,
+            operation,
+            name=None,
+            code=2,
+            extra=[attr("openinference.span.kind", {"stringValue": kind})],
+        )
+    )
+    assert report["operation_status"][group]["evidence_error_ordinals"] == [1]
+    assert report["model_calls"]["observed_client_spans"] == 0
+
+
+@pytest.mark.parametrize(
+    ("operation", "kind", "extra"),
+    [
+        ("chat", "TOOL", []),
+        ("create_agent", "AGENT", []),
+        ("invoke_workflow", "AGENT", []),
+        ("generate_content", "LLM", []),
+        ("execute_tool", "LLM", []),
+        ("embeddings", "LLM", []),
+        ("chat", "EMBEDDING", []),
+        ("chat", "RETRIEVER", []),
+        ("execute_tool", "AGENT", []),
+        ("execute_tool", "CHAIN", []),
+        ("execute_tool", "TOOL", [attr("tool.name", {"stringValue": "other"})]),
+        ("execute_tool", "TOOL", [attr("tool.id", {"stringValue": "other"})]),
+    ],
+)
+def test_openinference_conflicts_block_even_with_a_success(operation, kind, extra):
+    conflict = span(
+        2,
+        operation,
+        code=2,
+        call_id=SECRET,
+        extra=[attr("openinference.span.kind", {"stringValue": kind}), *extra],
+    )
+    result = analyze(span(1, code=1), conflict)
+    assert result["status"] == "BLOCKED"
+    assert result["reason"] == "CONFLICTING_TRACE_CONVENTIONS"
+    assert SECRET not in json.dumps(result)
+
+
+def test_openinference_unsupported_kind_cannot_hide_an_error(tmp_path):
+    unsupported = span(
+        2,
+        None,
+        name=None,
+        code=2,
+        extra=[attr("openinference.span.kind", {"stringValue": SECRET})],
+    )
+    assert analyze(unsupported)["reason"] == "UNSUPPORTED_OPENINFERENCE_KIND"
+    trace, out = tmp_path / "trace.json", tmp_path / "output"
+    trace.write_text(json.dumps(bundle(span(1, code=1), unsupported)))
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-S",
+            str(SCRIPT.with_name("inspect_trace.py")),
+            "--trace",
+            str(trace),
+            "--out-dir",
+            str(out),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert run.returncode == 0
+    report = (out / "report.json").read_text()
+    html = (out / "report.html").read_text()
+    assert "0 supported spans with recorded errors" in html
+    assert "No recorded error status" not in html
+    assert "No tool error status" not in html
+    for text in (run.stdout, html, report):
+        assert diag.UNSUPPORTED_NOTE in text
+        assert diag.UNSUPPORTED_ERROR_NOTE in text
+        assert SECRET not in text
 
 
 def test_no_recognized_operation():
