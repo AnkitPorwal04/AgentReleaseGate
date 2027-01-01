@@ -11,10 +11,9 @@ import uuid
 
 import package_observations as packaging
 import workflow_contract as wf
-from workflow_starter import prepare_contract
-from quickcheck_pack import CASES, FIXTURE_REVISION, checks
+from quickcheck_pack import CASES, FIXTURE_REVISION
 from quickcheck_observation import project
-from hermes_quickcheck_report import finalize_report, missing_capture
+from hermes_quickcheck_report import finalize_report, missing_capture, reviewed_contract
 
 WORKFLOW = "pydantic-ticket-quickcheck"
 VERSION = "2.84.0"
@@ -148,6 +147,7 @@ def evaluate(
     candidate_id=None,
     baseline_dir=None,
     pin_baseline=False,
+    reserved_output=False,
 ):
     wf.require(type(captures) is dict, "invalid captures")
     wf.require(
@@ -163,21 +163,19 @@ def evaluate(
     wf.identifier(candidate_id)
     reviewed_profile = profile(runtime_image)
     out = packaging.local_path(out_dir)
-    out.mkdir(mode=0o700)
+    if reserved_output:
+        wf.require(
+            out.is_dir() and not any(out.iterdir()), "output directory must be empty"
+        )
+        out.chmod(0o700)
+    else:
+        out.mkdir(mode=0o700)
     evidence = out / "evidence"
     evidence.mkdir(mode=0o700)
     profile_path = out / "profile.json"
     wf.write_report(profile_path, reviewed_profile)
     _, profile_hash = wf.read_json(profile_path)
-    contract = prepare_contract(
-        {
-            "schema_version": 1,
-            "workflow": WORKFLOW,
-            "cases": [{"id": case, "checks": checks(case)} for case in CASES],
-        },
-        reviewed_profile,
-        profile_hash,
-    )
+    contract = reviewed_contract(reviewed_profile, profile_hash)
     contract_path = out / "contract.json"
     wf.write_report(contract_path, contract)
     _, contract_hash = wf.read_json(contract_path)

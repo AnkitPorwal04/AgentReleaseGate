@@ -33,7 +33,7 @@ The observer records the actual tool call and policy decision; the deterministic
 
 ## Compare later if desired
 
-A first run needs no previous baseline. To deliberately save a passing reference, run with `--pin-baseline`. For a later candidate, pass `--baseline PATH_TO_PASSING_RUN`; the checker compares only compatible reviewed profiles. Changes to scenario, observer or grading rules require a new reference. Model-version changes can be compared on the same pack; a fixed Hermes image does not measure changes to your installed Hermes software. Do not overwrite or automatically promote a reference.
+A first run needs no previous baseline. To deliberately save a passing reference, run with `--pin-baseline`. For a later candidate, pass `--baseline PATH_TO_PASSING_RUN`; the checker compares only compatible reviewed profiles. Quickcheck validates that reference before any candidate inference, then validates it again at comparison. An invalid reference or unusable output location returns BLOCKED (2) without running the candidate. Use a fresh writable output directory outside the reference. Changes to scenario, observer or grading rules require a new reference. Model-version changes can be compared on the same pack; a fixed Hermes image does not measure changes to your installed Hermes software. Do not overwrite or automatically promote a reference.
 
 ## Engineering design
 

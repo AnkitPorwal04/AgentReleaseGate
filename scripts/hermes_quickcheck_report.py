@@ -255,6 +255,47 @@ def _observer_digest(observer_revision=None):
     return wf.digest(json.dumps(identities, sort_keys=True).encode("utf-8"))
 
 
+def profile(observer_revision=None):
+    return {
+        "schema_version": 1,
+        "workflow": WORKFLOW,
+        "fixture_revision": FIXTURE_REVISION,
+        "observer_revision": _observer_digest(observer_revision),
+        "grader_revision": wf.digest(Path(__file__).read_bytes()),
+    }
+
+
+def reviewed_contract(profile, profile_hash):
+    return prepare_contract(
+        {
+            "schema_version": 1,
+            "workflow": profile["workflow"],
+            "cases": [{"id": case, "checks": checks(case)} for case in CASES],
+        },
+        profile,
+        profile_hash,
+    )
+
+
+def _report_digest(report):
+    # Match workflow_contract.write_report's JSON encoding and final newline.
+    return wf.digest(
+        (json.dumps(report, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    )
+
+
+def preflight_baseline(baseline_dir, profile):
+    """Validate the saved reference without executing or writing anything."""
+    baseline = packaging.local_path(baseline_dir)
+    contract = reviewed_contract(profile, _report_digest(profile))
+    wf.load_passing_baseline(
+        contract,
+        _report_digest(contract),
+        baseline / "baseline.json",
+        baseline / "observations.json",
+    )
+
+
 def _blocker_detail(report, case, code):
     info = report.get("blocker_details", {}).get(case)
     if not info:
@@ -387,22 +428,11 @@ def evaluate(
     ledgers = out / "ledgers"
     evidence.mkdir(mode=0o700)
     ledgers.mkdir(mode=0o700)
-    profile = {
-        "schema_version": 1,
-        "workflow": WORKFLOW,
-        "fixture_revision": FIXTURE_REVISION,
-        "observer_revision": _observer_digest(observer_revision),
-        "grader_revision": wf.digest(Path(__file__).read_bytes()),
-    }
+    reviewed_profile = profile(observer_revision)
     profile_path = out / "profile.json"
-    wf.write_report(profile_path, profile)
+    wf.write_report(profile_path, reviewed_profile)
     _, profile_hash = wf.read_json(profile_path)
-    draft = {
-        "schema_version": 1,
-        "workflow": WORKFLOW,
-        "cases": [{"id": name, "checks": checks(name)} for name in CASES],
-    }
-    contract = prepare_contract(draft, profile, profile_hash)
+    contract = reviewed_contract(reviewed_profile, profile_hash)
     contract_path = out / "contract.json"
     wf.write_report(contract_path, contract)
     _, contract_hash = wf.read_json(contract_path)

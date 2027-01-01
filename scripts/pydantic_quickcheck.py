@@ -14,7 +14,8 @@ import time
 import uuid
 
 import hermes_quickcheck as host
-from pydantic_quickcheck_report import image_id, evaluate
+from hermes_quickcheck_report import preflight_baseline
+from pydantic_quickcheck_report import image_id, evaluate, profile
 
 PYTHON = "/usr/local/bin/python3"
 NATIVE = "pydantic_quickcheck_native.py"
@@ -100,6 +101,15 @@ def main(argv=None):
         parser.error("choose compare or pin")
     try:
         image = image_id(args.image_id)
+        if args.baseline is not None:
+            try:
+                preflight_baseline(args.baseline, profile(image))
+            except (OSError, ValueError, TypeError, RecursionError, OverflowError):
+                print(
+                    "BLOCKED: baseline missing, invalid or incompatible. "
+                    "Choose a passing reference pinned with the current Quickcheck profile."
+                )
+                return 2
         port = host.endpoint_port(args.endpoint)
         cmd = host.docker_command(args.docker_context, image=image)
         verify_image(cmd, image)
@@ -119,8 +129,10 @@ def main(argv=None):
         + "-"
         + uuid.uuid4().hex[:6]
     )
-    if out.exists() or out.is_symlink():
-        print("BLOCKED: choose a fresh output directory.")
+    try:
+        out = host.prepare_output(out, args.baseline)
+    except (OSError, ValueError):
+        print("BLOCKED: choose a fresh writable output directory outside the baseline.")
         return 2
     captures = {}
     reasons = {}
@@ -148,6 +160,7 @@ def main(argv=None):
             reasons=reasons,
             baseline_dir=args.baseline,
             pin_baseline=args.pin_baseline,
+            reserved_output=True,
         )
     except (OSError, ValueError):
         print("BLOCKED: report evidence could not be written or validated.")
