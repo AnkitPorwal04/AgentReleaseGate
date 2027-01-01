@@ -67,6 +67,7 @@ python3.12 scripts/quickcheck.py --adapter pydantic --image-id "$image" --run --
 
 Use the same reviewed image and test profile for meaningful comparisons.
 Profile changes, including switching adapters/images, require a new reference.
+A saved baseline is checked before any candidate inference and revalidated at comparison. Invalid references or unusable output paths return BLOCKED (2) before the candidate runs. Choose a fresh writable output directory outside the baseline.
 The run uses two synthetic cases, at most six local model calls, 192 output
 tokens requested per call, with read-only nonroot network-isolated containers,
 no host mounts, no credentials and bounded resources. The checker verifies

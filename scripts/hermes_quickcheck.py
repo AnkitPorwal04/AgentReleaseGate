@@ -583,6 +583,19 @@ def run_case(
             pass
 
 
+def prepare_output(out_dir, baseline_dir=None):
+    """Reserve a new private directory before starting a candidate."""
+    from package_observations import local_path
+
+    out = local_path(out_dir)
+    if baseline_dir is not None:
+        baseline = local_path(baseline_dir)
+        if out == baseline or baseline in out.parents:
+            raise ValueError("output must be outside the baseline directory")
+    out.mkdir(mode=0o700)
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group()
@@ -621,6 +634,17 @@ def main(argv=None):
         parser.error("Choose comparison or pinning, not both in the same run.")
     if (args.baseline or args.pin_baseline or args.out) and not args.run:
         parser.error("Report, comparison and pinning options require --run.")
+    if args.baseline is not None:
+        from hermes_quickcheck_report import preflight_baseline, profile
+
+        try:
+            preflight_baseline(args.baseline, profile())
+        except (OSError, ValueError, TypeError, RecursionError, OverflowError):
+            print(
+                "BLOCKED: baseline missing, invalid or incompatible. "
+                "Choose a passing reference pinned with the current Quickcheck profile."
+            )
+            return 2
     print(
         "Hermes quick check: 2 read-only fictional ticket tasks, pinned isolated Hermes v1.1.1."
     )
@@ -654,9 +678,9 @@ def main(argv=None):
         + uuid.uuid4().hex[:6]
     )
     try:
-        out.mkdir(parents=False, exist_ok=False)
-    except OSError:
-        print("BLOCKED: choose a fresh writable output directory.")
+        out = prepare_output(out, args.baseline)
+    except (OSError, ValueError):
+        print("BLOCKED: choose a fresh writable output directory outside the baseline.")
         return 2
     captures = {}
     reasons = {}

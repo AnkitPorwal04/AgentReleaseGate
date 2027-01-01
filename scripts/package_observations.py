@@ -35,7 +35,13 @@ def local_path(path):
     """Reject symlink traversal; caller supplies a trusted local directory."""
     path = Path(path).absolute()
     require(".." not in path.parts, "parent path segments are not allowed")
-    require(path.resolve(strict=False) == path, "symbolic link path")
+    # Python 3.12 may raise RuntimeError (rather than OSError) for a
+    # symlink loop. Keep path validation failures in the contract error path.
+    try:
+        resolved = path.resolve(strict=False)
+    except (OSError, RuntimeError) as exc:
+        raise ContractError("invalid symbolic link path") from exc
+    require(resolved == path, "symbolic link path")
     return path
 
 

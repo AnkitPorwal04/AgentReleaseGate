@@ -326,6 +326,20 @@ def baseline_manifest(contract, observations, contract_hash, observation_hash):
     }
 
 
+def load_passing_baseline(contract, contract_hash, baseline_path, before_path):
+    """Read and validate a pinned passing baseline against this contract."""
+    manifest, manifest_hash = read_json(baseline_path)
+    before, before_hash = read_json(before_path)
+    expected = baseline_manifest(contract, before, contract_hash, before_hash)
+    require(
+        type(manifest) is dict
+        and type(manifest.get("schema_version")) is int
+        and manifest == expected,
+        "baseline manifest mismatch",
+    )
+    return expected, manifest_hash, before, before_hash
+
+
 def optional_history(
     contract, observations, contract_hash, observation_hash, baseline_path, before_path
 ):
@@ -337,14 +351,8 @@ def optional_history(
             "reason": "both-baseline-and-observations-required",
         }
     try:
-        manifest, manifest_hash = read_json(baseline_path)
-        before, before_hash = read_json(before_path)
-        expected = baseline_manifest(contract, before, contract_hash, before_hash)
-        require(
-            type(manifest) is dict
-            and type(manifest.get("schema_version")) is int
-            and manifest == expected,
-            "baseline manifest mismatch",
+        expected, manifest_hash, before, before_hash = load_passing_baseline(
+            contract, contract_hash, baseline_path, before_path
         )
         _, comparison = compare(
             contract, before, observations, contract_hash, before_hash, observation_hash
